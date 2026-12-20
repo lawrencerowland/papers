@@ -1,0 +1,15 @@
+BC 10 authority in time 0 grant 3.0
+BC 10 authority in time 1 grant 2.5
+BC 10 authority in time 2 grant 2.0
+BC 10 authority in time 3 grant 1.5
+BC 10 authority in time 4 grant 1.0
+BC 11 authority in time 0 grant 2.5
+BC 11 authority in time 1 grant 2.0
+BC 11 authority in time 2 grant 1.5
+BC 11 authority in time 3 grant 1.0
+BC 11 authority in time 4 grant 0.5
+BC 12 authority in time 0 grant 2.0
+BC 12 authority in time 1 grant 1.5
+BC 12 authority in time 2 grant 1.0
+BC 12 authority in time 3 grant 0.5
+BC 12 authority in time 4 grant 0.0

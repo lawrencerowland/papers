@@ -1,0 +1,101 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+
+Checking Free.lean
+'Possibility.free_exists' depends on axioms: [Classical.choice, propext, Quot.sound]
+
+Checking TheoremIV.lean
+'TheoremIV.ne_iff' does not depend on any axioms
+'TheoremIV.identity_frame' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TheoremIV.finite_local' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TheoremIV.finite_individuals' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TheoremIV.consistent_example' depends on axioms: [propext]
+'TheoremIV.counterexample' depends on axioms: [Classical.choice, propext, Quot.sound]
+
+Checking Essence.lean
+'Restricted.criterion' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Restricted.possible_criterion' depends on axioms: [Classical.choice, propext, Quot.sound]
+
+Checking Cylinders.lean
+'Cylinders.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinders.noG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinders.noEssence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinders.nePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinders.restricted_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Boundary.lean
+'Boundary.two_tests' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.nonvacuity' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.symmetric' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.local_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.live_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Independence.lean
+'Boundary.many_people' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.many_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Price.lean
+'Boundary.price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.finite_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.implies_Ax3' does not depend on any axioms
+'Boundary.forward' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.strict_insufficient' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.reachable_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.successor_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+
+Checking Minimal.lean
+'Boundary.minimal' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.weak_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+
+Checking Symmetries.lean
+'Punctured.support' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Punctured.Perm.carries' does not depend on any axioms
+
+Checking Spaces.lean
+'Punctured.Space.arrow' depends on axioms: [propext, Quot.sound]
+'Punctured.Space.application' depends on axioms: [propext, Quot.sound]
+
+Checking Language.lean
+'Punctured.Term.abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Term.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Term.allTruth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Term.P' depends on axioms: [propext, Quot.sound, Classical.choice]
+
+Checking Syntax.lean
+'Punctured.denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.finite_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.exactly' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Punctured.no_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Binary.lean
+'Punctured.Binary.countermodel' depends on axioms: [propext, Quot.sound, Classical.choice]
+
+Checking Interface.lean
+
+Checking CheckL.lean
+'External.interpretation' depends on axioms: [propext, Quot.sound, Classical.choice]
+'External.no_general' depends on axioms: [propext, Quot.sound, Classical.choice]
+'External.satisfied' depends on axioms: [propext, Quot.sound, Classical.choice]
+'External.no_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'External.no_mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Audit.lean
+'TheoremIV.finite_local' depends on axioms: [Classical.choice, propext, Quot.sound]
+'TheoremIV.counterexample' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.two_tests' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.finite_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.exact_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.denote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.no_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Punctured.Binary.countermodel' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Boundary.weak_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.successor_price' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Boundary.many_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.many_people' depends on axioms: [Classical.choice, propext, Quot.sound]
+'External.interpretation' depends on axioms: [propext, Quot.sound, Classical.choice]
+'External.no_iv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'External.no_mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'External.no_general' depends on axioms: [propext, Quot.sound, Classical.choice]
