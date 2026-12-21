@@ -51,7 +51,7 @@ Let $`Q`$ be a bounded linear map from signed height measures with the total var
 
 Coordinates within a vector stay paired. Repeated entries retain their multiplicities. No correspondence is given across cuts.
 
-The length drops locate all $`s_i`$. The missing information is the parent $`\operatorname{par}(i)>i`$ of each $`i<r`$. This map specifies the unordered ranked tree. Add one anonymous leaf in every unused child position. We do not seek a planar order, names for the peaks or a unique mass allocation.
+The length drops locate all $`s_i`$. The missing information is the parent $`\mathrm{par}(i)>i`$ of each $`i<r`$. This map specifies the unordered ranked tree. Add one anonymous leaf in every unused child position. We do not seek a planar order, names for the peaks or a unique mass allocation.
 
 ## 2. What can be recovered
 
@@ -84,13 +84,13 @@ d_Q(X,Y)=\inf_\lambda\max\!\left\{\|\lambda-\mathrm{id}\|_\infty,\ \sup_t d_{\ma
 
 Increasing homeomorphisms of $`[0,1]`$ align corresponding events. Take the supremum on both faces. This is a metric on records and a pseudometric on models. Compose alignments for the triangle inequality. Zero distance forces equal event heights, then equal lists by bandwise continuity. This is a time-change metric of Skorokhod type.
 
-**Target metric.** Give the leaves the ultrametric $`d(a,b)=2(1-s_{\operatorname{lca}(a,b)})`$ for $`a\ne b`$, with zero diagonal. Use half the minimum uniform discrepancy of these distance matrices over bijections. This agrees locally with Gromov–Hausdorff distance. Indeed a correspondence of distortion below the least positive source distance cannot pair two source leaves with one target leaf. Equal cardinalities force a bijection. With the right ranks the target error is at most the height error under alignment. Conversely a leaf error less than half the least gap between event heights preserves ranks, since the $`r`$ disjoint height neighbourhoods must each receive one of the $`r`$ target heights.
+**Target metric.** Give the leaves the ultrametric $`d(a,b)=2(1-s_{\mathrm{lca}(a,b)})`$ for $`a\ne b`$, with zero diagonal. Use half the minimum uniform discrepancy of these distance matrices over bijections. This agrees locally with Gromov–Hausdorff distance. Indeed a correspondence of distortion below the least positive source distance cannot pair two source leaves with one target leaf. Equal cardinalities force a bijection. With the right ranks the target error is at most the height error under alignment. Conversely a leaf error less than half the least gap between event heights preserves ranks, since the $`r`$ disjoint height neighbourhoods must each receive one of the $`r`$ target heights.
 
 ### A path with switches
 
 Start on the outgoing edge of $`i`$. Follow edges downwards. At any cut change to another edge active on the same face at cost $`\|X_e(t)-X_f(t)\|`$. Finitely many switches at one cut are allowed. Cross an intervening event only on an edge continuing through it. Finish on either input of $`j>i`$. No path passes through a merger vertex. Its cost is the largest switch cost, or zero if it never switches.
 
-Let $`\sigma`$ be the infimum of costs for $`j\ne\operatorname{par}(i)`$, over all $`i<r`$. Let $`g`$ be the smallest distance between distinct values in the pooled two faces of any one event. The minimum is positive. Each finite pooled list has at least two distinct values, as the gain differs from both inputs. Let $`\rho`$ be the infimum of (2) over all models with a different parent map. Empty infima are infinite.
+Let $`\sigma`$ be the infimum of costs for $`j\ne\mathrm{par}(i)`$, over all $`i<r`$. Let $`g`$ be the smallest distance between distinct values in the pooled two faces of any one event. The minimum is positive. Each finite pooled list has at least two distinct values, as the gain differs from both inputs. Let $`\rho`$ be the infimum of (2) over all models with a different parent map. Empty infima are infinite.
 
 **Theorem A.** In the class of atomless trees of [§1](#1-trees-with-mass-along-the-branches),
 
@@ -130,7 +130,7 @@ Retain the source tree as a set of positions at each cut. Descend from the leave
 
 On the incoming face do this just before joining the inputs. On the outgoing face first join them, then exchange histories. At an interior cut the two portions of each spliced edge simply concatenate. Suppress artificial subdivision points. No new vertex of zero edge length occurs, since a newly born branch cannot be consumed on its own incoming face. Every open subinterval retains positive mass. The global law and all vertex heights stay fixed.
 
-The history born at $`i`$ moves along the indicated path. Its next merger is $`j`$. In particular the specified parent changes whenever $`j\ne\operatorname{par}(i)`$.
+The history born at $`i`$ moves along the indicated path. Its next merger is $`j`$. In particular the specified parent changes whenever $`j\ne\mathrm{par}(i)`$.
 
 **The error account.** Compare the reading in each position with its original source reading. Errors are constant while descending between operations. At a switch between $`e,f`$ the two old errors are exchanged and the opposite increments
 
@@ -503,7 +503,7 @@ For any smooth positive density $`w`$ of mean one use the volume-form argument o
 V_r=r^{-1}\left(\int_0^r s u(s,\theta)\,\mathrm{d} s-\zeta(r)J_1(\theta)\right), \qquad V_\theta=\zeta'(r)B(\theta).
 ```
 
-Then $`\operatorname{div}\,V=u`$, $`V=0`$ on the boundary, and near zero $`V(x)=x\int_0^1t u(tx)\,\mathrm{d} t`$. The flow of $`V/(1+t(w-1))`$ sends ordinary area to weighted area at time one, by the continuity equation. Precompose $`F`$ with this map. This completes the realisations. □
+Then $`\mathrm{div}\,V=u`$, $`V=0`$ on the boundary, and near zero $`V(x)=x\int_0^1t u(tx)\,\mathrm{d} t`$. The flow of $`V/(1+t(w-1))`$ sends ordinary area to weighted area at time one, by the continuity equation. Precompose $`F`$ with this map. This completes the realisations. □
 
 ## 21. What changes under smoothness
 
@@ -560,7 +560,7 @@ R\nu=\left(2^{-j}\int z^j\,\,\mathrm{d}\nu\right)_{j=0}^\infty .
 
 Indeed the tails are uniformly small and polynomials are dense. The map is bounded linear in total variation and injective. By Theorem A its record is stable for the source, since its exact collisions are precisely full-histogram collisions.
 
-For a fixed list length, the space of unordered lists of such measures is compact. The map to the product of all separate exponential lists is continuous and injective. Given equal images, one of finitely many permutations matches on a subsequence of divergent reciprocal sum. For each matched difference $`\tau`$, the bounded holomorphic function $`\int e^{w(z-1)}\,\mathrm{d}\tau(z)`$ on $`\operatorname{Re} w>0`$ vanishes there. The Blaschke condition ([§27](#27-small-values-of-a-laplace-transform)) forces it to vanish identically, hence $`\tau=0`$.
+For a fixed list length, the space of unordered lists of such measures is compact. The map to the product of all separate exponential lists is continuous and injective. Given equal images, one of finitely many permutations matches on a subsequence of divergent reciprocal sum. For each matched difference $`\tau`$, the bounded holomorphic function $`\int e^{w(z-1)}\,\mathrm{d}\tau(z)`$ on $`\mathrm{Re}\, w>0`$ vanishes there. The Blaschke condition ([§27](#27-small-values-of-a-laplace-transform)) forces it to vanish identically, hence $`\tau=0`$.
 
 Compactness now makes any prescribed $`R`$-accuracy follow from sufficiently small errors in a finite prefix. Otherwise convergent subsequences give different lists with identical images. Take the maximum prefix and minimum tolerance over lengths $`1,\ldots,n`$. Apply this implication at every aligned cut, within the stability radius for $`R`$. □
 
@@ -628,7 +628,7 @@ Inside the gap choose $`t_l\uparrow t_*`$. Add to $`A`$ a tiny smooth density of
 
 A positively spaced list has boundedly many points per unit interval, proving the single-test assertion. In particular the proportion of bad integers up to $`N`$ tends to zero. After any fixed initial segment their count divided by $`N`$ is bounded by the remaining reciprocal sum. This is compatible with the example of [§22](#22-what-a-single-reading-can-guarantee), since the exceptional initial range can be arbitrarily long.
 
-**Support estimate.** Let $`\tau`$ be a nonzero signed measure of compact support on the real line, $`b=\max\operatorname{supp}|\tau|`$. For every $`v<b`$ the parameters $`a\ge1`$ at which
+**Support estimate.** Let $`\tau`$ be a nonzero signed measure of compact support on the real line, $`b=\max\mathrm{supp}|\tau|`$. For every $`v<b`$ the parameters $`a\ge1`$ at which
 
 ```math
 \left|\int e^{az}\,\mathrm{d}\tau(z)\right|\le e^{va} \tag{17}
@@ -648,23 +648,23 @@ The raw readings can have a large dynamic range. Rescaling a positive weight lea
 
 ## 27. Small values of a Laplace transform
 
-Translate and reflect about $`b`$, and divide by $`\|\tau\|_{\mathrm{TV}}`$. The resulting $`F(w)=\int e^{-wy}\,\mathrm{d}\gamma(y)`$ is bounded by one for $`\operatorname{Re} w>0`$, with $`\min\operatorname{supp}|\gamma|=0`$. For large $`a`$ the event in (17) implies $`-\log|F(a)|\ge\epsilon a`$ for some $`\epsilon>0`$. The following proof uses classical half-plane factorisation and support arguments [18]. For context on regular growth see [19].
+Translate and reflect about $`b`$, and divide by $`\|\tau\|_{\mathrm{TV}}`$. The resulting $`F(w)=\int e^{-wy}\,\mathrm{d}\gamma(y)`$ is bounded by one for $`\mathrm{Re}\, w>0`$, with $`\min\mathrm{supp}|\gamma|=0`$. For large $`a`$ the event in (17) implies $`-\log|F(a)|\ge\epsilon a`$ for some $`\epsilon>0`$. The following proof uses classical half-plane factorisation and support arguments [18]. For context on regular growth see [19].
 
-Map the half-plane to the disc by $`(w-1)/(w+1)`$ and factor out the Blaschke product. Its modulus for a single zero $`\zeta`$ is $`|w-\zeta|/|w+\bar\zeta|`$. The disc zero condition gives, including multiplicities, that the zeros $`\zeta`$ satisfy $`\sum_\zeta \operatorname{Re}\zeta/(1+|\zeta|^2)<\infty`$ and for $`x>0`$
+Map the half-plane to the disc by $`(w-1)/(w+1)`$ and factor out the Blaschke product. Its modulus for a single zero $`\zeta`$ is $`|w-\zeta|/|w+\bar\zeta|`$. The disc zero condition gives, including multiplicities, that the zeros $`\zeta`$ satisfy $`\sum_\zeta \mathrm{Re}\,\zeta/(1+|\zeta|^2)<\infty`$ and for $`x>0`$
 
 ```math
--\log|F(x)|=h(x)+\sum_\zeta G_\zeta(x),\qquad G_\zeta(x)=\tfrac12\log\left(1+\frac{4x\operatorname{Re}\zeta}{|x-\zeta|^2}\right).
+-\log|F(x)|=h(x)+\sum_\zeta G_\zeta(x),\qquad G_\zeta(x)=\tfrac12\log\left(1+\frac{4x\mathrm{Re}\,\zeta}{|x-\zeta|^2}\right).
 ```
 
 Here $`h`$ is nonnegative harmonic on the half-plane, the negative log modulus of the zero-free quotient. Use infinity at a zero.
 
-**Harmonic term.** By Harnack's inequality $`h(x)/x`$ decreases to some $`c\ge0`$. For fixed $`w`$ apply the lower Harnack bound from $`x`$ to $`w`$, with factor $`(1-r)/(1+r)`$ for $`r=|(w-x)/(w+x)|`$. Multiplication of that factor by $`x`$ tends to $`\operatorname{Re} w`$, giving $`h(w)\ge c\operatorname{Re} w`$. Thus $`e^{cw}F(w)`$ is bounded. If $`c>0`$, this is the transform after translating the measure to the left by $`c`$. The part on negative arguments has transform bounded in the right half-plane by subtraction, and in the left by its support. It is entire, hence constant, and vanishes at negative infinity. Uniqueness of the Laplace transform of a compactly supported measure gives no negative part, contradicting the support endpoint. Therefore $`c=0`$.
+**Harmonic term.** By Harnack's inequality $`h(x)/x`$ decreases to some $`c\ge0`$. For fixed $`w`$ apply the lower Harnack bound from $`x`$ to $`w`$, with factor $`(1-r)/(1+r)`$ for $`r=|(w-x)/(w+x)|`$. Multiplication of that factor by $`x`$ tends to $`\mathrm{Re}\, w`$, giving $`h(w)\ge c\mathrm{Re}\, w`$. Thus $`e^{cw}F(w)`$ is bounded. If $`c>0`$, this is the transform after translating the measure to the left by $`c`$. The part on negative arguments has transform bounded in the right half-plane by subtraction, and in the left by its support. It is entire, hence constant, and vanishes at negative infinity. Uniqueness of the Laplace transform of a compactly supported measure gives no negative part, contradicting the support endpoint. Therefore $`c=0`$.
 
-**Far zeros.** When $`|x-\zeta|\ge x/2,\ x\ge1`$, we have $`G_\zeta(x)/x\le C\operatorname{Re}\zeta/(1+|\zeta|^2)`$. Each fixed term tends to zero. Dominated convergence gives $`o(x)`$ in total before division.
+**Far zeros.** When $`|x-\zeta|\ge x/2,\ x\ge1`$, we have $`G_\zeta(x)/x\le C\mathrm{Re}\,\zeta/(1+|\zeta|^2)`$. Each fixed term tends to zero. Dominated convergence gives $`o(x)`$ in total before division.
 
-**Near zeros.** Put $`R=|\zeta|`$. For $`|x-\zeta|<x/2,\ x\ge1`$, we have $`x,\operatorname{Re}\zeta,R`$ comparable. On each unit interval $`[l,l+1]`$, $`l\ge1`$, take the supremum $`M_l(\zeta)`$ of $`\min(x,G_\zeta(x))`$ over its near points, or zero if empty. Then $`\sum_l M_l(\zeta)\le CR`$. At most four intervals lie within distance one of $`\operatorname{Re}\zeta`$, costing $`O(R)`$ together. At distance in $`[j,j+1)`$, $`j\ge1`$, there are at most four, each costing at most $`\log(CR/j)`$. Summing to $`\lfloor C R\rfloor`$ gives $`O(R)`$ by the factorial estimate.
+**Near zeros.** Put $`R=|\zeta|`$. For $`|x-\zeta|<x/2,\ x\ge1`$, we have $`x,\mathrm{Re}\,\zeta,R`$ comparable. On each unit interval $`[l,l+1]`$, $`l\ge1`$, take the supremum $`M_l(\zeta)`$ of $`\min(x,G_\zeta(x))`$ over its near points, or zero if empty. Then $`\sum_l M_l(\zeta)\le CR`$. At most four intervals lie within distance one of $`\mathrm{Re}\,\zeta`$, costing $`O(R)`$ together. At distance in $`[j,j+1)`$, $`j\ge1`$, there are at most four, each costing at most $`\log(CR/j)`$. Summing to $`\lfloor C R\rfloor`$ gives $`O(R)`$ by the factorial estimate.
 
-Consequently $`\sum_{l,\zeta} M_l(\zeta)/l^2\le C'\sum_\zeta\operatorname{Re}\zeta/(1+|\zeta|^2)<\infty`$. On every sufficiently large exceptional interval the inner sum of the $`M_l`$ is at least $`\min(1,\epsilon/2)l`$, even with truncation. This proves (16) for (17). □
+Consequently $`\sum_{l,\zeta} M_l(\zeta)/l^2\le C'\sum_\zeta\mathrm{Re}\,\zeta/(1+|\zeta|^2)<\infty`$. On every sufficiently large exceptional interval the inner sum of the $`M_l`$ is at least $`\min(1,\epsilon/2)l`$, even with truncation. This proves (16) for (17). □
 
 ## 28. How the inverse question differs
 
@@ -706,7 +706,7 @@ This comparison leaves priority open. The references on the next two pages ident
 
 **[12]** T. Amir, S. J. Gortler, I. Avni, R. Ravina and N. Dym (2023). [Neural injective functions for multisets, measures and graphs via a finite witness theorem](https://arxiv.org/pdf/2306.06529#page=5). arXiv:2306.06529, Theorem 3.4.
 
-**[13]** M. Kučera (1972). [Hausdorff measures of the set of critical values of functions of the class $`C^{k,\lambda}`$](https://dml.cz/bitstream/handle/10338.dmlcz/105420/CommentatMathUnivCarol_013-1972-2_11.pdf). *Commentationes Mathematicae Universitatis Carolinae* **13**(2), 333–350.
+**[13]** M. Kučera (1972). [Hausdorff measures of the set of critical values of functions of the class](https://dml.cz/bitstream/handle/10338.dmlcz/105420/CommentatMathUnivCarol_013-1972-2_11.pdf) $`C^{k,\lambda}`$. *Commentationes Mathematicae Universitatis Carolinae* **13**(2), 333–350.
 
 **[14]** R. Sainudiin, T. Stadler and A. Véber (2015). [Finding the best resolution for the Kingman–Tajima coalescent. Theory and applications](https://doi.org/10.1007/s00285-014-0796-5). *Journal of Mathematical Biology* **70**, 1207–1247. See the authors' manuscript, Section 3.6 and Proposition 13.
 
