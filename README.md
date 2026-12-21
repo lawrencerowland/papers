@@ -14,6 +14,12 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 [PDF](empire-state-forecast/paper.pdf) · [Markdown](empire-state-forecast/paper.md) · [Forecast check](empire-state-forecast/forecast.py) · [Verification](empire-state-forecast/verification.md)
 
+## [Reconstructing merge trees from anonymous measurements](anonymous-merge-trees/)
+
+*Inverse problems and geometry* · **Draft 1 · Not reviewed** · Lower the waterline and measure each island without naming it. Can we recover which islands joined next? In a four-peak example, two changes of branch together alter the tree even though either change alone is harmless.
+
+[PDF](anonymous-merge-trees/paper.pdf) · [Markdown](anonymous-merge-trees/paper.md) · [Four-peak example](anonymous-merge-trees/checks/crossings.py) · [Checks](anonymous-merge-trees/verify.py) · [Verification](anonymous-merge-trees/verification.md)
+
 ## [Planar mountain passes at fixed height distribution](mountain-passes/)
 
 *Analysis and geometry* · **Draft 1 · Not reviewed** · The area above every height is fixed. Can a pass move from a quarter to three quarters of the way up while both peaks and the saddle stay in place? The answer depends on how rapidly the gradient can change.
@@ -40,6 +46,6 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. Lawrence Rowland is the author of the two Empire State Building drafts and the mountain pass, logic and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, logic and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries and interactive trials. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.

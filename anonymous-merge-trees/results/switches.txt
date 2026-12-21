@@ -1,0 +1,4 @@
+Two sharp examples, three d values each, 1025 depths. Predicted maxima attained.
+350 generated trees with 4 through 10 leaves, four raw budgets.
+All 7000 origin/budget decisions agreed with unrestricted reachability.
+No witness / direct / needs sibling for this origin: 4721 2240 39

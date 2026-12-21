@@ -1,0 +1,13 @@
+All bipartite graphs of orders 0-3 checked against permutations: 531
+ n    ranked   records   ambiguous   shape-ambiguous   parent sets
+ 2         1         1           0                 0             0
+ 3         1         1           0                 0             1
+ 4         2         2           0                 0             4
+ 5         5         4           1                 0            12
+ 6        16        11           4                 0            44
+ 7        61        33          16                 0           165
+ 8       272       116          67                 0           696
+ 9      1385       435         299                11          3045
+10      7936      1832        1389                55         14656
+Totals: 9679 2435 1776 66 18623
+Every candidate-parent set equalled its exhaustive counterpart.

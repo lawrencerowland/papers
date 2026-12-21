@@ -1,0 +1,8 @@
+Radial cutoff test, fixed raw law 6 + three singular contributions.
+delta 1.525879e-05   local 2.49e-21   seven global 2.49e-21   density floor 0.88503   TV bound 6.146e-07
+Recovered outgoing event codes after all extreme +/-0.249 errors: [[4, 2, 7], [4, 6, 7]]
+delta 9.536743e-07   local 1.88e-22   seven global 1.88e-22   density floor 0.99125   TV bound 4.676e-08
+Recovered outgoing event codes after all extreme +/-0.249 errors: [[4, 2, 7], [4, 6, 7]]
+delta 5.960464e-08   local 1.34e-23   seven global 1.36e-23   density floor 0.99936   TV bound 3.444e-09
+Recovered outgoing event codes after all extreme +/-0.249 errors: [[4, 2, 7], [4, 6, 7]]
+Floating-point quadrature, no interval enclosure. The proof is analytic.

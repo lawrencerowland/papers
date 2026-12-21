@@ -1,0 +1,6 @@
+Gap integral, max absolute discrepancy 4.221e-14
+m=0 k=0 depth=6 roots=64 min separation 1.25e-06, scaled range 1.728 to 1.895
+m=0 k=1 depth=5 roots=32 min separation 3.832e-10, scaled range 1.703 to 1.892
+m=1 k=0 depth=5 roots=32 min separation 3.832e-10, scaled range 1.703 to 1.892
+m=1 k=1 depth=4 roots=16 min separation 1.373e-12, scaled range 1.706 to 1.888
+m=2 k=0 depth=4 roots=16 min separation 1.373e-12, scaled range 1.706 to 1.888

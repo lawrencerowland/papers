@@ -1,0 +1,5 @@
+9 coordinates, including the constant and eight dyadic exponents.
+Precision 90 digits. Tested 22 translations and 79 spatial nodes.
+Largest relative error by translation: 1.92731e-65
+Largest relative error after weighted averaging: 5.01999e-66
+Finite analogue only. The limiting assertion uses the continuation bound.

@@ -1,0 +1,4 @@
+32 pages rendered, 32 bookmarks, 72 internal links resolved.
+19 references have destinations and linked titles, 25 web targets agree with source.
+Last body baseline box ends at 754.9 points. Status label present on all pages.
+These are file integrity checks. Web targets are compared as URLs without a live network test.
