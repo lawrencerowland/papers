@@ -1,0 +1,72 @@
+MODEL / none of these bay-level inputs is a historical observation.
+Level edges {1: [21, 25, 28, 32, 35, 39], 2: [32, 35, 39, 42, 46, 49], 3: [42, 46, 49, 53, 56, 60], 4: [53, 56, 60, 63, 67, 70]}
+Bays per block 2 minimum on each horizontal link 0
+  straight count by raw gap [(1.5, 24), (2.0, 24)]
+  mean gap 1.75 cycle totals [(8.5, 12), (9.0, 12)]
+  additional hold 1 next unchanged 48 finish unchanged 48 mean finish delay 0 sum of finish delays 0
+   local switches 0 finish unchanged after switching 48 mean shift 0
+  additional hold 2 next unchanged 24 finish unchanged 36 mean finish delay 0.125 sum of finish delays 6
+   local switches 12 finish unchanged after switching 42 mean shift 0.0625
+  additional hold 3 next unchanged 0 finish unchanged 24 mean finish delay 0.625 sum of finish delays 30
+   local switches 24 finish unchanged after switching 36 mean shift 0.3125
+  early count by raw gap [(0.0, 2), (1.5, 22), (2.0, 22), (3.5, 2)]
+  mean gap 1.75 cycle totals [(8.5, 12), (9.0, 12)]
+  additional hold 1 next unchanged 46 finish unchanged 46 mean finish delay 0.041666666666666664 sum of finish delays 2
+   local switches 2 finish unchanged after switching 48 mean shift 0
+  additional hold 2 next unchanged 24 finish unchanged 35 mean finish delay 0.19791666666666666 sum of finish delays 9.5
+   local switches 13 finish unchanged after switching 42 mean shift 0.0625
+  additional hold 3 next unchanged 2 finish unchanged 24 mean finish delay 0.6979166666666666 sum of finish delays 33.5
+   local switches 24 finish unchanged after switching 36 mean shift 0.3125
+  late count by raw gap [(0.0, 2), (1.5, 22), (2.0, 22), (3.5, 2)]
+  mean gap 1.75 cycle totals [(8.5, 12), (9.0, 12)]
+  additional hold 1 next unchanged 46 finish unchanged 46 mean finish delay 0.041666666666666664 sum of finish delays 2
+   local switches 2 finish unchanged after switching 48 mean shift 0
+  additional hold 2 next unchanged 24 finish unchanged 24 mean finish delay 0.3125 sum of finish delays 15
+   local switches 13 finish unchanged after switching 36 mean shift 0.125
+  additional hold 3 next unchanged 2 finish unchanged 2 mean finish delay 1.2708333333333333 sum of finish delays 61
+   local switches 24 finish unchanged after switching 25 mean shift 0.6041666666666666
+  all count by raw gap [(0.0, 24), (3.5, 24)]
+  mean gap 1.75 cycle totals [(8.5, 12), (9.0, 12)]
+  additional hold 1 next unchanged 24 finish unchanged 24 mean finish delay 0.5 sum of finish delays 24
+   local switches 24 finish unchanged after switching 48 mean shift 0
+  additional hold 2 next unchanged 24 finish unchanged 24 mean finish delay 1 sum of finish delays 48
+   local switches 24 finish unchanged after switching 36 mean shift 0.125
+  additional hold 3 next unchanged 24 finish unchanged 24 mean finish delay 1.5 sum of finish delays 72
+   local switches 24 finish unchanged after switching 25 mean shift 0.6041666666666666
+Bays per block 4 minimum on each horizontal link 1
+  straight count by raw gap [(2.25, 24), (2.5, 24), (2.75, 24), (3.0, 24)]
+  mean gap 2.625 cycle totals [(7.75, 24), (8.0, 24)]
+  additional hold 1 next unchanged 96 finish unchanged 96 mean finish delay 0 sum of finish delays 0
+  additional hold 2 next unchanged 24 finish unchanged 60 mean finish delay 0.1875 sum of finish delays 18
+  additional hold 3 next unchanged 0 finish unchanged 24 mean finish delay 0.78125 sum of finish delays 75
+  early count by raw gap [(1.75, 2), (2.25, 24), (2.5, 22), (2.75, 22), (3.0, 24), (3.5, 2)]
+  mean gap 2.625 cycle totals [(7.75, 24), (8.0, 24)]
+  additional hold 1 next unchanged 94 finish unchanged 95 mean finish delay 0.0026041666666666665 sum of finish delays 0.25
+  additional hold 2 next unchanged 26 finish unchanged 60 mean finish delay 0.19791666666666666 sum of finish delays 19
+  additional hold 3 next unchanged 0 finish unchanged 23 mean finish delay 0.796875 sum of finish delays 76.5
+  late count by raw gap [(1.75, 2), (2.25, 24), (2.5, 22), (2.75, 22), (3.0, 24), (3.5, 2)]
+  mean gap 2.625 cycle totals [(7.75, 24), (8.0, 24)]
+  additional hold 1 next unchanged 94 finish unchanged 95 mean finish delay 0.0026041666666666665 sum of finish delays 0.25
+  additional hold 2 next unchanged 26 finish unchanged 60 mean finish delay 0.19791666666666666 sum of finish delays 19
+  additional hold 3 next unchanged 0 finish unchanged 2 mean finish delay 1 sum of finish delays 96
+  all count by raw gap [(1.75, 24), (2.25, 24), (3.0, 24), (3.5, 24)]
+  mean gap 2.625 cycle totals [(7.75, 24), (8.0, 24)]
+  additional hold 1 next unchanged 72 finish unchanged 84 mean finish delay 0.03125 sum of finish delays 3
+  additional hold 2 next unchanged 48 finish unchanged 60 mean finish delay 0.3125 sum of finish delays 30
+  additional hold 3 next unchanged 0 finish unchanged 13 mean finish delay 1.0286458333333333 sum of finish delays 98.75
+All displayed fixed-order finish shifts agree by forward and threshold tests.
+Also verified with optional vertical lags of 0, 1 and 1.5.
+All 4096 variants checked. Count by number reversed and finish count ranges under 1,2,3 days.
+0 1 [(48, 48), (36, 36), (24, 24)]
+1 12 [(46, 46), (24, 35), (2, 24)]
+2 66 [(44, 44), (24, 34), (4, 24)]
+3 220 [(42, 42), (24, 33), (6, 24)]
+4 495 [(40, 40), (24, 32), (8, 24)]
+5 792 [(38, 38), (24, 31), (10, 24)]
+6 924 [(36, 36), (24, 30), (12, 24)]
+7 792 [(34, 34), (24, 29), (14, 24)]
+8 495 [(32, 32), (24, 28), (16, 24)]
+9 220 [(30, 30), (24, 27), (18, 24)]
+10 66 [(28, 28), (24, 26), (20, 24)]
+11 12 [(26, 26), (24, 25), (22, 24)]
+12 1 [(24, 24), (24, 24), (24, 24)]

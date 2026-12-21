@@ -1,0 +1,50 @@
+RASKOB / rounded amounts as printed. Lower building then taller building.
+Site plus proposal 45000000 gross after vacancy 11.37778% net before debt service 6.13333% preferred residual -465000
+Site plus proposal 50000000 gross after vacancy 12.60000% net before debt service 7.14000% preferred residual 0
+rentable_area 80 less 55 330000
+additional_area 80 less 55 330000
+land 80 less 55 0
+volume 80 less 55 5000000
+building 80 less 55 5000000
+total 80 less 55 5000000
+mortgage_1 80 less 55 2500000
+mortgage_2 80 less 55 2500000
+preferred 80 less 55 0
+potential_rent 80 less 55 1310000
+vacancy 80 less 55 130000
+receipts 80 less 55 1180000
+operating 80 less 55 247500
+tax 80 less 55 122500
+expenses 80 less 55 370000
+capital_balance 80 less 55 810000
+mortgage_1_interest 80 less 55 135000
+sinking_fund 80 less 55 50000
+mortgage_2_interest 80 less 55 160000
+owner_balance 80 less 55 465000
+preferred_dividend 80 less 55 0
+residual_calculated 80 less 55 465000
+Return on extra investment 16.20000%
+Additional mortgage items 345000
+A2 / Empire State, comparison project, then CK facsimile
+Total 44781791 net 4270000 return 9.53513% printed 9.54
+  Building dollars per gross square foot 8.787875
+Total 39142000 net 4010000 return 10.24475% printed 10.24
+  Building dollars per gross square foot 7.933027
+Total 39142000 net 4010000 return 10.24475% printed 10.25
+Explicitly land in item C 2422000
+Carrying charges as percent of total BEFORE carrying charges 9.98033%
+Implied amount in A2 4063791.40
+CK return if explicit depreciation alone is removed 11.23601%
+ALTERNATIVES / vary one convention at a time. The second case reproduces 7.9 to one decimal.
+A2 capital 44781791.00 income 4270000 return 9.53513% gap to A2 comparison in percentage points 0.70962
+Keep the added dollars capital 54063791.00 income 4270000 return 7.89808% gap to A2 comparison in percentage points 2.34667
+Reapply the ratio capital 54990165.78 income 4270000 return 7.76502% gap to A2 comparison in percentage points 2.47973
+At full rent capital 50000000.00 income 4270000 return 8.54000% gap to A2 comparison in percentage points 1.70475
+As on the sheet capital 50000000.00 income 3570000 return 7.14000% gap to A2 comparison in percentage points 3.10475
+Gross required for A2 ratio with full worksheet capital 7497562.78
+Capital reduction to recover A2 ratio at A2 net income 5218209
+Hypothetical 9% hurdle. A2 clears it. The full worksheet cost even at full rent does not. No historical hurdle is asserted.
+ROUNDING TESTS / 80 storeys
+At exact mortgage rates 2875000.000 after preference -5000.000
+All rates applied. Gross 7007500.00 operating 1560000.00 tax 1170400.0000 net 3576350.0000 after preference 1350.0000
+One point of vacancy on the typed rent 70000

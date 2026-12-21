@@ -2,6 +2,18 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper comes with the material needed to check its central claim. The linked editions give the full references and credit the use of GPT-6. These papers have not been peer reviewed.
 
+## [Paced work at the Empire State Building](empire-state-paced-work/)
+
+*Project management* · **Draft 1 · Not reviewed** · Earlier plans challenge the claim of priority. Two ways of filling the same twelve bars preserve the finish in 24 and 2 of 48 tests respectively.
+
+[PDF](empire-state-paced-work/paper.pdf) · [Markdown](empire-state-paced-work/paper.md) · [Schedule check](empire-state-paced-work/sequences.py) · [Verification](empire-state-paced-work/verification.md)
+
+## [The 1929 Empire State Building forecast](empire-state-forecast/)
+
+*Project management* · **Draft 1 · Not reviewed** · A later cost entered the 9.54% comparison. Restoring the proposed building cost gives 7.90% with charges fixed. The original worksheet still favours 80 storeys over 55.
+
+[PDF](empire-state-forecast/paper.pdf) · [Markdown](empire-state-forecast/paper.md) · [Forecast check](empire-state-forecast/forecast.py) · [Verification](empire-state-forecast/verification.md)
+
 ## [Planar mountain passes at fixed height distribution](mountain-passes/)
 
 *Analysis and geometry* · **Draft 1 · Not reviewed** · The area above every height is fixed. Can a pass move from a quarter to three quarters of the way up while both peaks and the saddle stay in place? The answer depends on how rapidly the gradient can change.
@@ -28,6 +40,6 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. Lawrence Rowland is the author of the mountain pass, logic and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. Lawrence Rowland is the author of the two Empire State Building drafts and the mountain pass, logic and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries and interactive trials. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.

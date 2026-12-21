@@ -1,0 +1,159 @@
+JOB 54 / day-grid boundaries. Zero is the first weekly column left edge.
+4 Plan [(21, 32), (32, 42), (42, 53), (53, 63)] spans [11, 10, 11, 10] internal gaps [0, 0, 0] sum of spans 42 elapsed 42
+4 Reported [(30, 44), (44, 53), (53, 61), (61, 70)] spans [14, 9, 8, 9] internal gaps [0, 0, 0] sum of spans 40 elapsed 40
+  Report minus plan at left/right edges [(9, 12), (12, 11), (11, 8), (8, 7)]
+5 Plan [(25, 35), (35, 46), (46, 56), (56, 67)] spans [10, 11, 10, 11] internal gaps [0, 0, 0] sum of spans 42 elapsed 42
+5 Reported [(38, 44), (45, 54), (55, 61), (61, 70)] spans [6, 9, 6, 9] internal gaps [1, 1, 0] sum of spans 30 elapsed 32
+  Report minus plan at left/right edges [(13, 9), (10, 8), (9, 5), (5, 3)]
+6 Plan [(28, 39), (39, 49), (49, 60), (60, 70)] spans [11, 10, 11, 10] internal gaps [0, 0, 0] sum of spans 42 elapsed 42
+6 Reported [(41, 45), (51, 55), (60, 63), (67, 72)] spans [4, 4, 3, 5] internal gaps [6, 5, 4] sum of spans 16 elapsed 31
+  Report minus plan at left/right edges [(13, 6), (12, 6), (11, 3), (7, 2)]
+7 Plan [(39, 49), (49, 60), (60, 70), (74, 84)] spans [10, 11, 10, 10] internal gaps [0, 0, 4] sum of spans 41 elapsed 45
+7 Reported [(49, 60), (61, 67), (72, 77)] spans [11, 6, 5] internal gaps [1, 5] sum of spans 22 elapsed 28
+Within-level separation, upstream finish minus downstream start. Positive means overlapping ink.
+Plan 4 5 [7, 7, 7, 7]
+Plan 5 6 [7, 7, 7, 7]
+Plan 4 6 [4, 3, 4, 3]
+Plan 6 7 [0, 0, 0, -4]
+Reported 4 5 [6, 8, 6, 9]
+Reported 5 6 [3, 3, 1, 3]
+Reported 4 6 [3, 2, 1, 3]
+Reported 6 7 [-4, -6, -9]
+42 + 2 = 13 + 16 + 15 for concrete. Late start + marked columns + gaps = elapsed from scheduled start to reported finish.
+Solid 4,5,6 both: least tolerance 1/4 = 0.2500. Optimal period 21/2 (10.5000) to 21/2 (10.5000).
+  Under +/- 1/2 day: 31/3 (10.3333) to 32/3 (10.6667)
+  Under +/- 1 day: 10 (10.0000) to 11 (11.0000)
+  Under +/- 2 day: 19/2 (9.5000) to 23/2 (11.5000)
+Solid 4,5,6 start: least tolerance 1/4 = 0.2500. Optimal period 21/2 (10.5000) to 21/2 (10.5000).
+  Under +/- 1/2 day: 31/3 (10.3333) to 32/3 (10.6667)
+  Under +/- 1 day: 10 (10.0000) to 11 (11.0000)
+  Under +/- 2 day: 28/3 (9.3333) to 35/3 (11.6667)
+Solid 4,5,6 finish: least tolerance 1/4 = 0.2500. Optimal period 21/2 (10.5000) to 21/2 (10.5000).
+  Under +/- 1/2 day: 31/3 (10.3333) to 32/3 (10.6667)
+  Under +/- 1 day: 10 (10.0000) to 11 (11.0000)
+  Under +/- 2 day: 28/3 (9.3333) to 35/3 (11.6667)
+Solid 4,5,6,7 all visible edges: least tolerance 2 = 2.0000. Optimal period 21/2 (10.5000) to 23/2 (11.5000).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: empty
+  Under +/- 2 day: 21/2 (10.5000) to 23/2 (11.5000)
+Solid 4,5,6,7 first three floors only: least tolerance 1/4 = 0.2500. Optimal period 21/2 (10.5000) to 21/2 (10.5000).
+  Under +/- 1/2 day: 31/3 (10.3333) to 32/3 (10.6667)
+  Under +/- 1 day: 10 (10.0000) to 11 (11.0000)
+  Under +/- 2 day: 28/3 (9.3333) to 35/3 (11.6667)
+Dotted 4,5,6 both: least tolerance 3 = 3.0000. Optimal period 9 (9.0000) to 9 (9.0000).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: empty
+  Under +/- 2 day: empty
+Dotted 4,5,6 start: least tolerance 19/8 = 2.3750. Optimal period 37/4 (9.2500) to 37/4 (9.2500).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: empty
+  Under +/- 2 day: empty
+Dotted 4,5,6 finish: least tolerance 3/4 = 0.7500. Optimal period 17/2 (8.5000) to 17/2 (8.5000).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: 25/3 (8.3333) to 9 (9.0000)
+  Under +/- 2 day: 23/3 (7.6667) to 10 (10.0000)
+Dotted 4,5,6,7 all visible edges: least tolerance 3 = 3.0000. Optimal period 9 (9.0000) to 9 (9.0000).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: empty
+  Under +/- 2 day: empty
+Dotted 4,5,6,7 first three floors only: least tolerance 3 = 3.0000. Optimal period 9 (9.0000) to 9 (9.0000).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: empty
+  Under +/- 2 day: empty
+Unrounded solid 4,5,6: least tolerance 70/253 = 0.2767. Optimal period 2660/253 (10.5138) to 2660/253 (10.5138).
+  Under +/- 1/2 day: 7867/759 (10.3650) to 8093/759 (10.6627)
+  Under +/- 1 day: 2538/253 (10.0316) to 2782/253 (10.9960)
+  Under +/- 2 day: 2407/253 (9.5138) to 2913/253 (11.5138)
+Unrounded dotted 4,5,6: least tolerance 70/23 = 3.0435. Optimal period 2240/253 (8.8538) to 2275/253 (8.9921).
+  Under +/- 1/2 day: empty
+  Under +/- 1 day: empty
+  Under +/- 2 day: empty
+Unrounded spans from independent outer edges
+4 42.05534
+5 42.05534
+6 42.05534
+7 45.09881
+Uniform work-date tests. Eligible dates counted in half-open intervals. Zero = Sunday in 1926 mapping.
+4 eligible dates in seven. (Excluded columns, count per interval) [('Tue/Wed/Sat', 6), ('Tue/Wed/Fri', 6), ('Tue/Wed/Thu', 6), ('Mon/Wed/Sat', 6), ('Mon/Wed/Fri', 6), ('Mon/Wed/Thu', 6), ('Mon/Tue/Sat', 6), ('Mon/Tue/Fri', 6), ('Mon/Tue/Thu', 6), ('Sun/Wed/Sat', 6), ('Sun/Wed/Fri', 6), ('Sun/Wed/Thu', 6), ('Sun/Tue/Sat', 6), ('Sun/Tue/Fri', 6), ('Sun/Tue/Thu', 6), ('Sun/Mon/Sat', 6), ('Sun/Mon/Fri', 6), ('Sun/Mon/Thu', 6)]
+5 eligible dates in seven. (Excluded columns, count per interval) []
+6 eligible dates in seven. (Excluded columns, count per interval) [('Wed', 9), ('Tue', 9), ('Mon', 9), ('Sun', 9)]
+7 eligible dates in seven. (Excluded columns, count per interval) []
+Dates of report boundary and target when anchored to Saturday 27 Nov 1926, right edges, not event dates.
+70 1926-11-20
+72 1926-11-22
+77 1926-11-27
+MESSINA / six daily reports. A blank is unknown.
+sills 5 entered. Sum of entries 223 weekly entry 223
+frame_1 6 entered. Sum of entries 211 weekly entry 211
+frame_2 6 entered. Sum of entries 165 weekly entry 160
+enclosing 6 entered. Sum of entries 176 weekly entry 176
+roofing 6 entered. Sum of entries 147 weekly entry 147
+finish 4 entered. Sum of entries 81 weekly entry blank
+brick 0 entered. Sum of entries none weekly entry 146
+Cumulative excess of enclosing over second framing [0, 1, 7, 13, 9, 11]
+Minimum opening lead subject only to non-negative end-of-day balances 13
+Net change from daily entries -11 from printed totals -16
+Hypothetical single correction in date order, minimum initial leads [18, 18, 18, 18, 16, 16]
+Nonnegative distributions of five downward corrections: 252 range of lower bounds 16 18
+Printed lead at week-end would require at least 16 before the week on totals alone.
+Effort headcounts under rival groupings 200 200
+DESSAU / successive block boundaries. Not multi-trade measurements.
+[(0, 13), (1, 21), (2, 28), (3, 36), (4, 44), (5, 52), (6, 60)] successive steps [8, 7, 8, 8, 8, 8]
+Seven boundaries: least tolerance 2/5 = 0.4000. Optimal period 39/5 (7.8000) to 39/5 (7.8000).
+  Under +/- 1/2 day: 31/4 (7.7500) to 8 (8.0000)
+  Under +/- 1 day: 15/2 (7.5000) to 49/6 (8.1667)
+  Under +/- 2 day: 43/6 (7.1667) to 17/2 (8.5000)
+NEW YORK / ERECTION PLANS. Each series represents one plan. Tier centres only.
+Tiers 4 to 40 historic / later
+  tier 4 days from Apr 1 31.40909090909091 15.0
+  tier 40 days from Apr 1 145.07777777777778 166.92857142857142
+  Span 113.66868686868686 151.92857142857142 difference 38.25988455988456 days. Four-corner tolerance floor 9.56497113997114
+  Minimal max error if the two calendars differ only by translation, otherwise unrestricted. 9.56497113997114
+  Historical drawing least maximum error 1.6841409364629178 at b 61154/19019 (3.2154) to 61154/19019 (3.2154) b if +/-3 days 33343/11088 (3.0071) to 14809/4455 (3.3241)
+  2010 figure least maximum error 1.9393109931431098 at b 75715/18084 (4.1869) to 75715/18084 (4.1869) b if +/-3 days 1395109/343596 (4.0603) to 15385/3564 (4.3168)
+  Common spacing, separate offsets least maximum error 9.56497113997114 at b 1840589/498960 (3.6889) to 1840589/498960 (3.6889) b if +/-3 days empty
+Tiers 1 to 44 historic / later
+  tier 1 days from Apr 1 14.819277108433734 3.0952380952380953
+  tier 44 days from Apr 1 157.0909090909091 186.49624060150376
+  Span 142.27163198247536 183.40100250626566 difference 41.12937052379031 days. Four-corner tolerance floor 10.282342630947577
+  Minimal max error if the two calendars differ only by translation, otherwise unrestricted. 11.453605604921394
+  Historical drawing least maximum error 3.3319429939631675 at b 129894/39259 (3.3086) to 129894/39259 (3.3086) b if +/-3 days empty
+  2010 figure least maximum error 2.2257149416240325 at b 32344/7623 (4.2429) to 32344/7623 (4.2429) b if +/-3 days 1403/336 (4.1756) to 15385/3564 (4.3168)
+  Common spacing, separate offsets least maximum error 11.636879026701475 at b 2713129/728574 (3.7239) to 2713129/728574 (3.7239) b if +/-3 days empty
+All eight 36-step windows. Difference in elapsed days: [28.602, 33.1, 34.602, 38.26, 37.859, 37.297, 40.676, 39.739]
+Move later band inward 0 tier(s) each end, take inside edges, less historical span, less 4 x 3 days 23.3432
+Move later band inward 1 tier(s) each end, take inside edges, less historical span, less 4 x 3 days 13.6408
+Move later band inward 2 tier(s) each end, take inside edges, less historical span, less 4 x 3 days 4.117
+GILLETTE AND HILL / conditional whole-floor example
+Worker-days [35, 70, 35, 98] minimum whole-floor interval 14 steel labour implied 78.75 printed 86
+JOB 54 / five selected labour rows. Dollars are nominal.
+Concrete in slabs, beams, columns and girders 1400 1036 calculated difference 364 position in print implies 364 running difference 364
+Strip forms for slab, beams and girders 522 1016 calculated difference -494 position in print implies -494 running difference -130
+Erect forms for slab, beams and girders 4180 3000 calculated difference 1180 position in print implies 1180 running difference 1050
+Make forms for slab, beams and girders 700 880 calculated difference -180 position in print implies 180 running difference 870
+Slab and beam steel 1550 877 calculated difference 673 position in print implies 673 running difference 1543
+Five-row budget, projected cost, difference [8352, 6809, 1543]
+Formwork overrun subtotal in print 792. Other visible overruns 106 + 2 + 494 + 10 require a further 180
+Preliminary estimate less builder and architect 190878 difference from working budget 11285
+NEW YORK / elapsed days. Positive savings mean finishing early. Package matching is conditional.
+Structural steel printed gain 12 calendar gain 12 model less reference 0
+Floor arches printed gain 4 calendar gain 4 model less reference 22
+Exterior metal printed gain 35 calendar gain 45 model less reference 0
+Stone and backing printed gain 17 calendar gain 18 model less reference 0
+Calendar gain if steel target were 1 September -21
+Last forms 22 Oct less reference pour 12
+Positive splits of 39 people over two labelled locations 38
+From derrick to 1929-10-01 -167
+From derrick to 1929-11-01 -136
+From derrick to 1930-01-22 -54
+From derrick to 1930-03-17 0
+From derrick to 1931-04-11 390
+From derrick to 1931-04-20 399
+From derrick to 1931-04-24 403
+From derrick to 1931-05-01 410
+Demolition to opening 577
+Illustrative full interval 546 fraction removed when shifting start 0.249084
+NEW YORK / hypotheses about what 43 million included, not matched outturns
+Printed comparison 24700000 difference 18300000 percentage 42.55814
+Court original structure 27578610.80 difference 15421389.20 percentage 35.86370
+Gross site and structure before leases 41578610.80 difference 1421389.20 percentage 3.30556

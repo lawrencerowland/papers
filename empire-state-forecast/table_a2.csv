@@ -1,0 +1,18 @@
+item,ESB_A2,CK_A2,CK_table1,units,basis
+floors,80,63,63,storeys,Scenarios
+gross_area,2812739,2444212,,sq_ft,Table A2
+land,16000000,16200000,16200000,USD,Before additional charges
+building,24718000,19390000,19390000,USD,See 2020 joint notes on date
+land_interest,,,1780000,USD,CK C1a
+building_interest,,,1065000,USD,CK C1b
+land_tax,,,642000,USD,CK C2
+insurance,,,65000,USD,CK C3
+charges,4063791,3552000,3552000,USD,A2 labels these land carrying charges
+total,44781791,39142000,39142000,USD,Total project cost
+revenue,7000000,6302000,6302000,USD_per_year,A2 assumes full occupancy
+operating,,,1058000,USD_per_year,CK F1
+tax,,,846000,USD_per_year,CK F2
+depreciation,,,388000,USD_per_year,CK F3
+expenses,2730000,2292000,2292000,USD_per_year,A2 operating costs and CK total expenses
+net,4270000,4010000,4010000,USD_per_year,Printed
+return_printed,9.54,10.24,10.25,percentage_points,Returns as printed. Rounded sums will not reproduce every last digit

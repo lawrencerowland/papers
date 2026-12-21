@@ -1,0 +1,17 @@
+item,operation,level,solid_y,solid_x0,solid_x1,dotted_y,dotted_x0,dotted_x1,comment
+4,Forms,1,470,644,684,476,677,727,
+4,Forms,2,486,684,720,492,727,760,
+4,Forms,3,502,720,759,508,760,789,
+4,Forms,Roof,520,760,796,526,789,821,
+5,Steel,1,536,659,695,542,706,727,
+5,Steel,2,552,695,734,558,731,763,
+5,Steel,3,569,735,771,575,767,788,
+5,Steel,Roof,586,771,811,592,789,821,
+6,Concrete,1,604,670,709,610,717,731,
+6,Concrete,2,619,710,746,625,753,767,
+6,Concrete,3,635,746,785,641,785,796,
+6,Concrete,Roof,652,785,822,658,810,829,
+7,Strip and reshore,1,668,710,746,674,746,786,
+7,Strip and reshore,2,683,746,786,689,789,811,
+7,Strip and reshore,3,699,786,822,705,829,847,Report boundary. End may be censored.
+7,Strip roof,Roof,716,837,873,,,,Only stripping is named. Start after report boundary.

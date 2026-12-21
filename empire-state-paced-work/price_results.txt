@@ -1,0 +1,28 @@
+COST TESTS / 1929 used as a hypothetical price base. Money in millions.
+Headline fall required (%) 42.55814
+If the site was included and we ignore all other costs, building allowance 29.000000
+Then the decline needed to reach the court cost (%) 4.90134
+Do not add lease cancellations or deflate the plot in this illustration.
+Boeckh NY office 127.9 124.1 119.7
+  1930 fall (%) 2.9711 24.7 at 1929 level 25.45633 court structure at 1929 level 28.42308 29 less last figure 0.57692
+  1931 fall (%) 6.4113 24.7 at 1929 level 26.39206 court structure at 1929 level 29.46787 29 less last figure -0.46787
+Boeckh NY commercial steel 126.2 123.6 122.8
+  1930 fall (%) 2.0602 24.7 at 1929 level 25.21958 court structure at 1929 level 28.15874 29 less last figure 0.84126
+  1931 fall (%) 2.6941 24.7 at 1929 level 25.38388 court structure at 1929 level 28.34219 29 less last figure 0.65781
+Boeckh NY commercial concrete 130.3 128.0 123.8
+  1930 fall (%) 1.7652 24.7 at 1929 level 25.14383 court structure at 1929 level 28.07416 29 less last figure 0.92584
+  1931 fall (%) 4.9885 24.7 at 1929 level 25.99685 court structure at 1929 level 29.02660 29 less last figure -0.02660
+ENR building 191 185 169
+  1930 fall (%) 3.1414 24.7 at 1929 level 25.50108 court structure at 1929 level 28.47305 29 less last figure 0.52695
+  1931 fall (%) 11.5183 24.7 at 1929 level 27.91538 court structure at 1929 level 31.16873 29 less last figure -2.16873
+Fuller 201 199 180
+  1930 fall (%) 0.9950 24.7 at 1929 level 24.94824 court structure at 1929 level 27.85578 29 less last figure 1.14422
+  1931 fall (%) 10.4478 24.7 at 1929 level 27.58167 court structure at 1929 level 30.79612 29 less last figure -1.79612
+Turner 185 165 145
+  1930 fall (%) 10.8108 24.7 at 1929 level 27.69394 court structure at 1929 level 30.92147 29 less last figure -1.92147
+  1931 fall (%) 21.6216 24.7 at 1929 level 31.51379 court structure at 1929 level 35.18650 29 less last figure -6.18650
+Largest fall (%) 21.622 largest comparative amount 31.51379
+Supplementary check for any nonnegative allocation across the two years.
+For the office series alone a mix would reach 29 with the following 1931 share of nominal structure cost (%) 55.219
+The 1931 average includes months after opening. The weights and price-fixing dates are unknown.
+No project-specific real outturn, price saving or residual management effect is identified.

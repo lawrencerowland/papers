@@ -1,0 +1,33 @@
+item,option55,option80,units,notes
+rentable_area,1750000,2080000,sq_ft,Worksheet line areas added for each column
+additional_area,0,330000,sq_ft,Additional floors
+land,16000000,16000000,USD,Site
+volume,29000000,34000000,cu_ft,At one dollar per cubic foot
+building,29000000,34000000,USD,See accompanying letter on scope
+total,45000000,50000000,USD,Site plus building
+mortgage_1,25000000,27500000,USD,Principal
+mortgage_2,10000000,12500000,USD,Principal
+preferred,10000000,10000000,USD,Proposed preferred stock
+potential_rent,5690000,7000000,USD_per_year,Use typed figures for the historical comparison
+vacancy,570000,700000,USD_per_year,Stated policy 10 percent with rounding
+receipts,5120000,6300000,USD_per_year,After vacancy
+operating,1312500,1560000,USD_per_year,Operating expense
+tax,1047500,1170000,USD_per_year,Printed taxes
+expenses,2360000,2730000,USD_per_year,Operating expense and tax
+capital_balance,2760000,3570000,USD_per_year,Balance for capital
+mortgage_1_interest,1375000,1510000,USD_per_year,Interest
+sinking_fund,500000,550000,USD_per_year,First mortgage sinking fund
+mortgage_2_interest,650000,810000,USD_per_year,Interest
+owner_balance,235000,700000,USD_per_year,Before preference
+preferred_dividend,700000,700000,USD_per_year,7 percent preferred
+residual_calculated,-465000,0,USD_per_year,Calculated sign from the preceding entries. The 55-storey line shows 465000 without a clear minus
+base_rent_rate,3.25,3.25,USD_per_sq_ft,Applied to 1750000
+added_rent_rate,,4,USD_per_sq_ft,Applied to added area
+vacancy_rate,0.10,0.10,fraction,Stated
+operating_unit,0.75,0.75,USD_per_sq_ft,Stated
+tax_base,40000000,44000000,USD,Tax basis on the sheet
+tax_rate,0.0266,0.0266,fraction,Assume 2.66 per hundred
+first_rate,0.055,0.055,fraction,Stated first mortgage rate
+second_rate,0.065,0.065,fraction,Stated second mortgage rate
+sinking_rate,0.02,0.02,fraction,First mortgage
+preference_rate,0.07,0.07,fraction,Preferred dividend
