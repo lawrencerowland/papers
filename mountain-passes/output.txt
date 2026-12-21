@@ -1,0 +1,26 @@
+power  0.1000   max relative area error 2e-15
+power  0.5000   max relative area error 9.99e-16
+power  0.9000   max relative area error 2.89e-15
+power  0.9900   max relative area error 8.88e-16
+power  0.9999   max relative area error 5.98e-12
+log    1.0200   max relative area error 2.76e-13
+log    1.2500   max relative area error 4.44e-16
+log    1.5000   max relative area error 1.11e-15
+log    2.0000   max relative area error 8.88e-16
+Heights tested: 99
+Logarithmic slopes of Q, sampled: 1.00005 1.818182
+Number of slope samples: 47916
+Radial inverse checks: 990
+Maximum area       5.981105e-12
+Maximum mean       5.985434e-12
+Maximum seam       1.421085e-14
+Maximum inverse    6.394885e-14
+Maximum radius     0.5814102
+Local checks passed. Floating-point tests are not proofs.
+Transport check at 64 points with a non-radial weight
+Radial integral error             1.21e-16
+Maximum |w(T) det(DT) - 1|      2.66e-09
+Centre scaling error             4.16e-17
+Outer annulus identity error     4.72e-16
+Centre and boundary displacement 0
+Transport example passed. The general result requires the proof.

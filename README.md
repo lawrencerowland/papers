@@ -1,6 +1,12 @@
 # Papers
 
-Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper comes with the material needed to check its central claim. The linked editions give the full references and credit the use of GPT-6. All three are awaiting peer review.
+Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper comes with the material needed to check its central claim. The linked editions give the full references and credit the use of GPT-6. These papers have not been peer reviewed.
+
+## [Planar mountain passes at fixed height distribution](mountain-passes/)
+
+*Analysis and geometry* · **Draft 1 · Not reviewed** · The area above every height is fixed. Can a pass move from a quarter to three quarters of the way up while both peaks and the saddle stay in place? The answer depends on how rapidly the gradient can change.
+
+[PDF](mountain-passes/paper.pdf) · [Markdown](mountain-passes/paper.md) · [Saddle check](mountain-passes/verify.py) · [Transport check](mountain-passes/transport.py) · [Verification](mountain-passes/verification.md)
 
 ## [Can every finite test pass while the conclusion fails?](finite-support/)
 
@@ -22,6 +28,6 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. Lawrence Rowland is the author of the logic and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. Lawrence Rowland is the author of the mountain pass, logic and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries and interactive trials. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
