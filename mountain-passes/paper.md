@@ -325,11 +325,11 @@ V_r=\frac{1}{r}\left(\int_0^r s u(s,\phi)\,\mathrm{d} s-\zeta(r)J_1(\phi)\right)
  \qquad V_\phi=\zeta'(r)B_1(\phi).
 ```
 
-Then $`\operatorname{div}\,V=u`$. Near zero the field is $`x\int_0^1 t u(tx)\,\mathrm{d} t`$, hence smooth. Near the boundary it is radial with $`V_r=-(1-c)(1-r^2)/(2r)`$, vanishing at the boundary.
+Then $`\mathrm{div}\,V=u`$. Near zero the field is $`x\int_0^1 t u(tx)\,\mathrm{d} t`$, hence smooth. Near the boundary it is radial with $`V_r=-(1-c)(1-r^2)/(2r)`$, vanishing at the boundary.
 
 Near each interior mark $`a`$ replace $`V`$ by the radial local solution $`(x-a)\int_0^1 t u(a+t(x-a))\,\mathrm{d} t`$. The difference has zero divergence on a small disc and is a rotated gradient there, by integrating its closed dual one-form. Cut off the scalar potential in that disc and add its rotated gradient. This implements the replacement on a smaller disc, preserving divergence everywhere.
 
-Let $`T_t`$ be the flow from the identity of $`V/w_t`$, $`w_t=1+t(w-1)`$. The identity $`\partial_t w_t+\operatorname{div}\,V=0`$ gives $`w_t(T_t)\det DT_t=1`$ by differentiation. Thus $`T=T_1`$ fixes all marks and $`T_*m=w\,m`$. At the model sites use $`F\circ T`$. Near a point where $`w\equiv d>0`$ and the radial replacement was made, $`T`$ acts by the factor $`d^{-1/2}`$ about that point. In the boundary collar $`T`$ is radial, with $`1-|x|^2=c(1-|T(x)|^2)`$ by the transported area of outer annuli.
+Let $`T_t`$ be the flow from the identity of $`V/w_t`$, $`w_t=1+t(w-1)`$. The identity $`\partial_t w_t+\mathrm{div}\,V=0`$ gives $`w_t(T_t)\det DT_t=1`$ by differentiation. Thus $`T=T_1`$ fixes all marks and $`T_*m=w\,m`$. At the model sites use $`F\circ T`$. Near a point where $`w\equiv d>0`$ and the radial replacement was made, $`T`$ acts by the factor $`d^{-1/2}`$ about that point. In the boundary collar $`T`$ is radial, with $`1-|x|^2=c(1-|T(x)|^2)`$ by the transported area of outer annuli.
 
 Move the marks to the prescribed sites by an area-preserving diffeomorphism $`S`$ supported in the interior [11]. Move one point along a polygonal path avoiding the others, using spare sites to avoid collisions. A constant translation is the rotated gradient of a linear function. Cutting off this potential around each short segment gives the translation near the point. The composition is a translation near each mark. Thus $`f=F\circ T\circ S^{-1}`$ has (1), the required sites and the stated boundary formula.
 
