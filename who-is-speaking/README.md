@@ -16,7 +16,7 @@ Ask of each of two statements whether anyone present could truthfully say it. Th
 
 Start with [`Cell.sameFive`](../lean/who-is-speaking/Standing.lean#L34). [`Speaker.fivePrices`](../lean/who-is-speaking/Speaker.lean#L118) compares the costs of depth and a name. The two general prices are [`Cell.exactRewrite`](../lean/who-is-speaking/NoExtraMarks.lean#L82) and [`Cell.exactBearer`](../lean/who-is-speaking/ChairPrice.lean#L56). [`Cell.sixDepthBound`](../lean/who-is-speaking/SixDepth.lean#L11) gives the population bound.
 
-[Translate the question](https://experimentsin.ai/wider-interest/formal-philosophy/essai-71/#try-it) · [Identify a record](https://experimentsin.ai/wider-interest/formal-philosophy/essai-78/#try-it)
+[What a speaker can ask](paper.md#3-what-a-speaker-can-ask) · [A complete record](paper.md#a-complete-record)
 
 ## Scope
 

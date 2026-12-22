@@ -298,15 +298,15 @@ The results concern a specified range of properties in a classical semantics. Th
 
 [^1]: Robert C. Koons, “[Sobel on Gödel’s Ontological Proof](https://robkoons.net/uploads/1/3/5/2/135276253/art_koons__sobelongodel_sontologicalproof_l.pdf#page=5),” <i>Philosophia Christi</i> 8 (2006), 235–48. Page references here and below use the author’s text dated 6 July 2005. See pp. 5–6 on substitution and §3, pp. 9–11, on intrinsic properties and uniqueness.
 
-[^2]: For the formal target with the necessity operator outside the existential quantifier, see Annika Kanckos, “[Second-Order Monadic Modal Logic with Axioms as Rules](https://link.springer.com/article/10.1007/s11225-026-10260-x),” <i>Studia Logica</i> (2026), abstract. For the diamond experiment, see Lawrence Rowland, “[A name for the diamond](https://experimentsin.ai/wider-interest/formal-philosophy/essai-07/),” <i>Experiments in AI</i>, Essai 07.
+[^2]: For the formal target with the necessity operator outside the existential quantifier, see Annika Kanckos, “[Second-Order Monadic Modal Logic with Axioms as Rules](https://link.springer.com/article/10.1007/s11225-026-10260-x),” <i>Studia Logica</i> (2026), abstract. For the diamond experiment, see Lawrence Rowland, “A name for the diamond,” <i>Experiments in AI</i>, Essai 07.
 
 [^3]: Christoph Benzmüller and Dana Scott, “[Notes on Gödel’s and Scott’s Variants of the Ontological Argument](https://link.springer.com/article/10.1007/s00605-025-02078-x),” <i>Monatshefte für Mathematik</i> 208 (2025), 569–611, figs. 7 and 12. I use the actualist clauses in Christoph Benzmüller, “[Proofs Without Nominals](https://arxiv.org/html/2609.36279v5#S2.SS1),” arXiv 2609.36279, version 5, §2.1. That section also records the possession clause in earlier work by Gödel.
 
-[^4]: For the contrasting case without essences, Lawrence Rowland, “[A finite-support countermodel to Theorem IV of Gödel’s ontological argument](https://experimentsin.ai/library/research-notes/finite-support/),” working paper, 18 December 2026. There each property examines just a finite prefix of a world.
+[^4]: For the contrasting case without essences, Lawrence Rowland, “[A finite-support countermodel to Theorem IV of Gödel’s ontological argument](../finite-support/paper.md),” working paper, 18 December 2026. There each property examines just a finite prefix of a world.
 
 [^5]: Álvaro Lozano-Robledo, “[Gödel’s Ontological Argument in Lean 4](https://github.com/alozanoroble/godel-ontological-lean/blob/6763265e1a8b7ef2db2b09b791c88302aeb0a79d/paper/godel-ontological.tex#L431-L497),” revision of 19 September 2026, §4.1, lemmas 14–15, pp. 6–7. The warning about the property domain is essential.
 
-[^6]: For the motivating case see Rowland, “[Whose change is it?](https://experimentsin.ai/wider-interest/formal-philosophy/essai-11/),” <i>Experiments in AI</i>, Essai 11. The four operations are sufficient. The last paragraph gives a different sufficient condition. See the [two transfer proofs](../lean/whose-necessity/Scott.lean#L63).
+[^6]: For the motivating case see Rowland, “Whose change is it?,” <i>Experiments in AI</i>, Essai 11. The four operations are sufficient. The last paragraph gives a different sufficient condition. See the [two transfer proofs](../lean/whose-necessity/Scott.lean#L63).
 
 [^7]: Koons, “[Sobel on Gödel’s Ontological Proof](https://robkoons.net/uploads/1/3/5/2/135276253/art_koons__sobelongodel_sontologicalproof_l.pdf#page=9),” 9–10, IN1–IN3. I include the empty intersection and quantify over arbitrary sets of properties in the surrounding mathematics. Closure only under the expressions of a particular language can be weaker. See the [representation proof](../lean/whose-necessity/Range.lean#L36).
 

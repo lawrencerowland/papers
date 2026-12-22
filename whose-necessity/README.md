@@ -16,7 +16,9 @@ What prevents a substitute from meeting the demand for necessary existence in G�
 
 [`Bearer.direct`](../lean/whose-necessity/Closure.lean#L16) gives the main profile test. [`Paper.roleEssence`](../lean/whose-necessity/Paper.lean#L47) and [`Paper.soleBearer`](../lean/whose-necessity/Paper.lean#L79) separate continuity of the role from continuity of its holder. See [`Paper.twoTables`](../lean/whose-necessity/Paper.lean#L106) for the case of Ada and Ben.
 
-[Lend the stone](https://experimentsin.ai/wider-interest/formal-philosophy/essai-07/#try-it) · [Try one rule in three rooms](https://experimentsin.ai/wider-interest/formal-philosophy/essai-12/#try-it)
+[The jeweller’s promise](paper.md#the-jewellers-promise) · [A person and a tree](paper.md#a-person-and-a-tree)
+
+The PDF preserves the original Library references. The [reading text](paper.md) links to the surviving [finite-support paper](../finite-support/).
 
 ## Scope
 

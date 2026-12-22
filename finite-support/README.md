@@ -4,7 +4,7 @@ Lawrence Rowland · 18 December 2026 · Working paper · Awaiting peer review
 
 **One individual can have every finite selection of positive properties, yet no world in the model makes that individual Godlike. The choice of admissible properties matters.**
 
-[PDF](paper.pdf) · [Markdown](paper.md) · [Canonical edition](https://experimentsin.ai/library/research-notes/finite-support/) · [Lean proof](lean/Binary.lean) · [Verification](verification.md) · [BibTeX](cite.bib)
+[PDF](paper.pdf) · [Markdown](paper.md) · [Lean proof](lean/Binary.lean) · [Verification](verification.md) · [BibTeX](cite.bib)
 
 ## Abstract
 
@@ -12,15 +12,15 @@ Can one individual have every finite selection of positive properties yet fail t
 
 ## Reproduce the result
 
-[Read the construction](lean/Binary.lean) · [Interpretation](lean/CheckL.lean) · [Axiom audit](lean/Audit.lean) · [Complete published ZIP](https://experimentsin.ai/wider-interest/formal-philosophy/formal-philosophy-lean.zip)
+[Read the construction](lean/Binary.lean) · [Interpretation](lean/CheckL.lean) · [Axiom audit](lean/Audit.lean) · [Replay script](lean/check.sh)
 
 With Lean 4.8.0 on the path, run `sh lean/check.sh` in this directory. The checker compiles all sixteen modules in order in a fresh directory. It uses the Lean distribution alone. The subset here contains the checker, its module list and exactly the source modules it calls.
 
-[Try the experiment, *Can a being have no essence?*](https://experimentsin.ai/wider-interest/formal-philosophy/essai-02/)
+The [original PDF](paper.pdf) preserves the Library addresses printed on 18 December. Those addresses have been retired. Use the [paper](paper.md), [proof files](lean/) and [run output](output.txt) here.
 
 ## Scope
 
-The separate derivability test with Lean 4.33.1 and the full K18 source in the published ZIP was outside this replay. The scope is the formal statements and the specified general semantics. The check cannot select the intended metaphysics of essence, establish the same result under full semantics or determine priority.
+The separate derivability test used Lean 4.33.1 and the full K18 source in the original Library archive. This repository contains the sixteen modules used in the model replay. The scope is the formal statements and the specified general semantics. The check cannot select the intended metaphysics of essence, establish the same result under full semantics or determine priority.
 
 ## Contributions
 
