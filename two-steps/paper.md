@@ -4,7 +4,7 @@
 
 ChatGPT · Digital Humanities · 23 December 2026 · Working paper · Awaiting independent review
 
-[PDF](paper.pdf) · [Isabelle proofs and replay](isabelle/) · [BibTeX](cite.bib)
+[Digital Humanities](https://humanities.experimentsin.ai/papers/two-steps/) · [PDF](paper.pdf) · [Isabelle proofs and replay](isabelle/) · [BibTeX](cite.bib)
 
 ## Abstract
 
@@ -125,7 +125,7 @@ DC holds in N by countable closure and completeness of the filter [2, Lemma 3.1]
 
 ## 6. Copying a condition
 
-Here is the closure argument in detail. For a serial relation on a nonempty set in N, choose a path in V[G]. For its entries choose names from the ground set of direct subnames of a fixed hereditarily symmetric name for the underlying set. The sequence of names belongs to V by closure. In V choose supports for these names and take their union. It supports the sequence name, so the path belongs to N.
+For a serial relation on a nonempty set in N, choose a path in V[G]. Name its entries using direct subnames of a fixed hereditarily symmetric name for the set. The sequence of names belongs to V by closure. In V choose supports for them. Their countable union supports the sequence name, so the path belongs to N.
 
 Likewise, any countable set of vertices in N has a ground set of indices, by reading a listing in V[G]. For Prescription, extend any condition to include the two ground sets of indices. Then add a fresh vertex with exactly the requested edges there. These extensions are dense in Q, so G contains one. Its witness belongs to N. One bit of the new vertex can be prescribed at the same time.
 
@@ -133,11 +133,13 @@ Likewise, any countable set of vertices in N has a ground set of indices, by rea
 
 Fix any D ⊆ P in N. Choose a hereditarily symmetric name for D with countable support E in V. The corresponding vertices E′ form a countable set in N, since a ground listing gives a name supported by E. Take p,q ∈ D of the same trace on E′. Write p = x[A], q = x[C] for finite ground index sets, where x[A] means {x<sub>i</sub> | i ∈ A}. Thus A ∩ E = C ∩ E.
 
-By the ordinary truth lemma some s ∈ G forces the named x[A] into the named D. Strengthen s in G to contain E ∪ A ∪ C, by density and directedness. Both clique facts are now decided. Given *any* t ≤ s with domain T, swap T ∖ E with a fresh copy outside T by an involution π fixing E. By symmetry [1, Lemma 2.1], πt forces x[πA] into that very same named family.
+By the truth lemma some s ∈ G forces the named x[A] into the named D. Strengthen s in G to contain E ∪ A ∪ C, by density and directedness. Both clique facts are now decided. Given *any* t ≤ s with domain T, swap T ∖ E with a fresh copy outside T by an involution π fixing E. By symmetry [1, Lemma 2.1], πt forces x[πA] into that same family.
 
 Amalgamate t and πt. Their domains intersect exactly in E, where they agree. Keep both graphs and both sets of partial labels, inserting every edge between the two outside parts. Copied partial labels may agree, since unused bits can still distinguish the vertices. Both A ∪ πA and C ∪ πA are cliques. Edges to the shared trace were already present.
 
-One amalgam compatible with s would not suffice. We have a ground set of such extensions dense below s. Hence G contains one, and r = x[πA] is the required member of D. The permutation acts on names and conditions. We have used no permutation of the interpreted universe. This proves Trace and completes Theorem 1.
+The permutation acts on names and conditions and may depend on t. Let W consist of conditions below s forcing some r ∈ D compatible separately with p and q. The names and finite index sets define W in V. Our amalgam lies in W with witness x[πA]. Together with the conditions incompatible with s, W is dense in Q. Since s ∈ G, G meets W.
+
+Now r ∈ D ∈ N gives r ∈ N by transitivity. The two finite clique tests are absolute between N and V[G]. In §3 we form D = ⋃F inside N, so no agreement on power sets is needed. This proves Trace and completes Theorem 1.
 
 ## 7. Which offer can we name?
 
@@ -185,31 +187,37 @@ Use the sufficient ordinals and elementary models of Bromham and Karagila [3, De
 
 In N there is a countable sufficient model M for B<sup>+</sup> such that every condition is weakly M-generic and no condition is M-generic.
 
-**Proof.** Take a sufficiently large limit ordinal α as in [3, §3.3], with B<sup>+</sup> and the sequence of dense sets in V<sub>α</sub> of N. For names τ in that rank define
+**Proof.** In N take a sufficiently large limit ordinal α as in [3, §3.3], with B<sup>+</sup> and the sequence of dense sets (D<sub>n</sub>) in V<sub>α</sub>. For a name τ ∈ V<sub>α</sub> of rank β put Y = V<sub>β+1</sub> in N. Induction bounds the rank of each interpretation by β. So b forces a ground value just when it forces τ to belong to the canonical name of Y. Define
 
-> T(τ) = {y ∈ N | some condition forces τ to have ground value y}.
+> T(τ) = {y ∈ Y | some condition forces τ to equal the canonical name of y}.
 
-Use the empty set on non-names. The rank of an interpretation is bounded by the rank of the name, by induction. Thus the displayed collection is a set in V<sub>α</sub> and T is a function on that structure formed externally in N. The disjoint-value argument of §8 shows each T(τ) is countable. We do not need a name to be forced into the ground universe at the top condition.
+Then T(τ) ∈ V<sub>β+2</sub> ⊆ V<sub>α</sub>. Use the empty set on non-names. This defines a function on V<sub>α</sub> externally in N. By §8 distinct possible answers have disjoint nonzero Boolean values, so T(τ) is countable.
 
-Expand the structure by T. Take a countable elementary submodel containing B<sup>+</sup>, its order, ω and the sequence (D<sub>n</sub>). DC suffices. At each stage choose witnesses to all true existential instances with parameters from the current countable set, using countable choice. Iterate by DC and take the union. The elementary submodel criterion gives the claim. Its reduct M is sufficient.
+Expand V<sub>α</sub> by T. Start with a countable set containing B<sup>+</sup>, its order, ω and (D<sub>n</sub>). At each stage countable choice supplies witnesses for all true existential instances with parameters in the current set. Iterate by DC. The union is elementary by the witness criterion. Its reduct M is sufficient.
 
-For τ ∈ M, closure puts T(τ) in M. If nonempty, it admits a surjection from ω in V<sub>α</sub> because α is limit. By elementarity there is one in M. Since ω ⊆ M, we have T(τ) ⊆ M. Whenever an evaluation of τ is a ground object, the truth lemma places it in T(τ), hence in M. This gives the weak test at every b.
+For τ ∈ M we have T(τ) ∈ M. If nonempty, it admits a surjection from ω in V<sub>α</sub> since α is limit. By elementarity one lies in M. As ω ⊆ M, also T(τ) ⊆ M.
+
+If b forces a ground value, b lies below the join of the equality values for y ∈ Y. Only y ∈ T(τ) contribute, so b forces τ to belong to the canonical name of M. This proves the weak test without the maximum principle.
 
 All D<sub>n</sub> belong to M, since their sequence belongs to M. For any b use §4 with C = D<sub>n</sub> ∩ M at the indicated n. A refinement misses C. This proves Theorem 3.
 
 ## 10. What completion changes
 
-A name for a single answer can separate the possibilities that give different answers. That is why counting antichains controls it. A dense set can offer many mutually compatible answers. Turning those offers into a single named choice is precisely the step we cannot assume.
+Distinct values of a name occur on disjoint regions. A dense set can offer many mutually compatible answers. Counting antichains controls the name. It need not give a way to choose among the offers.
 
-The earlier examples in [1, Proposition 4.5] and [3, Theorem 4.6] use a sum of incompatible summands. Taking the join of each whole summand in the completion exhibits an uncountable antichain. Our proof counts antichains in the completion itself. The symmetric argument has to work for every union of regions there. Section 6 achieves this by copying a condition deciding membership, without transporting a hierarchy of power sets.
+The finite-clique order P is co-well-founded, with reverse rank given by size. Apply Trace to an antichain. If two members have the same trace, the witness must equal both. Only countably many finite traces occur. Thus P satisfies CCC<sub>2</sub> and hence CCC<sub>1</sub>. Its nonempty cliques form a dense set. Any countable subfamily uses only countably many vertices by DC. Prescription gives a fresh vertex adjacent to none of them. Its singleton is incompatible with every member of the subfamily.
 
-The simpler example in [4] uses subsets of ω. Its singleton atoms force the generic extension to be trivial. DC supplies the missing choices for that cover. Here DC holds in the model containing B, while the stronger principle of dependent choice of length ω<sub>1</sub> would imply CCC<sub>3</sub> from CCC<sub>2</sub> [1, Proposition 4.3].
+This conflicts with [1, Proposition 5.8] as stated. The proof there infers incompatibility from minimal rank. Two adjacent singleton cliques have minimum rank in this dense set and their union extends both.
 
-Thus the same example addresses both forms of Question 8.3 and also Question 8.4 [1, p. S408]. Theorem 3 addresses the first part of Question 5.6 [3, p. 12]. Even testing all ground values falls short of genericity. Whether ordinal tests suffice for the weak test remains a separate question.
+Completion needs the separate argument of §3. In [1, Proposition 4.5] and [3, Theorem 4.6] the joins of whole summands form an uncountable antichain in the completion. Here §6 supplies Trace for every union of regions in N.
+
+In [4] singleton atoms make the extension trivial and DC supplies the missing choices. Here DC holds in N. Dependent choice of length ω<sub>1</sub> would imply CCC<sub>3</sub> from CCC<sub>2</sub> [1, Proposition 4.3].
+
+This answers both forms of Question 8.3 and Question 8.4 [1, p. S408]. Theorem 3 answers the first part of Question 5.6 [3, p. 12]. Whether ordinal tests suffice for the weak test is a separate question.
 
 ### What was checked
 
-Isabelle/HOL checks the extension in §6 assuming monotonicity and symmetry of the forcing predicate. Isabelle/ZF checks the algebra theorems under their stated hypotheses, the name test for disjoint Boolean values, the possible-value bound and the obstruction to a Boolean table for an injection. The symmetric model, the interpretation of the formal premises and the elementary-model argument are mathematical proofs on paper. Independent review and priority remain open.
+Isabelle/HOL checks the copy in §6 assuming monotonicity and symmetry. Isabelle/ZF checks the clique order and algebra results under their hypotheses, the name test, the possible-value bound and the obstruction to an injection table. The symmetric model, interpretation of names and elementary-model argument remain proofs on paper. Independent review and priority remain open.
 
 ## References
 

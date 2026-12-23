@@ -1,11 +1,11 @@
 section \<open>Dependency checks\<close>
-theory Two_Steps_ZF_Audit imports Name_Test
+theory Two_Steps_ZF_Audit imports Name_Test Clique_Review
 begin
 
 text \<open>Compare the imports and primitive axioms with the ZF theory
   itself. The only permitted extra entries are the named equations
   produced by the definitions in this session. Check the proofs of
-  all 114 named lemmas and theorems, including the stated implications.\<close>
+  all 118 named lemmas and theorems, including the stated implications.\<close>
 
 ML \<open>
   val checked = @{thms
@@ -23,6 +23,10 @@ ML \<open>
     Clique_Order.clique_is_order
     Clique_Order.add_one_vertex
     Clique_Order.together_span
+    Clique_Review.review_clique_ccc
+    Clique_Review.review_no_thinning
+    Clique_Review.review_reverse_wf
+    Clique_Review.review_clique_order
     Count_Regions.points_together
     Count_Regions.count_by_trace
     Count_Regions.completed_ccc
@@ -180,7 +184,7 @@ ML \<open>
       commas (sort_strings additions))
   fun lineage thy = map Context.theory_long_name (Theory.ancestors_of thy)
   val ancestors = subtract (op =) (lineage @{theory ZF}) (lineage @{theory})
-  val expected = ["ZF", "Clique_Algebra", "Clique_Order", "Count_Regions", "Countable_Picks", "Dense_Requests", "Finite_Images", "Finite_Labels", "Missing_Offers", "More_Vertices", "Name_Test", "Neighbours", "No_Injection", "Possible_Values", "Region_Tools", "Trace_Bridge", "Two_Steps", "Vertex_Names"]
+  val expected = ["ZF", "Clique_Algebra", "Clique_Order", "Clique_Review", "Count_Regions", "Countable_Picks", "Dense_Requests", "Finite_Images", "Finite_Labels", "Missing_Offers", "More_Vertices", "Name_Test", "Neighbours", "No_Injection", "Possible_Values", "Region_Tools", "Trace_Bridge", "Two_Steps", "Vertex_Names"]
   val _ = if sort_strings (map Long_Name.base_name ancestors) = sort_strings expected then ()
     else error ("Unexpected theories beyond ZF. Got " ^ commas ancestors)
   val _ = writeln ("Checked " ^ string_of_int (length checked) ^

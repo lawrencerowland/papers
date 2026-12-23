@@ -13,6 +13,7 @@ BRANCHES = {
     'Dense_Bridge': ('HOL', 'dense_bridge'),
     'Two_Steps': ('ZF', 'two_step_cover'),
     'Clique_Algebra': ('ZF', 'single_algebra'),
+    'Clique_Review': ('ZF', 'review_clique_order'),
     'No_Injection': ('ZF', 'no_boolean_injection'),
 }
 
@@ -64,6 +65,7 @@ def build(path, verbose=False, fail=None):
     args = ['isabelle', 'build', '-j', '1', '-o', 'threads=2', '-o', 'timeout=180', '-c', '-D', str(path)]
     run = subprocess.run(args, capture_output=True, text=True, errors='replace')
     out = run.stdout + run.stderr
+    require('Consumer thread failure' not in out, f'Isabelle background task failed for {path.name}: {out[-1600:]}')
     ok = (run.returncode == 0) if fail is None else (run.returncode != 0 and re.search(fail, out))
     if fail is not None and 'Failed to' in fail:
         ok = ok and path.name == 'Check' and '/Check/' in out
@@ -89,8 +91,12 @@ def mutation(target, mode, verbose):
         v = path.read_text(encoding='utf-8')
         if mode == 'gap':
             front, proof = v.split('theorem ' + theorem + ':', 1)
-            statement, rest = proof.split('\nproof', 1)
-            require(rest.rstrip().endswith('qed\n\nend'), 'Last proof expected')
+            if target == 'Clique_Review':
+                statement, rest = proof.split('\n  unfolding P_def r_def', 1)
+                require(rest.rstrip().endswith('\nend'), 'Last proof expected')
+            else:
+                statement, rest = proof.split('\nproof', 1)
+                require(rest.rstrip().endswith('qed\n\nend'), 'Last proof expected')
             v = front + 'theorem ' + theorem + ':' + statement + '\nsorry\n\nend\n'
             error = r'A theorem has an unclosed hypothesis or uses a proof oracle'
         elif mode == 'extra':
@@ -116,6 +122,10 @@ def mutation(target, mode, verbose):
                     "\\<and> \\<not>strong_ccc(C,incl_order(C)) \\<and>",
                     "\\<and> strong_ccc(C,incl_order(C)) \\<and>"
                 ],
+                "Clique_Review": [
+                    "req_ccc(P,r) \\<and> \\<not>strong_ccc(P,r)",
+                    "req_ccc(P,r) \\<and> strong_ccc(P,r)"
+                ],
                 "No_Injection": [
                     "shows \"\\<not>injects_into_clique(X,R,b,A)\"",
                     "shows \"injects_into_clique(X,R,b,A)\""
@@ -131,7 +141,7 @@ def mutation(target, mode, verbose):
 def main():
     flags = argparse.ArgumentParser(description=__doc__)
     flags.add_argument('--inventory', action='store_true', help='Only compare the sources to the audit indexes.')
-    flags.add_argument('--controls', action='store_true', help='Also try 15 alterations in temporary copies.')
+    flags.add_argument('--controls', action='store_true', help=f'Also try {3 * len(BRANCHES)} alterations in temporary copies.')
     flags.add_argument('--verbose', action='store_true')
     opt = flags.parse_args()
     source_check()

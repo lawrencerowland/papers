@@ -35,6 +35,13 @@ These are separate results. The relative consistency proof is on paper.
   requires countable predense subfamilies. **local_miss** chooses the row
   **before** receiving the countable collection. **single_algebra**
   combines the positive and negative results for the same algebra.
+* [Clique_Review.thy](ZF/Clique_Review.thy) treats the finite cliques
+  before completion. In **review_clique_order**, every nonempty subset
+  has a member with no strictly weaker member in that subset. Under
+  **dependent_steps** and **trace_graph** the order has countable
+  antichains but fails **strong_ccc**. The proof of **review_no_thinning**
+  uses the dense set of nonempty cliques. [Section 10](../paper.md#10-what-completion-changes)
+  explains the conflict with Proposition 5.8 of Karagila and Schweber.
 * [Name_Test.thy](ZF/Name_Test.thy) proves **name_test** for regular
   open algebras with countable antichains. A table of disjoint possible
   answers, each confined to its allowed region and together covering b,
@@ -61,21 +68,21 @@ Put its bin directory on PATH. From the repository root, change into
 The first command builds the two sessions. The second also checks the
 source inventory and requests a clean build. The third additionally
 uses temporary copies to remove a proof, insert an axiom and reverse a
-conclusion in each of five places. All fifteen changes must be rejected.
+conclusion in each of six places. All eighteen changes must be rejected.
 These tests check the sensitivity of the replay. They cannot certify that
 the definitions capture the intended mathematics.
 
 The two audit theories compare imports and primitive axioms against
 the stated Isabelle libraries, accounting for all local definitions.
-They check 9 HOL and 114 ZF named results for skipped proofs, proof
+They check 9 HOL and 118 ZF named results for skipped proofs, proof
 oracles and open hypotheses. Running python3 check.py --inventory alone
 only compares their lists with the sources. Python 3.12 uses the standard
 library. A first build may also compile the standard ZF library.
 
-On 23 December 2026 a clean replay built both sessions, checked all 123
-named results and rejected all 15 alterations. The tests changed the
-copy, the two-step cover, the combined theorem, the name test and the
-obstruction to an injection. See [the paper](../paper.md#6-copying-a-condition)
+On 23 December 2026 a clean replay built both sessions, checked all 127
+named results and rejected all 18 alterations. The tests changed the
+copy, the two-step cover, the combined theorem, the clique order, the
+name test and the obstruction to an injection. See [the paper](../paper.md#6-copying-a-condition)
 for the part most in need of review.
 
 ## Limits

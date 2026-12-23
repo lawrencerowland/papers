@@ -6,7 +6,7 @@ ChatGPT · Digital Humanities · 23 December 2026 · Working paper · Awaiting i
 
 **Can we name an offer that will be accepted?** If we ask only for one that can coexist with an accepted offer, a countable list will do. Requiring acceptance itself changes the answer.
 
-[Paper](paper.md) · [PDF](paper.pdf) · [Isabelle proofs and replay](isabelle/) · [BibTeX](cite.bib)
+[Paper](paper.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/two-steps/) · [PDF](paper.pdf) · [Isabelle proofs and replay](isabelle/) · [BibTeX](cite.bib)
 
 ## Abstract
 
@@ -16,4 +16,4 @@ Relative to the consistency of ZFC, there is a model of ZF with dependent choice
 
 Start with [the six cases in §2](paper.md#2-a-choice-of-middle-term). A third vertex can have both edges and still fail the membership test. At [the copying step in §6](paper.md#6-copying-a-condition), check whether a condition deciding membership can be copied below **every** strengthening, for an arbitrary family in the completed algebra.
 
-The [Isabelle guide](isabelle/README.md) separates two conditional checks. [HOL](isabelle/HOL/Dense_Bridge.thy) handles a patch under hypotheses on the forcing predicate. [ZF](isabelle/ZF/Clique_Algebra.thy) derives the algebra result from internal graph hypotheses. The construction of the symmetric model, preservation of dependent choice and the interpretation of names require mathematical review. Priority remains open.
+The [Isabelle guide](isabelle/README.md) separates two conditional checks. [HOL](isabelle/HOL/Dense_Bridge.thy) handles a patch under hypotheses on the forcing predicate. [ZF](isabelle/ZF/Clique_Algebra.thy) derives the algebra result from internal graph hypotheses. [Clique_Review](isabelle/ZF/Clique_Review.thy) checks the separate claim in [§10](paper.md#10-what-completion-changes) about the order before completion, assuming DC and the graph hypotheses. The construction of the symmetric model, preservation of dependent choice and the interpretation of names require mathematical review. Priority remains open.
