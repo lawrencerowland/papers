@@ -4,7 +4,7 @@ Shakespeare Scholarship, Experiments in AI · 18 December 2026 · Working paper 
 
 **The entries through the two velvet cloaks give £152 14s. A second arrangement by week gives the same sum. The account includes an earlier loan, so the total alone cannot measure new cash.**
 
-[PDF](paper.pdf) · [Markdown](paper.md) · [Canonical edition](https://experimentsin.ai/library/research-notes/henslowe-1598/) · [Ledger](henslowe-1598.csv) · [Verification](verification.md) · [BibTeX](cite.bib)
+[PDF](paper.pdf) · [Markdown](paper.md) · [Cite this note](#cite-this-note) · [Ledger](henslowe-1598.csv) · [Verification](verification.md) · [BibTeX](cite.bib)
 
 ## Abstract
 
@@ -16,7 +16,13 @@ Neil Carson suggests that Henslowe’s October subtotal is £10 too high. Adding
 
 Run `node reckoning.js` in this directory. To reproduce the CSV, run `node reckoning.js csv`. On this release all 59 data rows and the header match, field for field. The program writes CRLF separators between records. The published file uses LF, so allow for line endings in a byte comparison. Read the folios in manuscript order. The ledger gives finding aids and editorial choices, with links to the manuscript.
 
-[Try the experiment, *Who paid for the cloaks?*](https://experimentsin.ai/wider-interest/shakespeare-scholarship/essai-07/)
+## Cite this note
+
+Shakespeare Scholarship, Experiments in AI. [*Philip Henslowe’s £152 14s and the Admiral’s Men in 1598*](https://github.com/lawrencerowland/papers/tree/main/henslowe-1598/). Working paper, 18 December 2026. [BibTeX](cite.bib).
+
+## The fuller study
+
+[*What Did the Players Owe?*](https://humanities.experimentsin.ai/papers/players-owe/) (22 December 2026) puts the October sum in a longer account of the players’ debts. [Start with the two velvet cloaks (§6)](https://humanities.experimentsin.ai/papers/players-owe/#sec-6) or [check the £10 objection (§7)](https://humanities.experimentsin.ai/papers/players-owe/#sec-7). Cite that study separately if you use its argument.
 
 ## Scope
 
