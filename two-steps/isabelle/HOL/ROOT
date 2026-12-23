@@ -1,0 +1,4 @@
+session Two_Steps_HOL = HOL +
+  options [document = false, quick_and_dirty = false]
+  sessions "HOL-Library"
+  theories Two_Steps_HOL_Audit

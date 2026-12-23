@@ -1,0 +1,3 @@
+session Two_Steps_ZF = ZF +
+  options [document = false, quick_and_dirty = false]
+  theories Two_Steps_ZF_Audit
