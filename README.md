@@ -2,6 +2,18 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
 
+## [Understated 24-hour highs in U.S. flood bulletins](river-highs/)
+
+*Hydrology and emergency management* · **Working paper · Awaiting independent review** · In 401 bulletins, the reported high fell below a reading published earlier in the same 24 hours. A check for reviewers starts with two statements from one gauge.
+
+[PDF](river-highs/paper.pdf) · [Markdown](river-highs/paper.md) · [Gauge comparisons](river-highs/sections.csv) · [Verification](river-highs/verification.md)
+
+## [The weather before the news](westminster-chimes/)
+
+*Acoustics and meteorology* · **Working paper · Awaiting independent review** · Across 190 usable broadcasts, the pitch of the Westminster chimes estimated a six-hour London temperature with a mean absolute error of 0.65°C.
+
+[PDF](westminster-chimes/paper.pdf) · [Markdown](westminster-chimes/paper.md) · [Broadcasts](westminster-chimes/broadcasts.csv) · [Verification](westminster-chimes/verification.md)
+
 ## [Whose necessity?](whose-necessity/)
 
 *Formal philosophy* · **Working paper · Awaiting independent review** · A match at every world can leave the original absent. The profile test identifies exactly what Scott’s clause preserves.
@@ -58,6 +70,6 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries and interactive trials. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
