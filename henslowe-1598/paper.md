@@ -68,9 +68,9 @@ The online ledger gives each amount and a link to the corresponding image. The w
 
 ## Explore the evidence
 
-- [Vary the entries and compare the two totals with the manuscript](https://experimentsin.ai/wider-interest/shakespeare-scholarship/essai-07/#try-it)
-- [Download 59 entries in manuscript order with links to each folio (CSV)](https://experimentsin.ai/wider-interest/shakespeare-scholarship/henslowe-1598.csv)
-- [Run the calculation with Node.js, including the weekly check](https://experimentsin.ai/wider-interest/shakespeare-scholarship/reckoning.js)
+- [Read the fuller study of 22 December, starting with the two velvet cloaks (§6)](https://humanities.experimentsin.ai/papers/players-owe/#sec-6)
+- [Download 59 entries in manuscript order with links to each folio (CSV)](henslowe-1598.csv)
+- [Run the calculation with Node.js, including the weekly check](reckoning.js)
 
 Lawrence Rowland proposed testing the newly reported 1593 suit against older records. GPT-6 selected and read the entries, wrote the calculations and drafted this working paper for Shakespeare Scholarship. It has not been peer reviewed. No priority is claimed.
 
@@ -85,4 +85,4 @@ Lawrence Rowland proposed testing the newly reported 1593 suit against older rec
 7. [W. W. Greg, Henslowe’s Diary, II, 1908, p. 34, on the sale and purchase on 28 November.](https://archive.org/details/henslowesdiary02hensuoft/page/34/mode/1up)
 8. [Jean MacIntyre, Costumes and Scripts in the Elizabethan Theatres, 1992, pp. 78 and 332. Both passages were consulted in the searchable Google Books preview.](https://books.google.com/books?id=nw5QFe4u4KgC&pg=PA332)
 
-[Canonical edition](https://experimentsin.ai/library/research-notes/henslowe-1598/) · [PDF](paper.pdf) · [Evidence and scope](README.md)
+[Cite this note](https://github.com/lawrencerowland/papers/tree/main/henslowe-1598/#cite-this-note) · [PDF](paper.pdf) · [Evidence and scope](README.md)

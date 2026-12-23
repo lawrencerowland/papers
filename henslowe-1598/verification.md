@@ -16,9 +16,11 @@ Run `node reckoning.js` in this directory. To reproduce the CSV, run `node recko
 
 ## Published inputs
 
-- [Paper](https://experimentsin.ai/library/research-notes/henslowe-1598/)
-- [PDF](https://experimentsin.ai/library/research-notes/henslowe-1598/henslowe-1598.pdf)
-- [henslowe-1598.csv](https://experimentsin.ai/wider-interest/shakespeare-scholarship/henslowe-1598.csv)
-- [reckoning.js](https://experimentsin.ai/wider-interest/shakespeare-scholarship/reckoning.js)
+- [Paper of 18 December](paper.md)
+- [PDF](paper.pdf)
+- [henslowe-1598.csv](henslowe-1598.csv)
+- [reckoning.js](reckoning.js)
+
+On 23 December 2026 the reading and download links were updated. The [original PDF](https://github.com/lawrencerowland/papers/blob/75f81a39a5ed22c4ac6fb99f6b1a48cb8311dd90/henslowe-1598/paper.pdf) remains available. The text of the argument, group byline, ledger, program and recorded results are unchanged. The [fuller study of 22 December](https://humanities.experimentsin.ai/papers/players-owe/#sec-6) has its own citation.
 
 The [checksums](../SHA256SUMS) cover the files in this edition.
