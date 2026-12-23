@@ -2,6 +2,12 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
 
+## [Two steps to a countable family](two-steps/)
+
+*Foundations of mathematics* · **Working paper · Awaiting independent review** · A countable family can get within two steps of every offer. A single step can fail in every nonzero interval, even with dependent choice.
+
+[PDF](two-steps/paper.pdf) · [Markdown](two-steps/paper.md) · [Isabelle and verification](two-steps/isabelle/)
+
 ## [Understated 24-hour highs in U.S. flood bulletins](river-highs/)
 
 *Hydrology and emergency management* · **Working paper · Awaiting independent review** · In 401 bulletins, the reported high fell below a reading published earlier in the same 24 hours. A check for reviewers starts with two statements from one gauge.
@@ -70,6 +76,6 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
-The [Library](https://experimentsin.ai/library.html) holds the wider enquiries and interactive trials. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
+The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.

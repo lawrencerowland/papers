@@ -14,13 +14,13 @@ Can one individual have every finite selection of positive properties yet fail t
 
 [Read the construction](lean/Binary.lean) · [Interpretation](lean/CheckL.lean) · [Axiom audit](lean/Audit.lean) · [Replay script](lean/check.sh)
 
-With Lean 4.8.0 on the path, run `sh lean/check.sh` in this directory. The checker compiles all sixteen modules in order in a fresh directory. It uses the Lean distribution alone. The subset here contains the checker, its module list and exactly the source modules it calls.
+With Lean 4.8.0 on the path, run `sh lean/check.sh` in this directory. The checker compiles all sixteen modules in order in a fresh directory. It uses the Lean distribution alone. The second check reuses the model sources and adds [one proof](lean/full/NoProof.lean) and [its runner](lean/full/check.py).
 
 The [original PDF](paper.pdf) preserves the Library addresses printed on 18 December. Those addresses have been retired. Use the [paper](paper.md), [proof files](lean/) and [run output](output.txt) here.
 
 ## Scope
 
-The separate derivability test used Lean 4.33.1 and the full K18 source in the original Library archive. This repository contains the sixteen modules used in the model replay. The scope is the formal statements and the specified general semantics. The check cannot select the intended metaphysics of essence, establish the same result under full semantics or determine priority.
+The [separate derivability check](verification.md#derivability-in-the-calculus) uses Lean 4.33.1 and Lindheim’s full K18 source from Zenodo. The scope is the formal statements and the specified general semantics. The check cannot select the intended metaphysics of essence, establish the same result under full semantics or determine priority.
 
 ## Contributions
 

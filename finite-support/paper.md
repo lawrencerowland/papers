@@ -46,7 +46,7 @@ Admit finitely supported functions at each higher type, with permutations acting
 
 Ax1GenTwo makes the joint possession of a collection of positive properties positive whenever the collection has at least two distinct members. The collection of all positives qualifies. It includes the universal property and the first zero test. Its conjunction is Godlikeness, which is empty here and hence cannot be positive. The difference between two conjuncts and at least two members is decisive.
 
-To replay the model, run `sh lean/check.sh` with Lean 4.8.0 from the directory containing this paper. Binary.lean verifies the formulas and CheckL.lean interprets Lindheim’s language [4]. The separate replay of full/NoProof.lean in the original Library archive uses the full K18 source [4] and Lean 4.33.1. Soundness rules out derivations of Theorem IV and modal collapse from the stated theory. Adding Ax1GenTwo makes both derivable by Lindheim’s validity result and completeness.
+To replay the model, run `sh lean/check.sh` with Lean 4.8.0 from the directory containing this paper. Binary.lean verifies the formulas and CheckL.lean interprets Lindheim’s language [4]. The separate replay of [NoProof.lean](lean/full/NoProof.lean) in this repository uses the full K18 source [4] and Lean 4.33.1. Soundness rules out derivations of Theorem IV and modal collapse from the stated theory. Adding Ax1GenTwo makes both derivable by Lindheim’s validity result and completeness.
 
 ## Scope of the result
 
