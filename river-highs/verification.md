@@ -2,7 +2,7 @@
 
 [Paper](paper.pdf) · [Reading copy](paper.md) · [Python check](verify.py) · [Edition checksums](../SHA256SUMS)
 
-The shortest check needs two original statements. The numerical audit starts with the 792 sections in which the published observations already conflicted with the high. It requires Python 3.10 or later and the four CSV files here, with no packages or network access. Run these commands inside this directory.
+The shortest check needs two original statements. The [initial screen](#repeating-the-initial-screen) can be tested on one public batch. The numerical audit starts with the 792 sections in which the published observations already conflicted with the high. It requires Python 3.10 or later and sections.csv, williamson.csv, impacts.csv and replay.csv, with no packages or network access. Run these commands inside this directory.
 
 ```sh
 python3 verify.py
@@ -37,8 +37,37 @@ All times in the data are UTC. Heights are in feet above the gauge datum. Read i
 - [impacts.csv](impacts.csv) preserves the first split across a stated local impact level in each of 27 gauge-years. The fields `ea` and `end` give the earlier minute and the endpoint. A vertical bar separates multiple levels in one section. The script checks the margins and counts 16 corroborated cases. Local damage and receipt of a warning require separate evidence.
 - [replay.csv](replay.csv) covers the distinct decision-time study on 20–21 December 2026. Compare the latest sample in a report released before issue with the latest pre-issue sample in a later export. A match requires the quoted minute and height within 0.051 ft. On day two they match 23 and 1 of 26 quotations respectively. Both methods put the stage on the same side of the flood threshold in all 51 comparisons with a stated threshold.
 
+## Repeating the initial screen
+
+To test how the comparisons were selected, use [screen.py](screen.py) and [batches.csv](batches.csv) next to sections.csv. The program reads local files, checks their SHA-256 digests and extracts the reported stages before consulting the saved flags. It makes no network requests. With no input it checks only that the manifest covers both product types without gaps or overlaps.
+
+### One public example
+
+Save the original bytes of the [FLS statements for 1–15 January 2022 UTC](https://iem.weather.im/cgi-bin/afos/retrieve.py?pil=FLS&sdate=2022-01-01T00%3A00Z&edate=2022-01-16T00%3A00Z&fmt=text&order=asc&limit=9999) as `statements.txt`. This single batch is about 2.5 MB. A text editor may change line endings or remove bulletin separators. From this directory run
+
+```sh
+python3 screen.py statements.txt
+```
+
+The file contains 1,238 bulletins and 1,223 point sections. The parser identifies 436 usable highs. The numbers of comparable sections under the three time rules in [Table C1](paper.pdf#page=16) are 347, 344 and 342. The corresponding flags number 15, 14 and 11. All 11 match the saved selection. This example uses statements alone. Both FLS and FLW are required for complete coverage.
+
+### Scope of the check
+
+We reran the screen on the 141 original archive responses available for January 2024 through November 2026. They yielded 93,840 point sections with 34,213 usable highs. All 547 initial flags and earlier witnesses matched sections.csv. Where several observations tied for the highest value, the saved witness had to be one of them. This is a repeat calculation on the same records. The later USGS review is a separate test.
+
+| UTC interval | Bulletins | Comparable with 30-minute margin | Flags | With tied maxima |
+| --- | ---: | ---: | ---: | ---: |
+| 2024 | 48,436 | 17,434 | 267 | 8 |
+| 2025 | 43,357 | 8,022 | 120 | 4 |
+| January–November 2026 | 36,291 | 6,356 | 160 | 3 |
+| Combined | 128,084 | 31,812 | 547 | 15 |
+
+The manifest specifies the original Iowa archive requests. In the example address, replace `pil`, `sdate` and `edate` with the product kind and the two UTC dates at 00:00, leaving the other options unchanged. Each digest covers the uncompressed response. The 241 original batch counts sum to 210,730. The original extraction log records one duplicate in 2026, leaving 210,729 products. That duplicate falls outside the 141-batch check.
+
+Supply one or more unaltered text or gzip files as arguments. The program assigns the year from the issue time, rejects missing heights, groups by office, gauge and event within year, and discards conflicting stages at the same observation minute. It uses a strictly earlier bulletin and an observation after the start and before the end of the stated day. It then checks the day counted back from issue and the 30-minute margin. The discrepancy must exceed 0.11 feet. Comparison with sections.csv covers uninterrupted paired input from 1 January of each year, plus the single-file example when run alone. Missing inputs can change the maximum.
+
 ## Reproduction limits
 
-The denominator of 49,426, the choice of the highest qualifying earlier reading, the exclusion decisions and the complete hydrographs would require a fresh extraction from [Iowa State’s NWS archive](https://mesonet.agron.iastate.edu/nws/text.php) and USGS parameter 00065. [Annex C](paper.pdf#page=16) specifies the filters. The saved data support an audit of the selected records and their arithmetic. They cannot establish a population error rate. Archive data may be revised.
+We did not rerun the entire five-year selection. Verifying all 49,426 comparisons requires the remaining original bulletin batches. Independently checking exclusions and complete hydrographs also requires [USGS observations](https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous) for parameter 00065. [Annex C](paper.pdf#page=16) specifies the filters. These records cannot establish a population error rate. Archive data may be revised.
 
 Only aggregate scores survive for the separate 2021 matched comparison. Of 46 selected and 46 comparison gauges, the shorter interval matched 36 and 0, the full day 5 and 44, and neither 5 and 2. These counts appear in Table 2. They cannot be recalculated from the 2022–2026 rows. The other annexes give direct references for their case studies. No operational system, private records or material about individuals is needed to run the checks.
