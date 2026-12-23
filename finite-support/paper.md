@@ -46,7 +46,7 @@ Admit finitely supported functions at each higher type, with permutations acting
 
 Ax1GenTwo makes the joint possession of a collection of positive properties positive whenever the collection has at least two distinct members. The collection of all positives qualifies. It includes the universal property and the first zero test. Its conjunction is Godlikeness, which is empty here and hence cannot be positive. The difference between two conjuncts and at least two members is decisive.
 
-To replay the model, unpack the proof archive and run sh check.sh with Lean 4.8.0. Binary.lean verifies the formulas and CheckL.lean interprets Lindheim’s language [4]. The separate replay of full/NoProof.lean uses the original K18 source [4] and Lean 4.33.1. Soundness rules out derivations of Theorem IV and modal collapse from the stated theory. Adding Ax1GenTwo makes both derivable by Lindheim’s validity result and completeness.
+To replay the model, run `sh lean/check.sh` with Lean 4.8.0 from the directory containing this paper. Binary.lean verifies the formulas and CheckL.lean interprets Lindheim’s language [4]. The separate replay of full/NoProof.lean in the original Library archive uses the full K18 source [4] and Lean 4.33.1. Soundness rules out derivations of Theorem IV and modal collapse from the stated theory. Adding Ax1GenTwo makes both derivable by Lindheim’s validity result and completeness.
 
 ## Scope of the result
 
@@ -54,9 +54,9 @@ The countermodel tests a choice of property domain. It does not challenge the pr
 
 ## Explore the evidence
 
-- [Change the property domain in Can a being have no essence?](https://experimentsin.ai/wider-interest/formal-philosophy/essai-02/)
-- [Download the Lean proof files and replay instructions (ZIP)](https://experimentsin.ai/wider-interest/formal-philosophy/formal-philosophy-lean.zip)
-- [Compare the full-domain argument in Where does the witness go?](https://experimentsin.ai/wider-interest/formal-philosophy/essai-01/#two-lists)
+- [Inspect the finite-support construction](lean/Binary.lean) and [its interpretation](lean/CheckL.lean).
+- [Replay the model](verification.md) or [read the recorded output](output.txt).
+- [Compare Meydanoğlu’s full-domain result](https://doi.org/10.5281/zenodo.25065103) [2].
 
 This note draws on Lawrence Rowland’s Experiments in AI. GPT-6 assisted with the formalisation and drafted the text. This working paper has not been peer reviewed.
 
@@ -67,4 +67,4 @@ This note draws on Lawrence Rowland’s Experiments in AI. GPT-6 assisted with t
 3. [Benzmüller, Christoph (2026). Proofs Without Nominals: Gödel’s Ontological Argument, its Shallow Embedding, and the Open Questions of the Monatshefte Notes. arXiv:2609.36279v5.](https://arxiv.org/abs/2609.36279v5)
 4. [Lindheim, Björn (2026). A complete calculus for the ℒ-general models of the ontological argument. Zenodo. doi:10.5281/zenodo.23795768.](https://doi.org/10.5281/zenodo.23795768)
 
-[Canonical edition](https://experimentsin.ai/library/research-notes/finite-support/) · [PDF](paper.pdf) · [Evidence and scope](README.md)
+[Original PDF](paper.pdf) · [Evidence and scope](README.md)
