@@ -6,7 +6,7 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 **Can a pass rise from a quarter to three quarters of the way up a mountain while the area above every height stays the same?** Yes, even with both summits and the pass fixed on the map, provided the gradient can vary fast enough near the saddle.
 
-[Typeset PDF](paper.pdf) · [Full text](paper.md) · [Verification](verification.md) · [Numerical results](output.txt) · [BibTeX](cite.bib)
+[Typeset PDF](paper.pdf) · [Full text](paper.md) · [Verification](verification.md) · [Lean 4 proofs](lean/) · [Numerical results](output.txt) · [BibTeX](cite.bib)
 
 ![Two peaks with a pass at one quarter or three quarters. Half of the ground is above the dashed height in both examples.](passes.png)
 
@@ -19,6 +19,8 @@ The condition is the convergence of the Osgood integral of the gradient modulus.
 In the convergent case we construct a function on a disc with a uniform height distribution, prescribed peak and saddle positions and any compatible distinct merger heights in the open unit interval. A two-peak pass can move continuously through that entire interval. The construction covers any finite full binary tree with at least two leaves and positive smooth branch allocations as specified in Theorem 2.
 
 ## Check the draft
+
+- The [independent Lean 4 formalisation](lean/) verifies Theorem 1 and the sharp order in §4. The §4 proof constructs a different terrain from the one in the draft. Theorem 2 and the transport arguments remain outside the formalisation. The manuscript is unchanged.
 
 - Sections 3–4 of the [proof](paper.pdf) give the obstruction. Sections 5–8 construct the saddle. Sections 9–12 realise the tree. Section 13 derives a related example from earlier work on mixing.
 - Run `python3 verify.py` and `python3 transport.py` with NumPy and SciPy. Both scripts use assertions. The [verification record](verification.md) explains exactly what they check.

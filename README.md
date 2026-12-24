@@ -66,7 +66,7 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 *Analysis and geometry* · **Draft 1 · Not reviewed** · The area above every height is fixed. Can a pass move from a quarter to three quarters of the way up while both peaks and the saddle stay in place? The answer depends on how rapidly the gradient can change.
 
-[PDF](mountain-passes/paper.pdf) · [Markdown](mountain-passes/paper.md) · [Saddle check](mountain-passes/verify.py) · [Transport check](mountain-passes/transport.py) · [Verification](mountain-passes/verification.md)
+[PDF](mountain-passes/paper.pdf) · [Markdown](mountain-passes/paper.md) · [Lean 4 proofs](mountain-passes/lean/) · [Saddle check](mountain-passes/verify.py) · [Transport check](mountain-passes/transport.py) · [Verification](mountain-passes/verification.md)
 
 ## [Can every finite test pass while the conclusion fails?](finite-support/)
 

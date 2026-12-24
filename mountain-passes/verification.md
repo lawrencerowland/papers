@@ -4,7 +4,21 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 [Paper](paper.pdf) · [Run output](output.txt) · [Source](paper.tex)
 
-The theorems rest on mathematical arguments. The numerical tests check selected formulas at finite scales. They neither certify the proofs nor establish priority.
+## Formal verification · 24 December 2026
+
+[Lean 4 project and replay instructions](lean/) · [Root import](lean/MountainPasses.lean) · [Dependency and mutation audit](lean/verify.py)
+
+The 21 December manuscript is unchanged. ChatGPT developed the independent formalisation under Lawrence Rowland’s direction. It checks the following results from Draft 1 in Lean 4.24.0 with pinned mathlib dependencies.
+
+- **Theorem 1.** The [circle lemma](lean/MountainPasses/Circle.lean#L126) follows by compact separation and short rising segments. This argument assumes neither an optimal path nor a path-connected limiting continuum. [Both estimates in (2)](lean/MountainPasses/Law.lean#L115), [Osgood divergence and infinite density](lean/MountainPasses/Law.lean#L129), [almost-everywhere finiteness](lean/MountainPasses/Density.lean#L48), [the common null set](lean/MountainPasses/Family.lean#L25), [connected families](lean/MountainPasses/Family.lean#L77) and the [uniform-law exclusion](lean/MountainPasses/Family.lean#L38) are checked.
+- **Section 4.** A [different explicit two-peak terrain](lean/MountainPasses/Sharpness.lean#L88) attains the sharp order for a divergent Osgood integral. Its [upper bound (3)](lean/MountainPasses/Upper.lean#L136) has constant 136/π multiplying one plus the truncated integral. This proves the proposition by an alternative construction. The draft’s polar interpolation has not been formalised.
+- **Limits.** Theorem 2, including exact local area balance, arbitrary merger trees, smooth transport and parameter dependence, remains outside this replay. Formal checking does not establish priority or replace independent mathematical review.
+
+The replay passed all 47 selected transitive axiom checks and rejected six altered statements. Only `propext`, `Classical.choice` and `Quot.sound` were reported. The [project guide](lean/) explains the hypotheses and the proof choices.
+
+## Numerical verification
+
+The numerical tests below check selected formulas at finite scales. No numerical result enters a Lean proof.
 
 ## Repeating the checks
 
