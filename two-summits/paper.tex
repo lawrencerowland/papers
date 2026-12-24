@@ -261,7 +261,7 @@ The last average is positive because the surfaces differ at the origin and are c
 \subsection{Could a cleverer motion do it?}
 For a single fixed distribution, smooth hills can offer several possible passes. Yet no continuous motion through smooth hills at that distribution can carry one pass height to another. The argument uses the steep growth of the area in a narrow band about a pass, developed in \href{https://science.experimentsin.ai/papers/mountain-passes/}{\emph{Planar mountain passes at fixed height distribution}}. It also tells us how large the entire set of choices can be.
 
-\proofline{\texttt{blend\_view}, \texttt{blend\_floor}, \texttt{blend\_descent}, \texttt{same\_mean}, \texttt{energy\_deficit} and \texttt{changed\_law} check the straight interpolation. The next argument is a conventional proof.}
+\proofline{\texttt{blend\_view}, \texttt{blend\_floor}, \texttt{blend\_descent}, \texttt{same\_mean}, \texttt{energy\_deficit} and \texttt{changed\_law} check the straight interpolation.}
 \newpage
 \section{8. How many answers can one law hide?}
 Call a terrain \emph{admissible} if it is smooth on a neighbourhood of the square, zero on the boundary, positive inside, and its only local maxima are $P,Q$, both at 800 m. Let $b(f)$ be the supremum over continuous walks of the minimum height on each walk. It is positive by the straight segment and below 800 by the separating line $y=0$. Let $\mu$ be the distribution of height under horizontal area on the square and put
@@ -284,7 +284,7 @@ Now fix just \emph{one} reference terrain $g$ with law $\mu$. If $s$ were a regu
 
 The quantitative Morse--Sard theorem [3, 4] bounds the upper box dimension of the critical values of a scalar $C^k$ function of two variables by $2/k$. Apply it on a slightly larger square for every $k$. This proves the first assertion. Finally $|b(f)-b(g)|\le\|f-g\|_\infty$ by comparison on each walk. The image of a connected family is an interval, hence here a single point.
 
-\vfill\capline{\textbf{Proof status}\quad This theorem and its converse on the following pages are mathematical arguments outside the Lean development. Compactness is required for the converse as stated.}
+\vfill\capline{\textbf{Proof status}\quad Lean checks both directions. For the converse it uses a different construction of the rear hill. Compactness is required for the converse as stated.}
 \newpage
 \section{9. A third answer to the survey}
 For the law $\mu_0$ of A and B, even fixing the side outline and every column law,
@@ -317,7 +317,7 @@ Extend by constants. $G$ is smooth since it is constant near the joins. With $q=
 Where $\chi>0$, $g$ increases up to the near ridge, then $g/q\ge710$ until $y=11/8$ by the row formula. On the last two ramps the shift decreases at speed at most $.8\max D'<1$. Thus $Y_y>0$. This smooth change fixes the boundary and $P$, takes $Q'$ to $Q$ and carries walks with heights intact.
 
 At fixed $x$, integrating any continuous test $a(g)$ against $(Y_y-1)\,\mathrm dy$ gives zero. The integrand is a derivative of a primitive in $g$, and $g=0$ at both ends. Thus every column law survives, as does its maximum. Least descent is 80 m.
-\vfill\capline{\textbf{Scope}\quad The camera assertion applies to A and B. The third example is a conventional proof.}
+\vfill\capline{\textbf{Scope}\quad Lean checks all three pass heights. The camera assertion here applies to A and B.}
 \newpage
 \section{10. Build a pass at any chosen level}
 Fix a compact set $S$ as in the theorem, with $m=\min S$, $M=\max S$. Choose $s\in S$. Our task is to fit a copy of the climb from $s$ to $M$ on each side of the central pass, compensating for both copies behind the far summit. The common construction must still be smooth if $S$ has infinitely many gaps.
@@ -398,7 +398,7 @@ Begin with the interval from 360 to 710 m. Keep its two outer quarters. Within e
 After $n$ rounds there are $2^n$ closed intervals of length $r_n=350\cdot2^{-n(n+3)/2}$. Their nested intersection defines a compact set. For $r_{n+1}\le r<r_n$, at most $2^{n+1}$ intervals of length $r$ suffice. This proves upper box dimension zero. By the theorem there is a single record with exactly these uncountably many answers. No interval of answers survives. The numerical pair on page 5 has its own record.
 
 \subsection{What was checked}
-The \href{https://github.com/lawrencerowland/papers/tree/main/two-summits/lean/}{Lean 4 project} checks the two explicit constructions and the straight blend. Its entry point \texttt{Paired.two\_records} brings the equal-law assertions together. The 182 theorems and 37 definitions passed dependency checks using only standard Lean axioms. Eleven deliberately incorrect changes were rejected. Pages 9--14 give a separate conventional argument. The rounded areas and moments come from \href{https://github.com/lawrencerowland/papers/blob/main/two-summits/terrain.py}{numerical integration}.
+The \href{https://github.com/lawrencerowland/papers/tree/main/two-summits/lean/}{Lean 4 project} checks the examples, the straight blend and the general theorem. See \texttt{Paired.exact\_three}, \texttt{Paired.possible\_heights} and \texttt{Paired.uncountable\_choices}. The \href{https://github.com/lawrencerowland/papers/blob/main/two-summits/verification.md}{verification guide} explains the alternative proofs and how to replay them. The rounded areas and moments come from \href{https://github.com/lawrencerowland/papers/blob/main/two-summits/terrain.py}{numerical integration}.
 
 \subsection{References and scope}
 {\fontsize{9.8}{12.3}\selectfont

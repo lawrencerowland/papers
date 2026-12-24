@@ -1,7 +1,7 @@
 import Paired.Bridge
+import Paired.InverseClaim
 
-/-! Entry point for the explicit smooth equimeasurable pair.
-The compact-set extension in the paper is a conventional mathematical proof. -/
+/-! The pair, the exact three heights, the inverse theorem and the digit example. -/
 noncomputable section
 open Set MeasureTheory TwoSummits
 open scoped ContDiff

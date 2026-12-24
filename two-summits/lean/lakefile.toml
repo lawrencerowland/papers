@@ -12,3 +12,7 @@ name = "TwoSummits"
 
 [[lean_lib]]
 name = "Paired"
+
+[[require]]
+name = "mountain_passes"
+path = "../../mountain-passes/lean"

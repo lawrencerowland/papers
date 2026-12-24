@@ -301,7 +301,7 @@ The last average is positive because the surfaces differ at the origin and are c
 
 For a single fixed distribution, smooth hills can offer several possible passes. Yet no continuous motion through smooth hills at that distribution can carry one pass height to another. The argument uses the steep growth of the area in a narrow band about a pass, developed in [*Planar mountain passes at fixed height distribution*](https://science.experimentsin.ai/papers/mountain-passes/). It also tells us how large the entire set of choices can be.
 
-**Lean 4**  `blend_view`, `blend_floor`, `blend_descent`, `same_mean`, `energy_deficit` and `changed_law` check the straight interpolation. The next argument is a conventional proof.
+**Lean 4**  `blend_view`, `blend_floor`, `blend_descent`, `same_mean`, `energy_deficit` and `changed_law` check the straight interpolation.
 
 ## 8. How many answers can one law hide?
 
@@ -331,7 +331,7 @@ Now fix just *one* reference terrain $g$ with law $\mu$. If $s$ were a regular v
 
 The quantitative Morse–Sard theorem [3, 4] bounds the upper box dimension of the critical values of a scalar $C^k$ function of two variables by $2/k$. Apply it on a slightly larger square for every $k$. This proves the first assertion. Finally $|b(f)-b(g)|\le\|f-g\|_\infty$ by comparison on each walk. The image of a connected family is an interval, hence here a single point.
 
-**Proof status** This theorem and its converse on the following pages are mathematical arguments outside the Lean development. Compactness is required for the converse as stated.
+**Proof status** Lean checks both directions. For the converse it uses a different construction of the rear hill. Compactness is required for the converse as stated.
 
 ## 9. A third answer to the survey
 
@@ -376,7 +376,7 @@ Where $\chi>0$, $g$ increases up to the near ridge, then $g/q\ge710$ until $y=11
 
 At fixed $x$, integrating any continuous test $a(g)$ against $(Y_y-1)\,\mathrm{d}y$ gives zero. The integrand is a derivative of a primitive in $g$, and $g=0$ at both ends. Thus every column law survives, as does its maximum. Least descent is 80 m.
 
-**Scope** The camera assertion applies to A and B. The third example is a conventional proof.
+**Scope** Lean checks all three pass heights. The camera assertion here applies to A and B.
 
 ## 10. Build a pass at any chosen level
 
@@ -485,7 +485,7 @@ After $n$ rounds there are $2^n$ closed intervals of length $r_n=350\cdot2^{-n(n
 
 ### What was checked
 
-The [Lean 4 project](https://github.com/lawrencerowland/papers/tree/main/two-summits/lean/) checks the two explicit constructions and the straight blend. Its entry point `Paired.two_records` brings the equal-law assertions together. The 182 theorems and 37 definitions passed dependency checks using only standard Lean axioms. Eleven deliberately incorrect changes were rejected. Pages 9–14 give a separate conventional argument. The rounded areas and moments come from [numerical integration](https://github.com/lawrencerowland/papers/blob/main/two-summits/terrain.py).
+The [Lean 4 project](https://github.com/lawrencerowland/papers/tree/main/two-summits/lean/) checks the examples, the straight blend and the general theorem. See `Paired.exact_three`, `Paired.possible_heights` and `Paired.uncountable_choices`. The [verification guide](verification.md) explains the alternative proofs and how to replay them. The rounded areas and moments come from [numerical integration](https://github.com/lawrencerowland/papers/blob/main/two-summits/terrain.py).
 
 ### References and scope
 

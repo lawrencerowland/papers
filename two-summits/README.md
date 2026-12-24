@@ -20,6 +20,6 @@ The first four pages give the simpler example with a hidden cut. The second exam
 
 ## What is proved where
 
-The Lean project proves the hidden cut, the equal-law pair A and B, and the identities for the straight blend. See [the statement collecting the main conclusions](lean/Paired.lean). The numerical illustrations are reproducible with [terrain.py](terrain.py). The third example and the theorem on possible sets of passes are conventional proofs. They do not depend on the numerical calculations. No claim of priority is made.
+Lean checks the [original pair](lean/Paired.lean), the straight blend, the [exact three pass heights](lean/Paired/Three.lean), the [general inverse theorem](lean/Paired/InverseClaim.lean) and its [uncountable example](lean/Paired/Inverse.lean). The general construction in Lean uses a different rear hill. The [verification guide](verification.md) gives the comparison and replay instructions. [Numerical illustrations](terrain.py) are separate. No claim of priority is made.
 
 Lawrence Rowland posed the question and directed the work. ChatGPT developed the proofs, text, illustrations and code. The examples are mathematical terrains, with horizontal area measured on the map.
