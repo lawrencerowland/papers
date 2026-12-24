@@ -1,0 +1,53 @@
+Isabelle2025-2
+Python 3.12.14
+Inventory: 49 mathematical theories, one audit, 237 named results, 111 definitions. Inventory alone checks no proof.
+Cleaned Filter_ZF
+Running Filter_ZF ...
+Finished Filter_ZF (0:00:47 elapsed time, 0:00:39 cpu time, factor 0.82)
+0:01:04 elapsed time, 0:00:39 cpu time, factor 0.60
+Clean Filter_ZF session including Tree_Audit passed.
+Audit rejected proof-gap
+Audit rejected new-axiom
+Audit rejected new-ancestor
+Rejected unmet-codes in Tagged_Vertices.old_cardinal at line 69
+Rejected no-tag-restriction in Tagged_Vertices.old_cardinal at line 78
+Rejected no-double-edges in Tagged_Vertices.tag_dense at line 38
+Rejected no-label-agreement in One_Vertex.decide_together at line 54
+Rejected no-common-trace in One_Vertex.decide_together at line 53
+Rejected missing-codes in Two_Colours.old_codes at line 152
+Rejected nonvertex in Two_Colours.dense_diagonal at line 88
+Rejected unlinked-rectangles in Two_Colours.diagonal_collapse at line 120
+Rejected overlap-colours in Two_Colours.diagonal_collapse at line 121
+Rejected missing-inner-lists in Orbit_Families.two_lists_suffice at line 72
+Rejected unbounded-stages in Counting_Changes.bounded_subset at line 17
+Rejected no-edge-test in Copy_Trace.equal_trace_hits at line 48
+Rejected unequal-traces in Copy_Trace.equal_trace_hits at line 35
+Rejected no-graph-replication in Copy_Consequences.graph_consequences at line 55
+Rejected allow-outside-condition in Actual_Placement.actual_placement at line 131
+Rejected no-ground-test in Actual_Placement.actual_placement at line 132
+Rejected overwrite-fixed-part in Actual_Placement.place_pattern at line 45
+Rejected reversed-completion in Centred_Completion.centred_iff_images at line 135
+Rejected no-finite-consistency in Centred_Completion.generate_filter at line 49
+Rejected no-prescription in Clique_Space.size_dense_open at line 84
+Rejected reverse-compactness in Compact_Cliques.clique_compact at line 92
+Rejected no-cover-transport in Compact_Cliques.two_windows at line 27
+Rejected window-cross-edges in Clique_Windows.exclude_both at line 70
+Rejected allow-cross-edges in Clique_Supports.joint_clique_support at line 42
+Rejected linked-hits-all in No_Linked_Family.linked_misses at line 45
+Rejected graph-no-trace in No_Linked_Family.boolean_obstruction at line 99
+Rejected graph-no-twins in No_Linked_Family.boolean_obstruction at line 96
+Rejected unmoved-sample in Moved_Samples.move_replies at line 47
+Rejected no-antichain-bound in Count_New_Stages.short_changes at line 33
+Rejected no-indexed-choice in Count_New_Stages.short_changes at line 31
+Rejected overlapping-supports in Branchless_Union.shared_base_union at line 39
+Rejected no-fresh-columns in Spare_Columns.spare_overlap at line 124
+Rejected allow-operation in No_Merging.no_merger at line 97
+Rejected no-operation in No_Merging.filter_with_merger at line 65
+Rejected reversed-colouring in Colour_Filter.height_filter_iff at line 31
+Rejected no-directedness in Filter_Colour.filter_splits at line 53
+Rejected bounded-height in Filter_Colour.filter_splits at line 62
+Rejected same-answer in Same_Requests.same_requests_separate at line 52
+Rejected no-supports in Dense_Tree.dense_tree_obstruction at line 44
+Rejected no-countable-choice in Dense_Tree.dense_tree_obstruction at line 41
+Rejected no-fresh-children in Dense_Tree.dense_tree_obstruction at line 39
+Rejected 41 mathematical alterations and 3 audit probes.

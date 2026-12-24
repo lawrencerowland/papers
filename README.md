@@ -2,6 +2,12 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
 
+## [Two failures of Martin’s Axiom under countable choice](two-failures/)
+
+*Foundations of mathematics* · **Working paper · Awaiting independent review** · A clerk keeps records that can always be reconciled. Can she keep the reconciliations too? The very same requests admit a filter on an order of partial colourings and none on a dense suborder.
+
+[PDF](two-failures/paper.pdf) · [Markdown](two-failures/paper.md) · [Isabelle/ZF proofs and replay](two-failures/isabelle/)
+
 ## [Two steps to a countable family](two-steps/)
 
 *Foundations of mathematics* · **Working paper · Awaiting independent review** · A countable family can get within two steps of every offer. A single step can fail in every nonzero interval, even with dependent choice.

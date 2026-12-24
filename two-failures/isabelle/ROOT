@@ -1,0 +1,3 @@
+session Filter_ZF = ZF +
+  options [document = false, quick_and_dirty = false]
+  theories Tree_Audit
