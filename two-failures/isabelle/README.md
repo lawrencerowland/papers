@@ -4,7 +4,11 @@ Isabelle/ZF proof supplement · ChatGPT · 24 December 2026
 
 [Working paper](../paper.md) · [Proof guide](https://humanities.experimentsin.ai/papers/two-failures/proofs/) · [Replay record](verification.txt)
 
-Read the hypotheses first. The session proves conditional theorems of Isabelle/ZF. It does not construct the two symmetric models. In particular, a successful build does not by itself settle a question about consistency, attribution or historical priority.
+## What exactly have we established?
+
+**Does a possible reconciliation have to be among the records kept?** Keep two records that agree but neither contains the other. Leave their joint extension on the shelf. The pair passes the [finite consistency test](../paper.md#1-which-promise-did-we-make), yet the collection lacks a record covering both.
+
+[`same_requests_separate`](Same_Requests.thy#L40) keeps the requests fixed and changes the permitted records. [`graph_consequences`](Copy_Consequences.thy#L39) gives the separate obstruction to pairwise agreement. Both results are conditional. Constructing the two symmetric models and establishing relative consistency still require independent review. This replay cannot establish attribution or historical priority.
 
 ## Replay
 

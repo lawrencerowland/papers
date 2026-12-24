@@ -2,6 +2,14 @@
 
 [Paper](paper.pdf) · [Reading copy](paper.md) · [Broadcast table](broadcasts.csv) · [Edition checksums](../SHA256SUMS)
 
+## What exactly have we established?
+
+**What temperature did the chimes predict?** The target was the [mean of six hourly readings](paper.md#broadcasts-and-station-observations) at St James’s Park ending at broadcast time. If those readings were 10, 10, 10, 10, 10 and 16°C, the target would be 11°C. A thermometer read at the final hour would show 16°C.
+
+The [calculation](verify.py) gives 0.65°C mean absolute error on 190 usable broadcasts out of 448 held out. The result leaves accuracy on the excluded recordings unknown.
+
+## Repeating the calculation
+
 Run the following command in this folder with Python 3.10 or later. The main calculation needs only [verify.py](verify.py) and the broadcast table. NumPy adds the optional interval from 5,000 resamples of seven-day blocks with the calibration held fixed.
 
 ```sh

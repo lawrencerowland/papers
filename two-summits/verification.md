@@ -2,6 +2,12 @@
 
 [PDF](paper.pdf) · [Reading copy](paper.md) · [Lean project](lean/) · [Collected statement](lean/Paired.lean) · [Calculations](calculations.txt)
 
+## What exactly have we established?
+
+**Do the outline, the summits and all areas above each height fix the least descent?** The [two smooth hills](paper.md#4-give-the-observer-all-the-areas) agree on those observations. A 100 m descent budget gets you between the summits on A and fails on B. Both summits are at 800 m, so the net change on either walk is zero.
+
+The [Lean check](lean/Claim.lean) tests selected parts of [`Paired.two_records`](lean/Paired.lean#L10), including [`exact_budgets`](lean/Paired/Walking.lean#L86). Counting every downhill stretch gives minimum losses of 90 m and 440 m. The later construction of a whole set of possible pass heights remains a proof on paper.
+
 ## Scope of the proof
 
 The examples are smooth height functions on the square $[-2,2]^2$. The area is Lebesgue measure on the horizontal square. There are no terrain data, camera photographs or path samples in the Lean proofs.

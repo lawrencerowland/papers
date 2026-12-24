@@ -4,6 +4,12 @@
 
 The [paper](paper.pdf) gives proofs. This record separates those arguments from independent implementations of finite checks. The implementations were written in the same research session. They are not an independent mathematical review.
 
+## What exactly have we established?
+
+**Do island areas tell us which merger came next?** Each waterline gives an unordered list, with no island names carried forward. In the [four-peak example](paper.md#6-two-individually-harmless-crossings), switching at either crossing alone leaves merger 1 feeding merger 2. Switch at both and it feeds merger 3, with identical lists.
+
+The [calculation](checks/crossings.py) checks all four choices at 769 cuts. The claim at every height and the general recovery criterion depend on the paper’s mathematical arguments, which await independent review.
+
 ## Scope of the inverse problem
 
 Each branch carries an atomless measure with full support. An incoming and outgoing face are distinguished at every merger, and the two inputs become their sum. Counts are exact. The observation is a multiset, including repeated entries. Ordinary vector readings on one component remain paired within the component. The divergent-sequence assertion in §23 allows independent lists instead, with a common time change across the finitely many tests.

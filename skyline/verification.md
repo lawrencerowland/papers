@@ -2,6 +2,12 @@
 
 [Paper](paper.md) · [Typeset edition](paper.pdf) · [Lean entry point](lean/MountainPasses.lean) · [Audit](lean/verify.py)
 
+## What exactly have we established?
+
+**How far below the visible edge must a walker go?** Take [the strip in Theorem 3](paper.md) with both rims level at 100 m. With no hollow, a crossing can stay at 100 m. With a 30 m hollow, every crossing reaches 70 m. The outline and every grade parallel to the rims stay the same.
+
+[`Observation.crossing`](lean/MountainPasses/Observation.lean#L46) and the [Lean check](lean/Claim.lean) concern the greatest gap below the outline at the walker’s position. On a varying outline this gap need not equal total descent. The Patterdale calculation uses sampled data.
+
 The geometry and the example on the strip are statements about real functions. The field study is a numerical calculation on sampled terrain. Neither the data nor a picture generated from them is used in a Lean proof.
 
 ## Replay

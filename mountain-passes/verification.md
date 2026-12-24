@@ -4,6 +4,12 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 [Paper](paper.pdf) · [Run output](output.txt) · [Source](paper.tex)
 
+## What exactly have we established?
+
+**At a fixed height distribution, can the pass move continuously?** Under the [divergent integral hypothesis](paper.md#1-pass-heights-and-area), one set of total length zero contains all possible interior pass heights. Why one set? Each number from 0 to 1 fits in its own singleton. The whole interval cannot fit in a set of length zero.
+
+In [`fixed_law_null`](lean/MountainPasses/Family.lean#L15-L26) the terrain, endpoints and modulus may vary. [`fixed_family`](lean/MountainPasses/Family.lean#L77) fixes the endpoints in a connected family. [Lean checks](lean/Claim.lean) Theorem 1 and proves Section 4 by another construction. Theorem 2, including the movable pass, remains a written argument.
+
 ## Formal verification · 24 December 2026
 
 [Lean 4 project and replay instructions](lean/) · [Root import](lean/MountainPasses.lean) · [Dependency and mutation audit](lean/verify.py)
@@ -14,7 +20,15 @@ The 21 December manuscript is unchanged. ChatGPT developed the independent forma
 - **Section 4.** A [different explicit two-peak terrain](lean/MountainPasses/Sharpness.lean#L88) attains the sharp order for a divergent Osgood integral. Its [upper bound (3)](lean/MountainPasses/Upper.lean#L136) has constant 136/π multiplying one plus the truncated integral. This proves the proposition by an alternative construction. The draft’s polar interpolation has not been formalised.
 - **Limits.** Theorem 2, including exact local area balance, arbitrary merger trees, smooth transport and parameter dependence, remains outside this replay. Formal checking does not establish priority or replace independent mathematical review.
 
-The replay passed all 47 selected transitive axiom checks and rejected six altered statements. Only `propext`, `Classical.choice` and `Quot.sound` were reported. The [project guide](lean/) explains the hypotheses and the proof choices.
+For $`\omega(r)=r`$, [Lean recovers](lean/Claim.lean#L22) this hill on the unit disc.
+
+```math
+f(x,y)=\frac{x^2-y^2}{2}-x^4=\frac1{16}-\left(x^2-\frac14\right)^2-\frac{y^2}{2}.
+```
+
+The second expression shows why the two summits are at $`(\pm 1/2,0)`$, both at height $`1/16`$. Every walk between them crosses $`x=0`$, where the height is at most zero. The straight walk stays at or above zero. So the pass height is exactly zero.
+
+The replay passed all 48 selected transitive axiom checks and rejected six altered statements. Only `propext`, `Classical.choice` and `Quot.sound` were reported. The [project guide](lean/) explains the hypotheses and the proof choices.
 
 ## Numerical verification
 

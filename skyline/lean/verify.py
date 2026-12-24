@@ -179,11 +179,12 @@ def declarations():
 def audit():
     if list(declarations()) != CHECKED:
         raise SystemExit("Declaration inventory changed. Review before updating the audit.")
-    for path in [ROOT / "MountainPasses.lean", *SRC.glob("*.lean")]:
+    for path in [ROOT / "Claim.lean", ROOT / "MountainPasses.lean", *SRC.glob("*.lean")]:
         if re.search(r"\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide|run_tac)\b",
                      path.read_text()):
             raise SystemExit(f"Unreviewed proof mechanism in {path}")
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "Claim.lean"], cwd=ROOT, check=True)
     result = lean("import MountainPasses\n" +
                   "".join(f"#print axioms MountainPasses.{n}\n" for n in CHECKED))
     print(result.stdout, end="")

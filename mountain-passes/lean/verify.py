@@ -18,7 +18,7 @@ Twin.bridge Twin.pass_zero Twin.interior_pass Twin.axisChart Twin.saddle
 Twin.vertical_width Twin.horizontal_width Twin.cover Twin.central_slice
 Twin.outer_slice Twin.volume_inner Twin.volume_central Twin.volume_outer
 Twin.band_volume Twin.equation_three lower_order Twin.sharp_order Twin.must_cross
-section_four
+section_four linearModulusExample
 """.split()
 
 
@@ -29,15 +29,17 @@ def lean(source):
 
 
 def audit():
-    for path in [ROOT / "MountainPasses.lean", *SRC.glob("*.lean")]:
+    for path in [ROOT / "Claim.lean", ROOT / "MountainPasses.lean", *SRC.glob("*.lean")]:
         if re.search(r"\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide|run_tac)\b",
                      path.read_text()):
             raise SystemExit(f"Unreviewed proof mechanism in {path}")
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
-    result = lean("import MountainPasses\n" +
+    result = lean((ROOT / "Claim.lean").read_text() + "\n" +
                   "".join(f"#print axioms MountainPasses.{n}\n" for n in CHECKED))
     print(result.stdout, end="")
     result.check_returncode()
+    if "warning:" in result.stdout:
+        raise SystemExit("Review warnings in Claim.lean")
     for name in CHECKED:
         entry = re.search(r"'MountainPasses\." + re.escape(name) +
                           r"' depends on axioms:\s*\[([^]]+)\]", result.stdout)

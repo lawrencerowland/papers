@@ -17,3 +17,4 @@ while read -r unit; do
     cat "$work/report"
     if grep -Eq 'sorryAx|warning:|error:|PANIC' "$work/report"; then exit 1; fi
 done < modules.txt
+lean --trust=0 -DwarningAsError=true Claim.lean

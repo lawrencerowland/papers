@@ -14,7 +14,7 @@ lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' MountainPasses/*.lean
 python3 verify.py
 ```
 
-`lake build` compiles the complete library. The verification script runs that command, imports `MountainPasses`, checks 47 transitive axiom reports and expects Lean to reject six in-memory source mutations. The controls change the supremum to an infimum, double the polar factor, reverse the divergence hypothesis, change the quadratic saddle into a bowl, reduce the constant in the final inequality and remove the saddle from the list of critical points. The only accepted axioms are Lean’s standard `propext`, `Classical.choice` and `Quot.sound`. The controls test the proofs’ sensitivity to these changes. They do not establish the negation of each modified statement.
+`lake build` compiles the complete library. The verification script runs that command, imports `MountainPasses`, checks 48 transitive axiom reports (including the [linear modulus example](Claim.lean#L22)) and expects Lean to reject six in-memory source mutations. The controls change the supremum to an infimum, double the polar factor, reverse the divergence hypothesis, change the quadratic saddle into a bowl, reduce the constant in the final inequality and remove the saddle from the list of critical points. The only accepted axioms are Lean’s standard `propext`, `Classical.choice` and `Quot.sound`. The controls test the proofs’ sensitivity to these changes. They do not establish the negation of each modified statement.
 
 ## Match to the paper
 

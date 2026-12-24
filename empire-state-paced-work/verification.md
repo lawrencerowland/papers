@@ -4,6 +4,12 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 [Paper](paper.pdf) · [Text](paper.md) · [Citation](cite.bib)
 
+## What exactly have we established?
+
+**Do the dates on the plan establish protection against delay?** The [two schedules](paper.md#two-ways-to-execute-the-same-twelve-bars) fit the same twelve bars and have the same distribution of waits. Reverse the steel crew’s order in the first pair of bays or in the last. A three-day hold leaves the finish unchanged in 24 of 48 trials in the first case and two in the second.
+
+[Replaying the schedules](sequences.py) tests what the dates can identify. Both schedules are reconstructions. Claims about management intentions and [earlier uses](paper.md#what-counts-as-an-earlier-use) depend on documents.
+
 ## Repeating the arithmetic
 
 Run these commands in this directory with Python 3.9 or later and assertions enabled. They use only the standard library and the included tables.

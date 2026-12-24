@@ -2,6 +2,14 @@
 
 [Read the paper](paper.md) · [Download the PDF](paper.pdf) · [Declarations by module and line](../lean/who-is-speaking/declarations.tsv)
 
+## What exactly have we established?
+
+**If two statements always agree on whether someone can say them truthfully, do they have a speaker in common?** In [Table 1](paper.md#1-what-the-clerk-gets-right), Jo and Pat can say Jo’s words. Only Eli can say Eli’s. Both questions about *someone* get a yes.
+
+Under the six premises and excluded middle, [`Cell.sameRooms` and `Cell.disjointSpeakers`](../lean/who-is-speaking/WhoseRoom.lean#L34-L46) establish the distinction for the two families of statements. The [Lean check](../lean/who-is-speaking/checks/Claim.lean) includes the five-person case so agreement cannot be explained away by two empty sets of speakers. Who actually spoke needs other evidence.
+
+## Main declarations
+
 Start with [`Cell.sameFive`](../lean/who-is-speaking/Standing.lean#L34). [`Speaker.fivePrices`](../lean/who-is-speaking/Speaker.lean#L118) compares the costs of depth and a name. The two general prices are [`Cell.exactRewrite`](../lean/who-is-speaking/NoExtraMarks.lean#L82) and [`Cell.exactBearer`](../lean/who-is-speaking/ChairPrice.lean#L56). [`Cell.sixDepthBound`](../lean/who-is-speaking/SixDepth.lean#L11) gives the population bound.
 
 ## Replay

@@ -4,6 +4,12 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 [Paper](paper.pdf) · [Text](paper.md) · [Citation](cite.bib)
 
+## What exactly have we established?
+
+**What yield could have been forecast in 1929?** The date of the cost matters. [Table A2](paper.md#the-correction) uses a later building cost of about &#36;24.7 million and gives 9.54%. Restore the &#36;34 million estimate while keeping income and the added charges fixed and the yield becomes 7.90%.
+
+The [calculation](forecast.py) isolates that substitution. The original worksheet uses different assumptions again. Establishing what the sponsors actually believed requires historical evidence.
+
 ## Repeating the arithmetic
 
 Run these commands in this directory with Python 3.9 or later and assertions enabled. They use only the standard library and the included tables.

@@ -1,6 +1,6 @@
 # Formal philosophy
 
-[Whose necessity?](../whose-necessity/verification.md) and [Who is speaking?](../who-is-speaking/verification.md) each have a page-by-page proof guide. Each link opens the line that introduces the corresponding declaration. [IVBase.lean](IVBase.lean) is shared. All 93 distinct Lean sources retain their original text.
+[Whose necessity?](../whose-necessity/verification.md) and [Who is speaking?](../who-is-speaking/verification.md) each have a page-by-page proof guide. Each link opens the line that introduces the corresponding declaration. [IVBase.lean](IVBase.lean) is shared. All 93 original Lean sources retain their text. The same commands also test the expected statements for [Whose necessity?](whose-necessity/checks/Claim.lean) and [Who is speaking?](who-is-speaking/checks/Claim.lean).
 
 ## Replay both papers
 

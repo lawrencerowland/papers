@@ -4,6 +4,14 @@
 
 19 December 2026 · Computational replay · [Exact output](output.txt)
 
+## What exactly have we established?
+
+**Does Henslowe’s subtotal add up, and did he pay out that much new cash?** The [ledger](henslowe-1598.csv) through the two cloaks on folio 50v adds to £152 14s. Omit the £12 10s for the cloaks and it comes to £140 4s.
+
+The [arithmetic](reckoning.js) supports the subtotal. The [matching entry on folio 37r](paper.md#3-a-loan-can-enter-the-book-twice) dates the loan to 1597. Whether a fresh payment occurred in 1598 depends on reading those entries together.
+
+## Recorded replay
+
 Node.js 24.24.0 returned £152 14s by folio and by week. A separate sum of the published CSV gives 3,054 shillings from 30 of 31 October entries. The 59 data rows also reproduce the November figures. With both cancelled Haslett entries omitted, the subtotal through 24 November is £79 12s. The five remaining charges sum to £8 18s, bringing the final figure to £88 10s.
 
 The weekly and folio checks rearrange related evidence. The transcription, treatment of cancellations, readings of Carson’s printed table and interpretation of the loan require human judgement. No independent collation of the entire manuscript or discovery claim is implied.

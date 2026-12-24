@@ -34,6 +34,7 @@ for prefix, required in {
         raise SystemExit('Missing statement in ' + prefix)
 
 subprocess.run(['lake', 'build'], check=True, cwd=root)
+subprocess.run(['lake', 'env', 'lean', '-DwarningAsError=true', 'Claim.lean'], check=True, cwd=root)
 
 def lean(text):
     return subprocess.run(['lake', 'env', 'lean', '--stdin'], input=text, cwd=root,

@@ -2,6 +2,8 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
 
+Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
+
 ## [Two summits, one skyline](two-summits/)
 
 *Geometry and inverse problems* · **Working paper · Awaiting independent review** · The same two summits, the same outline and the same areas above every height. One walk requires at least 90 m of descent. The other requires 440 m.

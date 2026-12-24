@@ -1,0 +1,44 @@
+import MountainPasses
+open MountainPasses MeasureTheory Set
+open scoped ENNReal
+
+-- One null set for the law, with all four witnesses allowed to vary inside it.
+example (μ : Measure ℝ) [IsFiniteMeasure μ] :
+    volume {s : ℝ | ∃ (f : ℂ → ℝ) (ω : ℝ → ℝ) (P Q : ℂ),
+      law f = μ ∧ Modulus ω ∧ osgood ω = ⊤ ∧ Regular ω f ∧ InteriorPass f P Q s} = 0 :=
+  fixed_law_null μ
+
+-- The endpoints stay fixed in the connected-family assertion.
+example (μ : Measure ℝ) [IsFiniteMeasure μ] (P Q : ℂ) (S : Set C(disc, ℝ))
+    (hs : IsPreconnected S) (h : ∀ F ∈ S, law (onPlane F) = μ ∧
+      InteriorPass (onPlane F) P Q (passHeight (onPlane F) P Q) ∧
+      ∃ ω, Modulus ω ∧ osgood ω = ⊤ ∧ Regular ω (onPlane F)) :
+    ((fun F => passHeight (onPlane F) P Q) '' S).Subsingleton :=
+  fixed_family μ P Q S hs h
+
+-- A concrete check on the unit disc for the linear modulus.
+open MountainPasses.Twin
+
+theorem MountainPasses.linearModulusExample :
+    (∀ z ∈ disc, terrain id z = (z.re^2 - z.im^2) / 2 - z.re^4) ∧
+    (∀ z ∈ disc, terrain id z ≤ 1/16 ∧
+      (terrain id z = 1/16 ↔ z = 1/2 ∨ z = -(1/2))) ∧
+    passHeight (terrain id) (1/2) (-(1/2)) = 0 := by
+  have h : Modulus id :=
+    ⟨continuousOn_id, fun _ _ _ _ hle => hle, concaveOn_id (convex_Icc _ _), rfl, rfl⟩
+  have U (r : ℝ) : primitive id r = r^2 / 2 := by simp [primitive, integral_id]
+  have hp : peak id = 1/2 := by
+    apply h.primitive_strict.injOn (Ioo_subset_Icc_self (peak_spec h).1) (by norm_num)
+    rw [(peak_spec h).2, U]
+    norm_num
+  have hc : (peak id : ℂ) = 1/2 := by
+    rw [hp]
+    norm_num
+  refine ⟨?_, ?_, ?_⟩
+  · intro z hz
+    obtain ⟨hx, hy⟩ := coords hz
+    rw [terrain, h.even_eq hx, h.even_eq hy, U, U, sq_abs, sq_abs, q]
+    ring
+  · intro z hz
+    simpa only [hc] using summit_values h hz
+  · simpa only [hc] using pass_zero h

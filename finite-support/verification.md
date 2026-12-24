@@ -4,6 +4,14 @@
 
 19 December 2026 · Computational replay · [Exact output](output.txt)
 
+## What exactly have we established?
+
+**Can one individual pass every finite selection of positive tests yet never pass them all?** In the [binary stream model](paper.md#positive-properties-point-to-a-missing-world), ask for zeros in the first hundred positions. A one in the next position is allowed. Requiring zeros everywhere would leave only the excluded stream.
+
+The [Lean check](lean/Claim.lean) covers the [binary conjunction rule](lean/Cylinders.lean#L33), the missing joint witness in [`Cylinders.noG`](lean/Cylinders.lean#L72) and the typed [`countermodel`](lean/Binary.lean#L127). The restriction to finite-prefix properties matters. A rule closing positivity under arbitrary collections would change the problem.
+
+## Recorded replay
+
 Lean 4.8.0 on Linux checked sixteen modules at trust level 0. The final audit includes `Punctured.Binary.countermodel`, `External.interpretation` and `External.no_iv`. The log reports dependencies on `propext`, `Classical.choice` and `Quot.sound`. No warnings, errors or `sorryAx` appeared.
 
 The extra check below connects the model to the calculus. The scope is the formal statements and the specified general semantics. The check cannot select the intended metaphysics of essence, establish the same result under full semantics or determine priority.

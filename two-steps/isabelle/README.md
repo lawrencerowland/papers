@@ -3,6 +3,12 @@
 Isabelle2025-2 · 23 December 2026 · Digital Humanities
 Working paper on countable antichains under dependent choice
 
+## What exactly have we established?
+
+**Can a countable selection reach every test directly, or only through a middle offer?** In the [six cases](../paper.md#2-a-choice-of-middle-term), two incompatible pairs can each fit a third pair. A vertex with both edges but the wrong bit fails because the middle pair must itself be on offer.
+
+[`single_algebra`](ZF/Clique_Algebra.thy#L75) separates the two guarantees assuming dependent choice and the stated graph property. [`dense_bridge`](HOL/Dense_Bridge.thy#L73) checks a separate copying step. The construction of the model and the connection between the two proofs remain arguments on paper.
+
 ## Read the two statements first
 
 Open [Dense_Bridge.thy](HOL/Dense_Bridge.thy) at **dense_bridge** and

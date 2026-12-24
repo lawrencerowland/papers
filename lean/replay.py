@@ -98,6 +98,9 @@ def run():
             print(name, len(entries[name]), hashlib.sha256(code.encode()).hexdigest()[:16], flush=True)
             if args.verbose:
                 print(proc.stdout, end='')
+        claim = (here / 'checks' / 'Claim.lean').read_text(encoding='utf8')
+        proc = build('Claim', claim, root, env)
+        require(not proc.returncode and not proc.stdout.strip(), 'Claim.lean failed\n'+proc.stdout)
         print(len(modules), 'modules,', len(rows), 'declarations,',
               sum(r['kind']=='theorem' for r in rows), 'theorems')
         print('Dependencies', dict(Counter(r[version] for r in rows)), flush=True)

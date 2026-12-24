@@ -2,6 +2,14 @@
 
 [Paper](paper.pdf) · [Reading copy](paper.md) · [Python check](verify.py) · [Edition checksums](../SHA256SUMS)
 
+## What exactly have we established?
+
+**How many bulletins understated a 24-hour high?** The [comparison](paper.md#2-comparison-of-successive-bulletins) uses an earlier observation at the same gauge within the stated day. A bulletin can cover several gauges.
+
+Filter [the table](sections.csv) to `review = retained`. The identifier `202406251715-KFSD-WGUS83-FLSFSD` occurs eight times. That is one bulletin with eight affected sections. [Counting distinct later bulletins](verify.py) gives 401, while counting rows gives 463. The figures establish discrepancies. Determining the cause at an office requires separate evidence.
+
+## Repeating the calculation
+
 The shortest check needs two original statements. The [initial screen](#repeating-the-initial-screen) can be tested on one public batch. The numerical audit starts with the 792 sections in which the published observations already conflicted with the high. It requires Python 3.10 or later and sections.csv, williamson.csv, impacts.csv and replay.csv, with no packages or network access. Run these commands inside this directory.
 
 ```sh

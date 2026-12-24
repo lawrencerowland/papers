@@ -2,6 +2,14 @@
 
 [Read the paper](paper.md) · [Download the PDF](paper.pdf) · [Declarations by module and line](../lean/whose-necessity/declarations.tsv)
 
+## What exactly have we established?
+
+**Must the same person exist in every accessible world?** Under [Scott’s clause with profile tests](paper.md#when-a-description-has-to-recur), each world needs someone with the original profile. The witness can change.
+
+In the [two-world table](paper.md#one-at-each-world), let blue mean absent. A is gold here and absent there. B is gold there. The profile returns even though A does not. [Lean checks the distinction](../lean/whose-necessity/checks/Claim.lean) in [`Bearer.direct`](../lean/whose-necessity/Closure.lean#L16) and [`Paper.changingDomain`](../lean/whose-necessity/Paper.lean#L183). Whether profile tests are the right properties to admit remains a philosophical question.
+
+## Main declarations
+
 [`Bearer.direct`](../lean/whose-necessity/Closure.lean#L16) gives the main profile test. [`Paper.roleEssence`](../lean/whose-necessity/Paper.lean#L47) and [`Paper.soleBearer`](../lean/whose-necessity/Paper.lean#L79) separate continuity of the role from continuity of its holder. See [`Paper.twoTables`](../lean/whose-necessity/Paper.lean#L106) for the case of Ada and Ben.
 
 ## Replay
