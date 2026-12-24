@@ -2,6 +2,12 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
 
+## [What can a skyline tell us about a climb?](skyline/)
+
+*Geometry and terrain visibility* · **Working paper · Awaiting independent review** · The skyline can collect steep stretches from different ridges. Deepen a hollow between them without changing the outline or any grade along a parallel section.
+
+[PDF](skyline/paper.pdf) · [Markdown](skyline/paper.md) · [Lean 4](skyline/lean/) · [Verification and Patterdale calculation](skyline/verification.md)
+
 ## [Two failures of Martin’s Axiom under countable choice](two-failures/)
 
 *Foundations of mathematics* · **Working paper · Awaiting independent review** · A clerk keeps records that can always be reconciled. Can she keep the reconciliations too? The very same requests admit a filter on an order of partial colourings and none on a dense suborder.
@@ -82,6 +88,6 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
