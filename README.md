@@ -2,6 +2,12 @@
 
 Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
 
+## [Two summits, one skyline](two-summits/)
+
+*Geometry and inverse problems* · **Working paper · Awaiting independent review** · The same two summits, the same outline and the same areas above every height. One walk requires at least 90 m of descent. The other requires 440 m.
+
+[PDF](two-summits/paper.pdf) · [Markdown](two-summits/paper.md) · [Lean 4](two-summits/lean/) · [Verification](two-summits/verification.md)
+
 ## [What can a skyline tell us about a climb?](skyline/)
 
 *Geometry and terrain visibility* · **Working paper · Awaiting independent review** · The skyline can collect steep stretches from different ridges. Deepen a hollow between them without changing the outline or any grade along a parallel section.
