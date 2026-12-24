@@ -1,0 +1,5 @@
+session Weyl_Geometry = Weyl_Transport +
+  options [document = false]
+  sessions "HOL-Library"
+  theories
+    Uniform_GH

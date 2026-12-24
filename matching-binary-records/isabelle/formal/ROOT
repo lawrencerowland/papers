@@ -1,0 +1,7 @@
+session Weyl_Transport = HOL +
+  options [document = false]
+  sessions
+    "HOL-Library"
+  theories
+    Random_Inputs
+    Equivariant_Readings

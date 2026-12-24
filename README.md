@@ -4,6 +4,12 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [Matching binary records and the limits of Gromov–Hausdorff distance](matching-binary-records/)
+
+*Descriptive set theory and metric geometry* · **Working paper · Awaiting independent review** · The jeweller can meet any finite list of tests announced in advance. What does it cost to make the match first?
+
+[PDF](matching-binary-records/paper.pdf) · [Markdown](matching-binary-records/paper.md) · [Isabelle/HOL proofs and replay](matching-binary-records/isabelle/)
+
 ## [Two summits, one skyline](two-summits/)
 
 *Geometry and inverse problems* · **Working paper · Awaiting independent review** · The same two summits, the same outline and the same areas above every height. One walk requires at least 90 m of descent. The other requires 440 m.
@@ -96,6 +102,6 @@ Each verification guide opens with **What exactly have we established?** See [on
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.

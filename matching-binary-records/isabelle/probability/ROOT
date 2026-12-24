@@ -1,0 +1,6 @@
+session Weyl_Laws = "HOL-Probability" +
+  options [document = false]
+  sessions "Weyl_Transport" "Weyl_Geometry" "Weyl_Examples" "HOL-Library"
+  theories
+    Proof_Dependencies
+

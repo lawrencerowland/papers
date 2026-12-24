@@ -1,0 +1,8 @@
+session Weyl_Examples = Weyl_Transport +
+  options [document = false]
+  sessions "HOL-Library"
+  theories
+    Inspection_Budget
+    Maximum_Is_Too_Small
+    Recovery_At_Limits
+
