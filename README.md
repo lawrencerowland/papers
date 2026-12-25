@@ -4,6 +4,14 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [Two kinds of positivity](two-kinds-of-positivity/)
+
+*Functional analysis and set theory* · **Working paper · Awaiting independent review** · Can two continuity theorems together give uniform boundedness while still leaving a sequence of pairs with no choice function?
+
+[PDF](two-kinds-of-positivity/paper.pdf) · [Markdown](two-kinds-of-positivity/paper.md) · [Isabelle/HOL and Isabelle/ZF](two-kinds-of-positivity/isabelle/) · [Supporting proofs](two-kinds-of-positivity/forcing.md)
+
+Companion note on Science & Mathematics · [How much choice does an iteration need?](https://science.experimentsin.ai/papers/choice-iteration/) · [Isabelle/ZF proofs and replay](choice-iteration/isabelle/)
+
 ## [Matching binary records and the limits of Gromov–Hausdorff distance](matching-binary-records/)
 
 *Descriptive set theory and metric geometry* · **Working paper · Awaiting independent review** · The jeweller can meet any finite list of tests announced in advance. What does it cost to make the match first?

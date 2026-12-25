@@ -1,0 +1,25 @@
+Source inventory agrees with all 182 declarations.
+Isabelle2025-2
+Clean build passed for Shortlists and Shortlists_ZF, including both audits.
+Audit rejected proof_gap
+Audit rejected new_axiom
+Audit rejected missing_result
+Audit rejected new_theory
+Proof rejected alteration in ZF_Sparse.sparse_labels at line 108
+Proof rejected alteration in ZF_Disjoint_Choices.disjoint_choices at line 49
+Proof rejected alteration in ZF_Omitted.orbit_disjoint at line 46
+Proof rejected alteration in ZF_Multiple.ma_failure_implies_multiple at line 61
+Proof rejected alteration in ZF_Label_Order.no_filter at line 145
+Proof rejected alteration in ZF_Choice.bounded_width_choice at line 89
+Proof rejected alteration in Common_Refinement.common_refinement at line 105
+Proof rejected alteration in Compatible_Images.compatible_extension at line 60
+Proof rejected alteration in Retaining_Directions.safe_refinements at line 261
+Proof rejected alteration in Young_Sums.identity_coefficient at line 146
+Proof rejected alteration in Threshold_Scores.matrix_bound at line 145
+Proof rejected alteration in Small_Base.half_base at line 118
+Proof rejected alteration in Orbit_Bounds.small_orbit at line 62
+Proof rejected alteration in Marked_Vertices.last_mark at line 114
+Proof rejected alteration in Large_Fixed_Group.fixed_on_many_letters at line 92
+Proof rejected alteration in Column_Actions.enlarge_action at line 194
+Proof rejected alteration in Cohen_Grid.square_cannot_fit at line 49
+Rejected 17 mathematical alterations and 4 audit probes.

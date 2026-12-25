@@ -1,0 +1,5 @@
+session Shortlists = HOL +
+  options [document = false, quick_and_dirty = false]
+  sessions "HOL-Library" "HOL-Combinatorics"
+  theories
+    Shortlist_Audit

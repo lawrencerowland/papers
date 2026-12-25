@@ -1,0 +1,4 @@
+session Choice_Iteration = ZF +
+  options [document = false, quick_and_dirty = false]
+  theories
+    ZF_Iteration_Audit

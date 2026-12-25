@@ -1,0 +1,12 @@
+Source inventory agrees with all 22 declarations.
+Isabelle2025-2
+Clean build passed for Choice_Iteration, including its audit.
+Audit rejected proof_gap
+Audit rejected new_axiom
+Audit rejected missing_result
+Audit rejected new_theory
+Proof rejected alteration in ZF_Intervals.interval_cover at line 186
+Proof rejected alteration in ZF_Two_Steps.products_imply_choices at line 128
+Proof rejected alteration in ZF_Two_Steps.least_decision_in at line 108
+Proof rejected alteration in ZF_Two_Steps.row_test at line 73
+Rejected 4 mathematical alterations and 4 audit probes.
