@@ -1,20 +1,22 @@
 # Planar mountain passes at fixed height distribution
 
-Independent Lean 4 formalisation of Theorem 1 and the §4 sharpness proposition in [Draft 1, 21 December 2026](https://github.com/lawrencerowland/papers/blob/e6f6ac9f4b5636f5b9771845ec782230ac1d830b/mountain-passes/paper.md). All 13 original folder checksums matched the source snapshot. The [verification record](../verification.md) distinguishes formal and numerical checks. No numerical output enters a proof.
+Independent Lean 4 formalisation of Theorems 1 and 2 and the §4 sharpness proposition in [Draft 1, 21 December 2026](https://github.com/lawrencerowland/papers/blob/e6f6ac9f4b5636f5b9771845ec782230ac1d830b/mountain-passes/paper.md). All 13 original folder checksums matched the source snapshot. The [verification record](../verification.md) distinguishes formal and numerical checks. No numerical output enters a proof.
 
 ChatGPT formalised the results under Lawrence Rowland’s direction. The manuscript remains Draft 1, awaiting independent review.
 
 ## Reproduce
 
-Use Lean 4.24.0 as specified by `lean-toolchain`, Lake, Git and Python 3. The manifest pins mathlib at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. From the root of a fresh checkout of this repository, fetch the relevant cached dependencies and run the build and audit.
+Use Lean 4.24.0 as specified by `lean-toolchain`, Lake, Git and Python 3.9 or newer. The manifest pins mathlib at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. From the root of a fresh checkout of this repository, fetch the relevant cached dependencies and run the build and audit.
 
 ```sh
 cd mountain-passes/lean
-lake exe cache get $(awk '/^import Mathlib[.]/ {print $2}' MountainPasses/*.lean | sort -u)
+lake exe cache get $(find MountainPasses -name '*.lean' -exec awk '/^import Mathlib[.]/ {print $2}' {} + | sort -u)
 python3 verify.py
 ```
 
-`lake build` compiles the complete library. The verification script runs that command, imports `MountainPasses`, checks 48 transitive axiom reports (including the [linear modulus example](Claim.lean#L22)) and expects Lean to reject six in-memory source mutations. The controls change the supremum to an infimum, double the polar factor, reverse the divergence hypothesis, change the quadratic saddle into a bowl, reduce the constant in the final inequality and remove the saddle from the list of critical points. The only accepted axioms are Lean’s standard `propext`, `Classical.choice` and `Quot.sound`. The controls test the proofs’ sensitivity to these changes. They do not establish the negation of each modified statement.
+`python3 verify.py` runs `lake build` and checks [Claim.lean](Claim.lean). It requests `#print axioms` for 1,343 named declarations, including 1,058 theorems. Private declarations are checked in the source that defines them. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+Thirteen in-memory changes must each fail at the intended step. They include reversing the pass optimisation, changing the saddle density, reversing the transport, excluding a merger at equality, counting every leaf in a single component and using the same split after exchanging the shares. These tests check the sensitivity of the proofs.
 
 ## Match to the paper
 
@@ -52,4 +54,22 @@ Its strict global maxima occur at (±U⁻¹(1/8), 0) with height 1/16. The only 
 
 For ρ = U⁻¹(ε), the central rectangle has area at most 16ε. The rest splits according to whether E(x) ≤ 3/16 or E(x) ≥ 3/16. Vertical slices give the truncated integral and horizontal slices bound the outer contribution. Fubini yields a total area at most 272ε + 256ε ∫_ρ^1 dr/ω(r). For every normalized modulus and every 0 < ε < 1/2, equation (3) follows with the constant 136/π. Under divergence the normalized density has order Θ(∫_ρ^1 dr/ω(r)) as ε decreases to zero. The proof for the lower comparison absorbs the finite tail from R to 1.
 
-**Scope.** This proves the §4 proposition by a different example from the polar construction in the draft. Its law is the actual pushforward of this terrain. It makes no uniform-law or prescribed-site claim. The draft’s specific interpolation, Theorem 2, smooth volume transport and parameter dependence remain unchecked. The [anonymous merge trees paper](../../anonymous-merge-trees/) is a separate inverse problem.
+**Scope.** This proves the §4 proposition by a different example from the polar construction in the draft. Its law is the actual pushforward of this terrain. The [anonymous merge trees paper](../../anonymous-merge-trees/) asks a separate inverse question.
+
+## Theorem 2
+
+Start with [the statement](Claim.lean#L55) and [the precise conclusions](MountainPasses/Ridge/Prescribe.lean#L20-L48). `Tree.prescribe` takes an arbitrary finite full binary tree with distinct leaf and internal labels. The sites, weights and strict order of **all** internal heights are fixed. The heights may range over the entire open region respecting that order. The family is continuous in the C¹ norm on the closed disc, with locally uniform bounds for the gradient modulus. It makes no assertion across ties or changes of order.
+
+The measure in (1) is the restriction of normalised disc area to the component, pushed forward by height. Its total mass is the component’s fraction of the disc. At a saddle height the two branches have already joined. [Two hills](MountainPasses/Ridge/TwoHills.lean#L58) instantiates the theorem with the square-root modulus, fixed sites at −½, 0, ½ and any two positive constant shares adding to one.
+
+| Part of the construction | Where to look |
+| --- | --- |
+| Exact area near a saddle | [Mean correction](MountainPasses/Ridge/Saddle/Balance.lean#L76), [constant density](MountainPasses/Ridge/Saddle/LocalDensity.lean#L75), [gradient estimate](MountainPasses/Ridge/Saddle/SaddleRegular.lean#L76) |
+| One reference landscape | [Local saddle formula](MountainPasses/Ridge/Model/SitesRegular.lean#L108), [components](MountainPasses/Ridge/Model/Grouping.lean), [change of heights](MountainPasses/Ridge/Model/Retime.lean) |
+| Area on each branch | [Smooth weights](MountainPasses/Ridge/Weights/Samples.lean), [weighted identity](MountainPasses/Ridge/Weights/WeightLaw.lean#L62), [ordinary area](MountainPasses/Ridge/PlainArea.lean#L96) |
+| Transport and position | [Area transport](MountainPasses/Ridge/Area/Ordinary.lean#L85), [placement of any finite set](MountainPasses/Ridge/Area/Sites.lean#L81), [assembled family](MountainPasses/Ridge/Assembly.lean) |
+| Paths and trees | [Optimal route](MountainPasses/Ridge/Walking.lean#L83), [in-order theorem](MountainPasses/Ridge/InOrder.lean#L90), [labelled tree](MountainPasses/Ridge/Tree.lean), [ancestor proof](MountainPasses/Ridge/Traversal.lean#L104), [general theorem](MountainPasses/Ridge/Prescribe.lean#L107) |
+
+**How the proof differs from the manuscript.** The saddle uses a different sector width and a smooth correction that returns the exact area lost at the seam. A fixed reference terrain is rescaled in height by a smooth increasing map, affine near every merger height. Smooth local weights give the required leaf contributions. Three successive changes of coordinates along columns, rows and columns preserve the marked diameter. A radial change fixes the boundary formula. Finally, smooth area-preserving rotations with small supports put all critical points at the requested sites.
+
+This proves the main existence and continuity assertions. The particular ODE flow of §11, the exact local rescalings of §12, the alternative input in terms of edge densities and the §13 comparison are outside this proof.

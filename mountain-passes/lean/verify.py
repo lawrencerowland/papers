@@ -1,24 +1,19 @@
 """Build the mountain pass project and run trust and mutation checks."""
 from pathlib import Path
+from collections import defaultdict
 import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "MountainPasses"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-CHECKED = """
-passHeight_stable InteriorPass.circle_contact contact_critical circle_lemma
-circle_gradient polar_slice polar_band Modulus.radius_spec Modulus.profile_bound
-Modulus.osgood_tendsto density_ae exceptional_null area_probability
-Regular.of_closed equation_two infinite_density fixed_law_null passMap_lipschitz
-fixed_family uniform_no_pass
-Modulus.primitive_lower Modulus.even_c1 Twin.c1 Twin.gradient_control
-Twin.summit_values Twin.strict_peaks Twin.critical_iff Twin.boundary_neg
-Twin.bridge Twin.pass_zero Twin.interior_pass Twin.axisChart Twin.saddle
-Twin.vertical_width Twin.horizontal_width Twin.cover Twin.central_slice
-Twin.outer_slice Twin.volume_inner Twin.volume_central Twin.volume_outer
-Twin.band_volume Twin.equation_three lower_order Twin.sharp_order Twin.must_cross
-section_four linearModulusExample
+CLAIM = ROOT / "Claim.lean"
+REQUIRED = """
+infinite_density fixed_law_null fixed_family uniform_no_pass Twin.sharp_order
+section_four linearModulusExample Ridge.Sector.saddle_density Ridge.Sector.S_modulus
+Ridge.Normalized.flatten Ridge.Relocation.finite_sites Ridge.Recipe.weighted
+Ridge.Assembly.equation_one Ridge.Assembly.varies Ridge.in_order Ridge.Tree.Named.lowest
+Ridge.Tree.prescribe Ridge.Example.waterline Ridge.Example.swapped
 """.split()
 
 
@@ -28,34 +23,76 @@ def lean(source):
                           stderr=subprocess.STDOUT)
 
 
+def declarations(path):
+    """Read the simple namespace and declaration layout used in this project."""
+    text = path.read_text(encoding="utf-8")
+    if re.search(r"\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide|run_tac|implemented_by)\b", text):
+        raise SystemExit(f"Unreviewed proof mechanism in {path}")
+    ns = []
+    for line in text.splitlines():
+        if line.startswith("namespace "):
+            ns.append(line.split()[1])
+        elif line.startswith("end "):
+            if ns.pop() != line.split()[1]:
+                raise SystemExit(f"Review namespace in {path}")
+        m = re.match(r"^(?:@\[.+?\] )?(private )?(theorem|lemma|def|abbrev|instance|"
+                     r"structure|inductive) ([\w'.]+)", line)
+        if m:
+            yield bool(m[1]), m[2], ".".join([*ns, m[3]])
+    if ns:
+        raise SystemExit(f"Unclosed namespace in {path}")
+
+
+def inspect(path, names):
+    # Private constants must be queried in their defining file.
+    source = path.read_text(encoding="utf-8")
+    result = lean(source + "\n" + "".join(f"#print axioms {n}\n" for n in names))
+    if result.returncode or "warning:" in result.stdout:
+        print(result.stdout)
+        raise SystemExit(f"Check Lean diagnostics for {path}")
+    for name in names:
+        key = r"'(?:_private\._stdin\.\d+\.)?" + re.escape(name) + "'"
+        entry = re.search(key + r" depends on axioms:\s*\[([^]]+)\]", result.stdout)
+        if not entry:
+            if re.search(key + r" does not depend on any axioms", result.stdout):
+                continue
+            raise SystemExit(f"Missing axiom report for {name}")
+        axioms = {x.strip() for x in entry[1].split(",")}
+        if not axioms <= ALLOWED:
+            raise SystemExit(f"Unexpected axioms for {name}: {axioms - ALLOWED}")
+        if name.removeprefix("MountainPasses.") in REQUIRED:
+            print(entry[0], flush=True)
+
+
 def audit():
-    for path in [ROOT / "Claim.lean", ROOT / "MountainPasses.lean", *SRC.glob("*.lean")]:
-        if re.search(r"\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide|run_tac)\b",
-                     path.read_text()):
-            raise SystemExit(f"Unreviewed proof mechanism in {path}")
+    groups = defaultdict(list)
+    kinds = {}
+    for path in [CLAIM, ROOT / "MountainPasses.lean", *sorted(SRC.rglob("*.lean"))]:
+        for private, kind, name in declarations(path):
+            if name in kinds:
+                raise SystemExit(f"Duplicate name {name}")
+            kinds[name] = kind
+            groups[path if private else CLAIM].append(name)
+    counts = len(kinds), sum(k == "theorem" for k in kinds.values())
+    if counts != (1343, 1058) or any("MountainPasses." + n not in kinds for n in REQUIRED):
+        raise SystemExit(f"Review declaration coverage: {counts}")
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
-    result = lean((ROOT / "Claim.lean").read_text() + "\n" +
-                  "".join(f"#print axioms MountainPasses.{n}\n" for n in CHECKED))
-    print(result.stdout, end="")
-    result.check_returncode()
-    if "warning:" in result.stdout:
-        raise SystemExit("Review warnings in Claim.lean")
-    for name in CHECKED:
-        entry = re.search(r"'MountainPasses\." + re.escape(name) +
-                          r"' depends on axioms:\s*\[([^]]+)\]", result.stdout)
-        if not entry or set(x.strip() for x in entry[1].split(",")) != ALLOWED:
-            raise SystemExit(f"Unexpected or missing axiom report for {name}")
+    for path, names in groups.items():
+        inspect(path, names)
+    print(f"Passed {counts[0]} axiom checks including {counts[1]} named theorems.", flush=True)
 
 
 def reject(module, old, new, diagnostic):
-    source = (SRC / f"{module}.lean").read_text()
+    path = CLAIM if module == "Claim" else SRC / f"{module}.lean"
+    source = path.read_text(encoding="utf-8")
     if source.count(old) != 1:
-        raise SystemExit(f"Negative control needs review in {module}")
+        raise SystemExit(f"Negative control needs review in {module}: {old}")
     result = lean(source.replace(old, new))
     if (result.returncode != 1 or diagnostic not in result.stdout or
             "type mismatch" not in result.stdout.lower()):
-        raise SystemExit(f"Unexpected result for {module} control\n{result.stdout}")
-    print(f"Rejected {module} mutation as expected")
+        print(result.stdout)
+        raise SystemExit(f"Unexpected result for {module} control")
+    print(f"Rejected {module} mutation at {diagnostic}", flush=True)
 
 
 if __name__ == "__main__":
@@ -70,4 +107,14 @@ if __name__ == "__main__":
            "(13 / π) * (1 + cutoff ω ε)", "Twin.equation_three")
     reject("Sharpness", "(∀ z ∈ disc, ∇ f z = 0 ↔ z = 0 ∨ z = P ∨ z = Q)",
            "(∀ z ∈ disc, ∇ f z = 0 ↔ z = P ∨ z = Q)", "Twin.critical_iff")
-    print(f"Passed {len(CHECKED)} axiom checks and 6 negative controls.")
+    reject("Ridge/Saddle/LocalDensity", "ENNReal.ofReal (coeff f R) • volume.restrict",
+           "ENNReal.ofReal (2*coeff f R) • volume.restrict", "constant_law")
+    reject("Ridge/Area/Ordinary", ": Motion U w ordinary :=",
+           ": Motion U ordinary w :=", "fromBox")
+    reject("Ridge/Prescribe", "T.LCA a c v ∧ t ≤ p v", "T.LCA a c v ∧ t < p v", "reads hn H")
+    reject("Claim", "T.Solution w q site u (F q)", "T.Solution w q site u (F p)", "h q")
+    reject("Claim", "if site (.inl i) ∈ C", "if site (.inl i) ∈ disc", "H.distribution")
+    reject("Ridge/Waterline", "island g false = island g true",
+           "island g false ≠ island g true", "one hg")
+    reject("Ridge/Waterline", "PairAt (2/3) (2/5) g", "PairAt (1/3) (2/5) g", "hg")
+    print("Passed 13 negative controls.")

@@ -6,11 +6,11 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 ## What exactly have we established?
 
-**At a fixed height distribution, can the pass move continuously?** Under the [divergent integral hypothesis](paper.md#1-pass-heights-and-area), one set of total length zero contains all possible interior pass heights. Why one set? Each number from 0 to 1 fits in its own singleton. The whole interval cannot fit in a set of length zero.
+**Can a pass change height while the survey reports the same area above every level?** [Theorem 1](paper.md#1-pass-heights-and-area) fixes the pass height between two fixed endpoints on a connected family when the Osgood integral diverges. Even allowing the endpoints to vary, [one null set](lean/MountainPasses/Family.lean#L25) contains all such interior pass heights for the given distribution. When the integral is finite, [Theorem 2](lean/MountainPasses/Ridge/Prescribe.lean#L107) allows a pass to move through the whole open height interval under a uniform law. The summits and the saddle stay fixed on the map.
 
-In [`fixed_law_null`](lean/MountainPasses/Family.lean#L15-L26) the terrain, endpoints and modulus may vary. [`fixed_family`](lean/MountainPasses/Family.lean#L77) fixes the endpoints in a connected family. [Lean checks](lean/Claim.lean) Theorem 1 and proves Section 4 by another construction. Theorem 2, including the movable pass, remains a written argument.
+Take the [two-summit example](lean/MountainPasses/Ridge/TwoHills.lean#L58) with equal shares and imagine a four-acre disc. At waterline 0.5, a pass at 0.4 leaves two one-acre islands. A pass at 0.6 gives one two-acre island. A survey recording just the total sees the same two acres. A survey recording the separate islands distinguishes the two landscapes. [Lean checks the fractions](lean/MountainPasses/Ridge/Waterline.lean#L45) and includes the instant of contact at 0.5. [Swapping unequal shares](lean/MountainPasses/Ridge/Waterline.lean#L68) exchanges the island areas while preserving the total and the pass.
 
-## Formal verification · 24 December 2026
+## Formal verification · 25 December 2026
 
 [Lean 4 project and replay instructions](lean/) · [Root import](lean/MountainPasses.lean) · [Dependency and mutation audit](lean/verify.py)
 
@@ -18,7 +18,8 @@ The 21 December manuscript is unchanged. ChatGPT developed the independent forma
 
 - **Theorem 1.** The [circle lemma](lean/MountainPasses/Circle.lean#L126) follows by compact separation and short rising segments. This argument assumes neither an optimal path nor a path-connected limiting continuum. [Both estimates in (2)](lean/MountainPasses/Law.lean#L115), [Osgood divergence and infinite density](lean/MountainPasses/Law.lean#L129), [almost-everywhere finiteness](lean/MountainPasses/Density.lean#L48), [the common null set](lean/MountainPasses/Family.lean#L25), [connected families](lean/MountainPasses/Family.lean#L77) and the [uniform-law exclusion](lean/MountainPasses/Family.lean#L38) are checked.
 - **Section 4.** A [different explicit two-peak terrain](lean/MountainPasses/Sharpness.lean#L88) attains the sharp order for a divergent Osgood integral. Its [upper bound (3)](lean/MountainPasses/Upper.lean#L136) has constant 136/π multiplying one plus the truncated integral. This proves the proposition by an alternative construction. The draft’s polar interpolation has not been formalised.
-- **Limits.** Theorem 2, including exact local area balance, arbitrary merger trees, smooth transport and parameter dependence, remains outside this replay. Formal checking does not establish priority or replace independent mathematical review.
+- **Theorem 2.** The [formal statement](lean/Claim.lean#L55) fixes the named tree, all sites, the full strict order of internal heights and the smooth leaf weights. One family works on that whole region of heights. [Equation (1)](lean/MountainPasses/Ridge/PlainArea.lean#L96) gives the actual fraction of disc area on each component. [The walking result](lean/MountainPasses/Ridge/Walking.lean#L83) proves that a route attains the pass height. The [tree calculation](lean/MountainPasses/Ridge/Traversal.lean#L104) identifies it with the lowest common ancestor.
+- **Scope of review.** The first AI reader proposed the island test. A second, given the definitions and statements alone, recovered the distinction between total area and component area, the fixed order and the family quantifiers. The formalisation uses an alternative saddle and transport. The draft’s precise interpolation, flow calculation, subsidiary local formulas and literature comparison still need separate review. Independent human review remains open.
 
 For $`\omega(r)=r`$, [Lean recovers](lean/Claim.lean#L22) this hill on the unit disc.
 
@@ -28,7 +29,7 @@ f(x,y)=\frac{x^2-y^2}{2}-x^4=\frac1{16}-\left(x^2-\frac14\right)^2-\frac{y^2}{2}
 
 The second expression shows why the two summits are at $`(\pm 1/2,0)`$, both at height $`1/16`$. Every walk between them crosses $`x=0`$, where the height is at most zero. The straight walk stays at or above zero. So the pass height is exactly zero.
 
-The replay passed all 48 selected transitive axiom checks and rejected six altered statements. Only `propext`, `Classical.choice` and `Quot.sound` were reported. The [project guide](lean/) explains the hypotheses and the proof choices.
+The replay passed 1,343 named declaration checks and rejected 13 altered statements. The only axioms reported were `propext`, `Classical.choice` and `Quot.sound`. The [project guide](lean/) explains the proof choices.
 
 ## Numerical verification
 

@@ -20,8 +20,7 @@ In the convergent case we construct a function on a disc with a uniform height d
 
 ## Check the draft
 
-- The [independent Lean 4 formalisation](lean/) verifies Theorem 1 and the sharp order in §4. The §4 proof constructs a different terrain from the one in the draft. Theorem 2 and the transport arguments remain outside the formalisation. The manuscript is unchanged.
-
+- [Lean 4 checks](lean/) both theorems and the sharp order in §4. [Theorem 2](lean/MountainPasses/Ridge/Prescribe.lean#L107) covers any named full binary tree. The [two-island example](lean/MountainPasses/Ridge/Waterline.lean#L45) shows what a total area measurement misses. The formalisation uses different constructions for §4 and Theorem 2. Draft 1 remains unchanged.
 - Sections 3–4 of the [proof](paper.pdf) give the obstruction. Sections 5–8 construct the saddle. Sections 9–12 realise the tree. Section 13 derives a related example from earlier work on mixing.
 - Run `python3 verify.py` and `python3 transport.py` with NumPy and SciPy. Both scripts use assertions. The [verification record](verification.md) explains exactly what they check.
 - The [TeX source](paper.tex) uses [passes.pdf](passes.pdf) and [sector.pdf](sector.pdf). Run `tectonic paper.tex` in this directory. [figures.py](figures.py) regenerates the two vector figures with ReportLab, NumPy and SciPy.

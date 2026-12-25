@@ -42,3 +42,38 @@ theorem MountainPasses.linearModulusExample :
   · intro z hz
     simpa only [hc] using summit_values h hz
   · simpa only [hc] using pass_zero h
+
+-- A single family for a named full binary tree, with positions and
+-- density functions chosen before any change of the merger heights.
+open MountainPasses.Ridge
+open scoped ContDiff
+
+section
+variable {L V : Type} [Fintype L] [Fintype V]
+  {T : Tree L V} {p : V → ℝ} {site : L ⊕ V → ℂ} {u : L → ℝ → ℝ} {w : ℝ → ℝ}
+
+example (hw : Modulus w) (hfin : osgood w < ⊤)
+    (hn : T.Named) (hr : T.Rising p) (hord : Function.Injective p)
+    (hp : ∀ v, 0 < p v ∧ p v < 1)
+    (hs : Function.Injective site) (hd : ∀ v, site v ∈ inside)
+    (hu : ∀ i, ContDiffOn ℝ ∞ (u i) (Icc 0 1))
+    (hpos : ∀ i, ∀ t ∈ Icc (0:ℝ) 1, 0 < u i t)
+    (hsum : ∀ t ∈ Icc (0:ℝ) 1, ∑ i, u i t = 1) :
+    ∃ F : (V → ℝ) → ℂ → ℝ,
+      Varies w {q | (∀ v, 0 < q v ∧ q v < 1) ∧ ∀ a b, p a < p b → q a < q b} F ∧
+      ∀ q, (∀ v, 0 < q v ∧ q v < 1) → (∀ a b, p a < p b → q a < q b) →
+        T.Solution w q site u (F q) := by
+  obtain ⟨F,hF,h⟩ := Tree.prescribe hw hfin.ne hn hr hord hp hs hd hu hpos hsum
+  exact ⟨F,hF,fun q hq ho => h q ⟨hq,ho⟩⟩
+
+open Classical in
+example {f : ℂ → ℝ} (H : T.Solution w p site u f)
+    (a b : L) (v : V) (hv : T.LCA a b v)
+    (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) (z : ℂ) (hz : z ∈ disc) (hz' : t ≤ f z) :
+    let C := connectedComponentIn {x ∈ disc | t ≤ f x} z
+    passHeight f (site (.inl a)) (site (.inl b)) = p v ∧
+    law f = volume.restrict (Icc (0:ℝ) 1) ∧
+    (area.restrict C).map f = (volume.restrict (Icc t 1)).withDensity
+      (fun y => ENNReal.ofReal (∑ i, if site (.inl i) ∈ C then u i y else 0)) :=
+  ⟨(H.walk a b v hv).2.2.1,H.uniform,H.distribution t ht z ⟨hz,hz'⟩⟩
+end
