@@ -4,7 +4,11 @@
 
 Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
-**Can a pass rise from a quarter to three quarters of the way up a mountain while the area above every height stays the same?** Yes, even with both summits and the pass fixed on the map, provided the gradient can vary fast enough near the saddle.
+**If I told you how many acres of land lay above every height, could you tell whether you could walk between two summits without getting your feet wet?**
+
+Imagine two 1,000 m hills and water standing at 500 m. A pass at 400 m leaves two islands. A pass at 600 m lets you walk across. Both landscapes can have exactly the same area above 500 m, and above every other height you care to name. [Try the crossing in 3D](https://science.experimentsin.ai/waterline/essai-01/).
+
+The harder question is whether you could raise the pass continuously from one height to the other, with both peaks and the pass fixed on the map, without changing any of those figures. The answer depends on how quickly the gradient may change.
 
 [Typeset PDF](paper.pdf) · [Full text](paper.md) · [Verification](verification.md) · [Lean 4 proofs](lean/) · [Numerical results](output.txt) · [BibTeX](cite.bib)
 

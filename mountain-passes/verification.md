@@ -8,6 +8,8 @@ Lawrence Rowland · 21 December 2026 · **Draft 1 · Not reviewed**
 
 **Can a pass change height while the survey reports the same area above every level?** [Theorem 1](paper.md#1-pass-heights-and-area) fixes the pass height between two fixed endpoints on a connected family when the Osgood integral diverges. Even allowing the endpoints to vary, [one null set](lean/MountainPasses/Family.lean#L25) contains all such interior pass heights for the given distribution. When the integral is finite, [Theorem 2](lean/MountainPasses/Ridge/Prescribe.lean#L107) allows a pass to move through the whole open height interval under a uniform law. The summits and the saddle stay fixed on the map.
 
+The survey gives a single total at each height. You can walk across at water level $`t`$ if a continuous route stays at or above $`t`$ throughout. We count contact at the waterline. In the constructed examples an optimal route exists. Theorem 1 itself does not assume one.
+
 Take the [two-summit example](lean/MountainPasses/Ridge/TwoHills.lean#L58) with equal shares and imagine a four-acre disc. At waterline 0.5, a pass at 0.4 leaves two one-acre islands. A pass at 0.6 gives one two-acre island. A survey recording just the total sees the same two acres. A survey recording the separate islands distinguishes the two landscapes. [Lean checks the fractions](lean/MountainPasses/Ridge/Waterline.lean#L45) and includes the instant of contact at 0.5. [Swapping unequal shares](lean/MountainPasses/Ridge/Waterline.lean#L68) exchanges the island areas while preserving the total and the pass.
 
 ## Formal verification · 25 December 2026
