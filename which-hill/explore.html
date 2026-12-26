@@ -1,0 +1,1851 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>At 400 metres · Which hill are you on?</title>
+<style>
+
+:root{
+  --paper:#f6f5ee;--card:#fffef8;--ink:#153e40;--faint:#496060;--sea:#00675c;--dark:#0c4543;
+  --border:#cedbd4;--hint:#e4eee6;--hot:#a53e16;--coral:#c55223;--blue:#285980;
+  --text:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --book:Georgia,"Iowan Old Style","Palatino Linotype",serif;--top:118px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--top) + 12px)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.57 var(--text);text-rendering:optimizeLegibility}
+main,.row{max-width:1280px;margin:auto;padding-inline:clamp(16px,4.5vw,72px)}
+button,input,output{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button,summary{touch-action:manipulation;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{
+ outline:3px solid #b04410;outline-offset:4px;border-radius:4px}
+a{color:var(--sea);text-underline-offset:.22em;text-decoration-thickness:1px}
+button{border-radius:6px;border:1px solid var(--border);background:var(--card);padding:.56rem .9rem;font-size:.91rem;font-weight:650;line-height:1.34;min-height:40px}
+button:hover:not(:disabled),summary:hover{background:var(--hint);color:var(--sea)}
+button:disabled{opacity:.42;cursor:default}
+button.active,button[aria-pressed="true"],button.primary{background:var(--dark);border-color:var(--dark);color:#fff}
+button.primary:hover,button[aria-pressed="true"]:hover{background:#155c51;color:#fff}
+[hidden]{display:none!important}svg,canvas{display:block}
+canvas{width:100%;max-width:100%}
+p{margin:0 0 .85em}p:last-child{margin-bottom:0}b,strong{font-weight:700}
+h1,h2,h3,.display{font-family:var(--book);font-weight:normal;letter-spacing:-.035em;line-height:1.05;margin:0;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.7vw,5.65rem)}
+h2{font-size:clamp(2rem,3.65vw,3.4rem)}h3{font-size:clamp(1.6rem,2.25vw,2.25rem)}
+sup,sub{line-height:0}.eyebrow{font-size:.7rem;line-height:1.4;font-weight:780;text-transform:uppercase;letter-spacing:.145em;color:var(--sea)}
+.num{font-variant-numeric:tabular-nums}.muted,.micro,.caption{color:var(--faint)}
+.micro{font-size:.83rem;line-height:1.48}
+.caption{font-size:.89rem;line-height:1.51}
+.skip{position:fixed;left:-100em;top:10px;z-index:100;padding:.75rem;background:white}
+.skip:focus{left:1em}
+.mast,.identity,nav,.tools,.band,.actions,.between,.lineKey,.key,.zoneTitle,.meterRead{
+ display:flex;align-items:center;gap:12px}
+.between,.mast,.zoneTitle,.meterRead{justify-content:space-between}
+.mast{padding-block:16px;border-bottom:1px solid #bccdc3}
+.identity{gap:10px}.identity svg{width:40px;height:28px}
+nav a{font-size:.84rem;font-weight:650;text-decoration:none;padding:.32rem 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:currentColor}
+nav{gap:clamp(16px,2.75vw,48px)}
+.opening{display:grid;grid-template-columns:1.35fr 1fr;align-items:end;gap:1.55rem;padding-block:28px}
+.opening p{font-family:var(--book);font-size:clamp(1.08rem,1.55vw,1.4rem);line-height:1.38;max-width:33em;text-wrap:pretty}
+.rack{position:sticky;top:0;z-index:5;background:var(--paper)}
+.rack .row{position:relative}
+.controls{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(16px,3vw,48px);padding-block:15px;border:solid var(--border);border-width:1px 0}
+#dialLabel{display:flex;gap:14px;align-items:center;min-width:0}
+#dialValue{font-family:var(--book);font-size:1.9rem;line-height:1;min-width:6ch;letter-spacing:-.02em;display:block;color:var(--dark)}
+#dialLabel .eyebrow{display:block;margin-bottom:.36em}
+.increment{border-radius:50%;background:transparent;padding:0;font-size:1.28rem;line-height:1;flex:none;width:34px;height:34px;min-height:0}
+input[type=range]{width:100%;min-width:0;accent-color:var(--sea);margin:0;height:34px;cursor:pointer}
+#dial{-webkit-appearance:none;appearance:none;height:36px;background:transparent}
+#dial::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--sea) var(--p),#baccc3 var(--p));height:5px;border-radius:3px}
+#dial::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;background:var(--sea);width:21px;height:21px;border:3px solid #fff;border-radius:50%;margin-top:-8px;box-shadow:0 0 0 1px var(--sea)}
+#dial::-moz-range-thumb{background:var(--sea);width:18px;height:18px;border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px var(--sea)}
+.baseline{display:flex;justify-content:space-between;font-size:.68rem;line-height:1.1;color:var(--faint);font-weight:640;font-variant-numeric:tabular-nums}
+.rail{flex:1 1 100px;align-self:center;min-width:0;padding-bottom:2px}
+.presets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.presets button{padding:4px 0;text-align:center;background:transparent}
+.presets button span{font:1.12rem/1.1 var(--book);display:block}
+.presets button small{display:block;font:600 .74rem/1.4 var(--text);margin-top:2px}
+section{margin-block:26px 64px}
+.relief{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(18px,3.4vw,58px);align-items:center}
+.view{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(ellipse at 50% 35%,#fffef7 10%,#f0f2e9 66%,#e6eee6 100%)}
+#hill{height:clamp(330px,34vw,490px);touch-action:pan-y;cursor:grab}
+#hill:active{cursor:grabbing}
+#viewName{position:absolute;top:17px;left:20px;pointer-events:none}
+#viewScale{position:absolute;right:20px;top:17px;pointer-events:none}
+.tools{flex-wrap:wrap;justify-content:space-between;padding:0 14px 14px;gap:6px}
+.actions{gap:6px;flex-wrap:wrap}
+.tools button{font-size:.8rem;border:1px solid #bfd0c6;background:#fffef8bb;min-height:36px;padding:7px 12px}
+.tools button.spin{font-size:1.2rem;padding:4px 10px}
+.tools button[aria-pressed="true"]{color:#fff;background:var(--sea)}
+figure{margin:0;min-width:0}figcaption{padding-top:.67rem}
+#currentRow{color:var(--hot)}
+.answers{min-width:0}.answers h2{font-size:clamp(1.85rem,3vw,2.77rem);margin:9px 0 15px}
+.answers p{font-size:.95rem;color:#274d4b}
+.outcomes{margin:15px 0;border-top:1px solid var(--border)}
+.test{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding:.64em 0;font-size:.9rem;line-height:1.25}
+.test dt{font-weight:580}.test dd{margin:0;color:var(--sea);font-weight:720;white-space:nowrap}
+.test dd.no{color:var(--hot)}
+.guide{padding-left:.85rem;border-left:2px solid var(--coral);margin-block:1.1rem}
+.guide b{color:var(--hot)}
+.zone{border-top:1px solid #b6c9be;padding-top:28px}
+.zoneTitle{gap:20px;margin-bottom:.6rem;align-items:baseline}
+.zoneTitle small{white-space:nowrap;color:var(--faint)}
+.blockHead{max-width:890px;margin:7px 0 22px}
+.blockHead h2{margin-bottom:13px}.blockHead p{max-width:790px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(15px,2.3vw,32px)}
+.zoomTop,.scoreGrid,.pairs,.smallPair{display:grid;gap:clamp(16px,2.6vw,42px)}
+.zoomTop{grid-template-columns:1.68fr 1fr;align-items:center}
+.zoomTop h3,.scoreGrid h3{margin-bottom:.6em}
+.zoomPanel{padding:19px 20px 15px}
+.lineKey,.key{flex-wrap:wrap;font-size:.8rem;color:var(--faint)}.key{gap:6px}
+.swatch{display:inline-block;width:18px;height:3px;flex:none;background:var(--sea)}
+.swatch.band{height:11px;background:#bee2cc;border-left:none}.swatch.water{height:11px;background:#deebf0}
+.swatch.orange{background:var(--coral)}.swatch.cream{background:#fffef8;height:10px;border:1px solid var(--border)}
+.zoomRange{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.zoomRange .scale{min-width:130px;flex:1 1 170px}
+#turns{height:292px;margin-top:7px}
+#nearText{font-family:var(--book);font-size:1.27rem;line-height:1.4}
+#extreme{font-size:.94rem}
+.turnNumbers{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:14px}
+.turnNumbers div{border-top:1px solid var(--border);padding-top:.65rem}
+.turnNumbers strong{display:block;font-size:1.12rem;color:var(--sea)}
+.scoreGrid{grid-template-columns:1.55fr 1fr;align-items:start}
+.pairs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.spot{min-width:0}
+.spot h3{display:inline;font-size:1.45rem}
+.spot canvas{height:188px}
+.spot .percent{font:2rem/1.25 var(--book);color:var(--hot);letter-spacing:-.035em}
+.spot small{display:block}
+.dark{color:#fff;background:var(--dark);border-color:var(--dark)}
+.dark :is(h3,.eyebrow,.micro,.caption){color:#fff}
+.dark .eyebrow{color:#bfe4c9}
+#total{font-family:var(--book);font-size:clamp(2.6rem,4vw,3.9rem);letter-spacing:-.04em;line-height:1.14;margin:6px 0 16px}
+#verdict{font-size:1.09rem;line-height:1.4;font-weight:720}
+#resultRule{font-size:.94rem;color:#e1efea}
+#sumBar{position:relative;height:14px;margin:16px 0 8px;background:#ffffff22;border-radius:3px;display:flex}
+#sumBar i{height:100%;background:#9bdaba}#sumBar i+i{background:#f7b976}
+#sumBar:after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;border-left:2px solid #fff}
+#sumScale{display:flex;justify-content:space-between;font-size:.72rem;color:#deeceb}
+.math{font:1.16rem/1.52 var(--book);letter-spacing:0}
+.math strong{font-weight:700}
+#near{font-size:.94rem}
+.spaced{margin:24px 0 15px}
+details{border-block:1px solid var(--border);margin-top:18px}
+details+details{margin-top:0;border-top:none}
+summary{font-weight:680;padding:1em 6px;list-style-position:inside;line-height:1.36}
+.fold{padding:8px 6px 22px;max-width:990px}
+.smallPair{grid-template-columns:1fr 1fr;align-items:center}
+.numberbox{font:2rem/1.2 var(--book);color:var(--sea);margin-bottom:14px}
+#disc{height:248px}
+#quiz{margin-top:25px}
+#quiz h3{margin-bottom:12px}
+#quizNumber{font:clamp(1.65rem,3.6vw,2.45rem) var(--book);margin:2px 0 15px;line-height:1.4}
+#quizReply{min-height:2.6em;margin:.75rem 0 0}
+#quiz .actions{gap:12px}
+#quiz .eyebrow{margin-bottom:.5rem}
+.passage{font:1.35rem/1.5 var(--book);max-width:38em}
+#gapOutput{font-size:1.22rem;font-weight:600}
+#allowed{font:2rem/1.24 var(--book);color:var(--sea);display:block;margin:12px 0}
+#allowed sup{font-size:.6em}
+footer{padding:25px 0 45px;border-top:1px solid var(--border)}footer p{max-width:70ch}
+@media(max-width:990px){
+ .relief,.zoomTop,.scoreGrid{grid-template-columns:1fr 1fr}
+ .scoreGrid{grid-template-columns:1fr 0.8fr}
+ .pairs{grid-template-columns:1fr;gap:10px}.spot canvas{height:145px}.spot .percent{font-size:1.6rem}
+ .controls{gap:14px}
+ #dialLabel{gap:7px}#dialValue{font-size:1.5rem}.opening{grid-template-columns:1fr 1fr}
+ .opening h1{font-size:min(5.5vw,3.5rem)}
+ #hill{height:345px}
+ .zoneTitle small{font-size:.77rem}
+}
+@media(max-width:800px){
+ main,.row{padding-inline:clamp(14px,4.6vw,34px)}
+ .mast{padding-block:10px}.opening{display:block;padding-block:16px}.opening h1{font-size:clamp(2.27rem,7.8vw,3rem);margin-bottom:8px}
+ nav{gap:13px}.identity .eyebrow{letter-spacing:.09em}
+ .controls{grid-template-columns:1fr;gap:6px;padding:6px 0 9px}
+ #dialLabel .eyebrow{margin-bottom:0;font-size:.59rem}#dialValue{font-size:1.45rem}
+ .presets button{min-height:38px;padding:3px 0}.presets button span{font-size:.95rem}.presets button small{font-size:.7rem;line-height:1.16}
+ .increment{width:38px;height:38px}
+ .relief,.zoomTop,.scoreGrid,.smallPair{grid-template-columns:1fr}
+ .pairs{grid-template-columns:1fr 1fr}
+ .answers h2{font-size:2.15rem}.answers p{font-size:1rem}
+ section{margin:16px 0 40px}.zone{padding-top:21px}.zoneTitle{margin-bottom:7px}
+ .blockHead{margin-bottom:18px}.zoneTitle small{white-space:normal;text-align:right}
+ .zoomPanel{padding:13px 10px}.zoomRange{gap:10px}
+ #hill{height:clamp(245px,63vw,385px)}
+ #viewName{top:12px;left:14px}#viewScale{right:14px;top:12px}
+ #turns{height:253px}.lineKey{gap:8px 14px}
+ .tools{padding:0 9px 10px}.tools button{padding:6px 9px}
+ #resultRule{margin-top:10px}.scoreGrid .dark{padding:20px}
+ .spot h3{font-size:1.3rem}
+}
+@media(max-width:490px){
+ body{font-size:15px}.identity svg{width:31px}.identity{gap:6px}nav{gap:12px}
+ nav a{font-size:.76rem}.mast .eyebrow{font-size:.59rem;letter-spacing:.07em}
+ .opening p{font-size:1.05rem}.opening h1{font-size:2.28rem}
+ .card{border-radius:10px}.test{font-size:.89rem}
+ .lineKey{font-size:.75rem}.zoneTitle small{max-width:45%}
+ .tools .hint{display:none}.tools button{font-size:.78rem}
+ .pairs{gap:8px}.scoreGrid .card:not(.dark){padding:12px}
+ .spot .percent{font-size:1.45rem}.meterRead{display:block}.spot canvas{height:132px}
+ .spot h3{font-size:1.2rem}.spot small{font-size:.72rem}
+ #viewName,.zoneTitle .eyebrow{font-size:.65rem}
+ #viewScale{font-size:.7rem}
+ .smallPair{gap:13px}
+}
+@media(max-width:358px){
+ .identity svg{display:none}.opening h1{font-size:2rem}
+ .tools button,.tools button.spin{padding:5px 7px}#viewScale{display:none}
+ .pairs{grid-template-columns:1fr}
+}
+@media(max-height:530px){.rack{position:static}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.rack,.tools,.actions,.zoomRange,nav,.skip{display:none}body{background:white}.dark{color:var(--ink);background:white}.dark :is(h3,.eyebrow,.micro,.caption,#resultRule,#sumScale){color:var(--ink)}figure,.card,.answers{break-inside:avoid}section{margin-bottom:20px}}
+
+.vhide{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#presets button[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+#presets button[aria-pressed="false"]:hover{background:#deeae1}
+#answerTitle{text-wrap:pretty}#total{font-variant-numeric:tabular-nums}
+input:disabled{cursor:not-allowed}
+
+#verdict{margin-top:14px}
+#preliminary{margin:14px 0 0}
+#percentA,#percentB{display:block;font-variant-numeric:tabular-nums}
+#focus{font-size:.82rem}
+@media(max-width:490px){
+ .meterRead{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .spot :is(.percent,h3){font-size:1.14rem;letter-spacing:-.02em}
+ #measure .blockHead{margin-bottom:13px}#measure .blockHead p{line-height:1.45}
+ #measure .scoreGrid .card.dark{padding:14px}
+ #total{font-size:2.26rem;margin-bottom:12px}
+ #verdict{margin-top:9px;line-height:1.28}
+ .spot canvas{height:119px}
+ .card .pairs{padding-bottom:5px}
+ #preliminary{font-size:.8rem}
+}
+
+.sightLayout{display:grid;grid-template-columns:1.85fr 1fr;align-items:center;gap:clamp(18px,3.2vw,56px)}
+.sectionView{padding:18px 20px}.sectionView .between{gap:5px}
+#profile{height:305px;margin:4px 0 5px}
+#sectionRing{height:220px}
+.sightRead,.observed>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sightRead output{font-weight:720;font-variant-numeric:tabular-nums}
+.observed{margin:18px 0 12px;border-top:1px solid var(--border);font-size:.81rem}
+.observed b{flex:1;min-width:4.7em}
+.observed>div{padding:.6rem 0;line-height:1.3;border-bottom:1px solid var(--border)}
+.observed span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.observed strong{min-width:3.85em;text-align:right;font-variant-numeric:tabular-nums}
+.observed>div:first-child{color:var(--hot)}.observed>div:last-child{color:var(--sea)}
+.swatch.blue{background:var(--blue)}
+#angleMode{padding:5px 10px;font-size:.82rem;min-height:35px}
+@media(max-width:980px){.sightLayout{grid-template-columns:1.25fr 1fr}.observed{font-size:.75rem}.sectionView{padding:14px}}
+@media(max-width:800px){.sightLayout{grid-template-columns:1fr}#profile{height:265px}.observed{font-size:.86rem}}
+@media(max-width:490px){.sectionView{padding:10px}#profile{height:218px}.sightLayout .lineKey{font-size:.71rem;gap:7px}
+ .sightLayout .swatch{width:12px}.observed{font-size:.77rem}.observed>div{gap:4px}
+ .sectionView .eyebrow{font-size:.62rem}
+}
+@media(max-width:381px){nav{gap:9px}.identity svg{display:none}.mast .eyebrow{font-size:.57rem;letter-spacing:.04em}.sightLayout .lineKey{font-size:.65rem}.observed{font-size:.72rem}}
+
+.compareWrap{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(20px,4.2vw,64px);align-items:center}
+.compareWrap figure{padding:18px 21px}
+.cutButtons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:18px}
+.cutButtons button{padding:.4em .2em;font-size:.86rem}
+.cutButtons small{display:block;font-size:.78rem;font-weight:480}
+#twoRidges{height:201px;margin-top:4px}
+#sideValue{font-size:1rem;font-weight:720;color:var(--blue)}
+#side{accent-color:var(--blue)}
+.compareWrap .actions button{font-size:.82rem;margin:4px 0}
+.swatch.dashed{height:0;border-top:3px dashed var(--hot);background:none}
+.dual{display:grid;grid-template-columns:1fr 1fr;margin:1rem 0 1.25rem;color:var(--sea);gap:14px}
+.dual div{border-top:2px solid currentColor;padding-top:8px;font-size:.92rem;font-weight:620}
+.dual div+div{color:var(--hot);border-top-style:dashed}
+.dual strong{display:block;margin-top:.2rem;font:clamp(1.78rem,3.3vw,2.72rem)/1.3 var(--book);letter-spacing:-.04em}
+#pairedWhy{margin:.75rem 0 1.3rem}
+#actualDiff{margin:.3em 0 .32em;font-size:1.9rem}
+#howMany table{border-collapse:collapse;font-size:.94rem;width:100%;font-variant-numeric:tabular-nums}
+#howMany th,#howMany td{padding:.7em .5em;border-bottom:1px solid var(--border);text-align:center}
+#howMany thead th{font-size:.85em;line-height:1.3;border-bottom:1px solid var(--sea)}
+#howMany td{color:var(--dark);font-weight:630}
+#howMany tr>:first-child{text-align:left;padding-left:0;font-weight:530}
+@media(max-width:938px){.compareWrap{grid-template-columns:1.25fr 1fr}.compareWrap figure{padding:14px}
+ .cutButtons button{font-size:.8rem}.compareWrap .actions button{font-size:.78rem}}
+@media(max-width:800px){.compareWrap{grid-template-columns:1fr}#howMany .smallPair{grid-template-columns:1fr}}
+@media(max-width:490px){.cutButtons{gap:4px;margin-bottom:12px}.cutButtons button{font-size:.75rem}.cutButtons small{font-size:.72rem}
+ #twoRidges{height:172px}.dual{margin:.7rem 0}.compareWrap .actions button{padding:.5em .7em}
+ #howMany table{font-size:.86rem}.mast{flex-wrap:wrap;gap:4px 10px}.mast nav{gap:10px}
+ nav a{font-size:.75rem}.mast .identity{gap:4px}
+}
+@media(max-width:425px){.identity svg{display:none}.mast nav{gap:10px}.mast .eyebrow{font-size:.56rem;letter-spacing:.035em}}
+@media(max-width:360px){.mast{display:block;padding-block:8px 4px}.identity svg{display:block;width:20px;height:16px}.mast nav{justify-content:space-between}.mast .eyebrow{font-size:.62rem;letter-spacing:.09em}}
+
+#identify .lineKey b{display:none}
+@media(max-width:800px){
+ #identify .lineKey b{display:inline}#identify .lineKey{font-size:.75rem;gap:4px 15px}
+ #identify .lineKey .key{font-size:inherit;gap:4px}#identify .lineKey .key:last-child{display:none}
+ #identify .lineKey .key:first-child b{color:var(--sea)}#identify .lineKey .key:nth-child(2) b{color:var(--hot)}
+}
+@media(max-width:390px){#identify .lineKey{gap:4px 12px;font-size:.7rem}}
+
+.stripCard{display:grid;grid-template-columns:1.65fr 1fr;gap:28px;align-items:center;padding:20px;margin:1rem 0}
+.stripChart{min-width:0}.stripChart .lineKey,.stripChart .key{font-size:.77rem}
+#stripPlot{height:244px;margin-top:5px}
+.stripBills{margin:.75rem 0;font-variant-numeric:tabular-nums}
+.stripBills>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:.45rem 0;border-top:1px solid var(--border);gap:6px;line-height:1.3;color:var(--sea)}
+.stripBills>div+div{color:var(--hot);border-bottom:1px solid var(--border)}
+.stripBills span{font-size:.87rem}.stripBills strong{font-size:1rem}
+#stripCount{color:var(--sea);font-weight:700}
+#nextCost{font-size:.91rem}
+@media(max-width:860px){.stripCard{grid-template-columns:1fr;gap:12px;padding:14px}#stripPlot{height:210px}.stripText h3{font-size:1.4rem}.stripBills{margin:6px 0 10px}}
+@media(max-width:430px){.stripChart .lineKey{display:block}.stripChart .key{font-size:.75rem}.stripBills span{font-size:.78rem}.stripBills strong{font-size:.86rem}}
+
+.listCard{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;margin:1.1rem 0;align-items:center;padding:20px}
+#shortChart{height:224px}
+#logScale{min-height:35px;padding:6px 9px;font-size:.8rem}
+#candidateNumber{font-weight:700;font-variant-numeric:tabular-nums}
+#candidateTitle{font-size:1.55rem;margin-bottom:.55rem}
+#candidateWalk{font:1.07rem/1.4 var(--book)}
+.listCard button[data-candidate]{min-width:44px;padding:6px}
+@media(max-width:860px){.listCard{grid-template-columns:1fr;gap:20px;padding:14px}#shortChart{height:210px}.listCard .stripBills{margin-top:12px}}
+@media(max-width:405px){#shortChart{height:182px}.listCard .between>.eyebrow{font-size:.62rem}}
+
+.lastPlace{margin:0 0 .55rem;gap:6px}.lastPlace button{flex:1;white-space:nowrap}
+#chooseLast .stripBills>div+div{border-bottom:0}#chooseLast .stripBills>div:last-child{color:var(--sea);border-bottom:1px solid var(--border)}
+.listCard figure{min-width:0}.listCard .between{gap:7px;flex-wrap:wrap}
+@media(max-width:420px){.lastPlace button{font-size:.8rem;padding:.5rem .35rem}}
+
+@media(max-width:540px){.mast{display:block;padding-block:8px 4px}.identity svg{display:block;width:20px;height:16px}.mast nav{justify-content:space-between;gap:5px}.mast .eyebrow{font-size:.62rem;letter-spacing:.09em}}
+@media(max-width:344px){.mast nav a{font-size:.7rem}}
+.cutsCard{display:grid;grid-template-columns:1.42fr 1fr;gap:26px;padding:20px;align-items:center;margin:1rem 0}
+.cutsCard figure,.cutsCard>div{min-width:0}
+#cutChart{height:231px;margin:5px 0}
+#cutPlace{font-weight:680;font-variant-numeric:tabular-nums;font-size:.92rem}
+.cutsCard .actions{margin:.3rem 0 .64rem;gap:6px}
+.cutsCard button{flex:1 0 auto}
+#cutResult{font-size:1.6rem}
+.cutTable{font-variant-numeric:tabular-nums;font-size:.89rem;margin:1rem 0 1.2rem}
+.cutTable td,.cutTable thead th:not(:first-child){text-align:right;white-space:nowrap}
+.cutTable tr:nth-child(2)>*{color:var(--hot)}
+#sliceDifference{font-size:1.5rem}
+.cutsCard .lineKey{gap:3px 14px}
+@media(max-width:867px){.cutsCard{grid-template-columns:1fr;gap:1.1rem;padding:15px}#cutChart{height:202px}}
+@media(max-width:485px){.cutsCard .actions button{font-size:.8rem;padding:.43rem .47rem}.cutsCard .lineKey .key{font-size:.78rem}#cutPlace{font-size:.8rem}}
+@media(max-width:366px){#cutChart{height:190px}.cutTable th,.cutTable td{font-size:.78rem;padding:.5rem .12rem}.cutsCard .actions button{font-size:.72rem;padding:.42rem .18rem}.cutsCard .between{gap:4px;flex-wrap:wrap}}
+.cutTable{width:100%;border-collapse:collapse}
+.cutTable th,.cutTable td{padding:.54em .08em;border-bottom:1px solid var(--border);color:var(--sea)}
+.cutTable th{text-align:left}.cutTable thead th{color:var(--ink);font-size:.92em}
+.cutsCard .numberbox{line-height:1.3}
+@media(max-width:366px){.cutTable thead th{font-size:.76rem}}
+</style>
+</head>
+<body>
+<a href="#answers" class="skip">Skip to the walking answers</a>
+<header>
+  <div class="row"><div class="mast">
+    <div class="identity">
+     <svg viewBox="0 0 45 29" aria-hidden="true" fill="none" stroke="#00675c" stroke-linejoin="round" stroke-width="1.9"><path d="M1 24 15 5 24 16 33 2 44 24M1 24 15 13 23 21 33 10 44 24"/><path d="M1 27H44" stroke="#a53e16"/></svg>
+     <a href="https://science.experimentsin.ai/papers/which-hill/" class="eyebrow">Reading landscapes</a>
+    </div>
+    <nav aria-label="Sections"><a href="#relief">Hill</a><a href="#sight">View</a><a href="#zoom">Ridge</a><a href="#measure">Test</a><a href="#precision">Error</a><a href="#identify">Pair</a><a href="#chooseLast">Choice</a></nav>
+  </div></div>
+  <div class="row opening">
+   <h1>At 400 metres</h1>
+   <p>Two summits rise to 800 metres. Water reaches the pass. Can you cross without going any lower? Keep the skyline and the acres above every height. Change the walk.</p>
+  </div>
+</header>
+<div class="rack" id="rack">
+  <div class="row">
+    <div class="controls">
+      <div id="dialLabel">
+        <div><label class="eyebrow" for="dial">Hill setting</label><output id="dialValue" for="dial">99.500</output></div>
+        <button id="minus" class="increment" title="Lower the setting by 0.001" aria-label="Lower the setting by 0.001">−</button>
+        <div class="rail"><input id="dial" type="range" min="97000" max="100000" value="99500" step="1" style="--p:83.333%" aria-describedby="dialHelp">
+          <div class="baseline" aria-hidden="true"><span>97</span><span>98</span><span>99</span><span>100</span></div>
+        </div>
+        <button id="plus" class="increment" title="Raise the setting by 0.001" aria-label="Raise the setting by 0.001">+</button>
+      </div>
+      <div class="presets" id="presets" role="group" aria-label="The six example hills, in dial order">
+        <button data-choose="97000"><span>V</span><small>97</small></button>
+        <button data-choose="98000"><span>VI</span><small>98</small></button>
+        <button data-choose="99000"><span>I</span><small>99</small></button>
+        <button data-choose="99400"><span>II</span><small>99.4</small></button>
+        <button data-choose="99500" aria-pressed="true"><span>III</span><small>99.5</small></button>
+        <button data-choose="100000"><span>IV</span><small>100</small></button>
+      </div>
+    </div>
+  </div>
+</div>
+<noscript><div class="row">The dial needs JavaScript. You can also <a href="https://science.experimentsin.ai/papers/which-hill/">read the six cases with static illustrations</a>.</div></noscript>
+<main>
+<section id="relief" class="relief" aria-label="Two tops and a pass">
+  <figure>
+    <div class="view">
+      <canvas id="hill" tabindex="0" aria-label="Three-dimensional hill. Drag sideways or use the left and right arrow keys to turn it. Use the up and down arrow keys to change the angle."></canvas>
+      <span id="viewName" class="eyebrow">Water at 400 m</span><span id="viewScale" class="micro">4 km across</span>
+      <div class="tools">
+        <div class="actions">
+          <button class="spin" id="left" aria-label="Turn hill left">↶</button>
+          <button class="spin" id="right" aria-label="Turn hill right">↷</button>
+          <button id="reset">Reset view</button>
+        </div>
+        <span class="hint micro">Drag to turn</span>
+        <button id="water" aria-pressed="true" aria-label="Water at 400 metres">Water on</button>
+      </div>
+    </div>
+    <figcaption class="caption">The full hill before the common twist that screens the pass from outside. Height is stretched 1.24 times. At this scale the part that changes is too small to judge by eye. <a href="#sight">Look along a sightline</a></figcaption>
+  </figure>
+  <div class="answers" id="answers">
+    <div class="eyebrow" id="currentRow">Hill III</div>
+    <h2 id="answerTitle">A path of infinite length</h2>
+    <p id="story"></p>
+    <dl class="outcomes" id="answersList">
+      <div class="test"><dt>Continuous dry path</dt><dd id="c">Yes</dd></div>
+      <div class="test"><dt>Finite dry walk</dt><dd id="f">No</dd></div>
+      <div class="test"><dt>Only 400 m of total descent</dt><dd id="d">No</dd></div>
+      <div class="test"><dt>One finite walk with that descent</dt><dd id="j">No</dd></div>
+    </dl>
+    <div id="dialHelp" class="guide micro"><b>Try this.</b> <span id="direction"></span></div>
+    <div class="actions"><button id="contrast" class="primary"></button><a href="#zoom">See the join</a><a id="jumpVI" href="#twoWalks" hidden>Compare walks</a></div>
+    <div class="vhide" id="spoken" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+<section id="sight" class="zone">
+ <div class="zoneTitle"><span class="eyebrow">01 &nbsp; The view from the valley</span><small><a href="https://science.experimentsin.ai/papers/which-hill/#p16">Paper &nbsp; pp. 16–17</a></small></div>
+ <div class="blockHead">
+  <h2>Which ridge would you see?</h2>
+  <p>Imagine looking towards the join from a point 3.2 km away. Here is a side cut along that line of sight. The added twist is in place. Turn around the hill or change the height of your eye. What makes the skyline?</p>
+ </div>
+ <div class="sightLayout">
+   <figure class="card sectionView">
+     <div class="between">
+       <span class="eyebrow" id="sightName">Ground height</span>
+       <div class="actions"><button id="angleMode" aria-pressed="false">Show angles</button></div>
+     </div>
+     <canvas id="profile" role="img" aria-label="A vertical cut, showing the line to the highest apparent point"></canvas>
+     <div class="lineKey">
+       <span class="key"><i class="swatch orange"></i>Skyline</span>
+       <span class="key"><i class="swatch"></i>Highest ground</span>
+       <span class="key"><i class="swatch blue"></i>Line to join</span>
+     </div>
+     <figcaption class="micro" id="sightCaption"></figcaption>
+   </figure>
+   <aside>
+     <div class="sightRead"><label class="micro" for="bearing">Eye position around the hill</label><output for="bearing" id="bearingValue"></output></div>
+     <input type="range" id="bearing" min="0" max="359" step="1" value="55">
+     <div class="sightRead"><label class="micro" for="eye">Height of the eye</label><output for="eye" id="eyeValue"></output></div>
+     <input type="range" id="eye" min="0" max="800" step="10" value="400">
+     <div class="actions"><button id="valleyView">Two ridges</button><button id="topView">Through a summit</button></div>
+     <div class="observed">
+      <div><b>Skyline</b><span id="skyH"></span><span id="skyD"></span><strong id="skyA"></strong></div>
+      <div><b>Highest ground</b><span id="maxH"></span><span id="maxD"></span><strong id="maxA"></strong></div>
+     </div>
+     <p id="seeWhy" class="caption"></p>
+   </aside>
+ </div>
+ <details id="camera">
+  <summary>Why doesn’t the pass show up from another angle?</summary>
+  <div class="fold smallPair">
+   <div>
+    <p>One ridge can fill a gap in another. Here a narrow ring of high ground between radii 345 and 350 m is twisted twice about the join. It screens every changed point. The same twist is applied to every hill. It leaves the walking answers unchanged.</p>
+    <p>The top drawing removes the twist so that you can see how the ridge is made. In this section you can inspect the twist itself. The dashed blue line shows how high your sightline to the 400 m join is when it crosses the ring. Common ground in the ring rises higher.</p>
+    <p id="shieldRead" class="micro"></p>
+   </div>
+   <figure>
+    <canvas id="sectionRing" role="img" aria-label="Magnified cut through the five-metre-wide ring"></canvas>
+    <figcaption class="micro">Just the five metres of the ring on your side of the join, magnified horizontally. Each new eye position takes a different cut.</figcaption>
+   </figure>
+  </div>
+ </details>
+ <details>
+  <summary>How is a skyline different from a height?</summary>
+  <div class="fold">
+   <p>For a point at height <i>H</i>, seen from eye level <i>E</i> at horizontal distance <i>d</i>, the elevation angle is</p>
+   <p class="math">θ = arctan((<i>H</i> − <i>E</i>) / <i>d</i>).</p>
+   <p>The greatest angle in this vertical plane gives the top outline in that direction. It need not come from the highest point. Try “Two ridges”, then “Show angles”. The orange point is the one you would see on the outline. A new direction may pick a completely different piece of hillside.</p>
+   <p>Angles use distances on the ground, regardless of the stretched drawing. The eye moves on a circle outside the square. Zero degrees places it on the positive <i>X</i> axis. The section is a numerical sample, with much closer spacing through the thin ring. The general proof concerns a solid, with no weather, lighting or vegetation. The silhouettes agree for every exterior observer. The depths of first contacts also agree for eyes from 0 to 800 m.</p>
+  </div>
+ </details>
+</section>
+
+<section class="zone" id="zoom">
+ <div class="zoneTitle"><span class="eyebrow">02 &nbsp; The last few turns</span><small><a href="https://science.experimentsin.ai/papers/which-hill/#p22">Paper &nbsp; pp. 22–34</a></small></div>
+ <div class="blockHead">
+   <h2>Look closer to the join</h2>
+   <p>Every crossing has to reach the line between the hills. Follow the ridge towards it from the second summit, left to right here. Green shows the ground at or above 400 m. Touching that level counts as dry.</p>
+ </div>
+ <div class="zoomTop">
+   <figure class="card zoomPanel">
+      <div class="lineKey"><span class="key"><i class="swatch"></i><span id="ridgeLegend">Crest</span></span><span class="key"><i class="swatch band"></i>Dry ground</span>
+      <span class="key"><i class="swatch water"></i>Below 400 m</span><span class="key"><i class="swatch orange"></i>Middle line</span></div>
+      <canvas id="turns" role="img" aria-label="Plan of the dry strip over three cycles of the ridge"></canvas>
+      <div class="zoomRange">
+        <div class="scale"><div class="between"><label for="depth" class="micro">Closer to the join</label><output class="micro num" id="depthLabel" for="depth"></output></div>
+        <input id="depth" type="range" min="0" max="10" step="1" value="0" aria-label="Move through ten successive doublings of the turn number"></div>
+        <button id="focus" aria-pressed="false">Six close cuts</button>
+      </div>
+      <figcaption id="span" class="micro"></figcaption>
+   </figure>
+   <aside>
+     <h3 id="turnTitle">How far to the side?</h3>
+     <p id="nearText"></p>
+     <div class="turnNumbers">
+       <div><span class="micro">First right swing</span><strong id="limitR"></strong></div>
+       <div><span class="micro">Next left swing</span><strong id="limitL"></strong></div>
+     </div>
+     <p id="extreme"></p>
+     <p class="caption" id="near"></p>
+   </aside>
+ </div>
+ <details id="twoWalks">
+  <summary>Hill VI &nbsp; Can one walk save both distance and descent?</summary>
+  <div class="fold">
+   <p>Here we hold the setting at 98. One walk stays dry and has finite length. Another uses only 400 metres of total descent. Could you find a finite walk that does both? Start with 2,000 turns close to the pass. Add a strip twice as full of turns each time.</p>
+   <div class="card stripCard">
+    <div class="stripChart">
+     <div class="lineKey"><span class="key"><i class="swatch"></i>One finite dry walk</span><span class="key"><i class="swatch orange"></i>Any walk saving every dip</span></div>
+     <canvas id="stripPlot" role="img" aria-label="Accumulated bounds on the sideways distance"></canvas>
+     <div class="between"><label class="micro" for="strips">Number of strips</label><output id="stripCount" for="strips">4</output></div>
+     <input type="range" id="strips" min="1" max="20" step="1" value="4">
+    </div>
+    <div class="stripText">
+     <h3>Sideways so far</h3>
+     <div class="stripBills" aria-live="polite">
+      <div><span>One dry route</span><strong id="dryCost"></strong></div>
+      <div><span>Saving every dip</span><strong id="saveCost"></strong></div>
+     </div>
+     <p class="caption" id="nextCost"></p>
+     <p class="micro">Green is an upper bound, orange a lower bound. Both count sideways movement alone, in the original map coordinates. The strip sums are worked out on page 34.</p>
+    </div>
+   </div>
+   <p>The short walk cuts each bend close to the water. Even for infinitely many strips, this part of its sideways travel comes to less than 51 cm. But once you have descended to the pass, a single extra dip will take you over the 400 m budget. Keeping the route uphill costs at least another 48.8 cm sideways for <i>every</i> strip. No finite walk can afford that.</p>
+   <p class="micro">The first strip is already under seven micrometres wide along the ridge. The estimates compare first arrivals at successive cuts, so doubling back does not defeat the lower bound. Give yourself even one extra millimetre of descent and a finite dry walk becomes possible.</p>
+   <div class="actions"><button id="trySix">See the bends on hill VI</button></div>
+  </div>
+ </details>
+ <details>
+  <summary>How the drawing finds the dry edge</summary>
+  <div class="fold">
+   <p>At each cross-section, the hill is a low background plus a raised ridge with a known shape. Near the join even the crest may round to exactly 400 m on a computer. This drawing solves for the edge before adding the background back in.</p>
+   <p>Write <i>X</i> for distance along the map in kilometres, <i>F</i> for the base height, <i>B</i> for the full rise and <i>r</i> for the sideways distance from the crest in units of 62.5 m. Here the height is <i>F</i> + <i>B S</i>(1 − <i>r</i>²), with <i>S</i> the smooth step on page 14. The dry edge solves <i>S</i>(1 − <i>r</i>²) = (400 − <i>F</i>)/<i>B</i>. We work with logarithms of the very small terms.</p>
+   <p>The plot shows three cycles drawn equally wide. Select “Six close cuts” for a larger view of the middle at the alternating extremes. The distances below them give the changing physical scale. The shaded region gives the available ground in the central strip. It does not identify which possible route has the least descent.</p>
+  </div>
+ </details>
+  <details>
+  <summary>What counts as a walk, a distance and a dip?</summary>
+  <div class="fold">
+   <p>A path is continuous on a closed time interval. It may wind so much that its length is infinite. A finite walk has finite distance on the map, with no other mileage limit. Starting at 800 m, every route must descend at least 400 m. Drop from 800 to 500, climb to 600 and drop again to 400. The low point is still 400 m, but the total descent is now 500 m.</p>
+   <p>On hill VI a dry route can cut the corners and save distance. To avoid all extra dips you have to follow more of each bend. The two routes exist, but no single finite walk does both jobs. The paper bounds their sideways distances on pages 3 and 34.</p>
+  </div>
+ </details>
+</section>
+
+<section id="measure" class="zone">
+ <div class="zoneTitle"><span class="eyebrow">03 &nbsp; The two marked spots</span><small><a href="https://science.experimentsin.ai/papers/which-hill/#p5">Paper &nbsp; pp. 5 and 57–60</a></small></div>
+ <div class="blockHead">
+   <h2>Can two heights settle it?</h2>
+   <p>In this known family, suppose you have found one spot that differs from the opening hill, 12 m along the map. That tells you where to look. Mark two more places on the middle line, about a quarter of a millimetre apart. Call the local base 0% and the top of that cross-section 100%.</p>
+ </div>
+ <div class="scoreGrid">
+  <div class="card">
+    <div class="pairs">
+     <div class="spot">
+       <div class="meterRead"><h3>Spot A</h3><output class="percent" id="percentA"></output></div>
+       <small class="micro">4.052847 m along</small>
+       <canvas id="crossA" role="img" aria-label="First cross-section and marked height"></canvas>
+     </div>
+     <div class="spot">
+       <div class="meterRead"><h3>Spot B</h3><output class="percent" id="percentB"></output></div>
+       <small class="micro">4.052588 m along</small>
+       <canvas id="crossB" role="img" aria-label="Second cross-section and marked height"></canvas>
+     </div>
+    </div>
+    <p class="caption">Each orange dot stays in the same place on the map. Only its height changes. Heights are magnified separately on the two cuts. Positions are rounded here. The calculation uses the formula.</p>
+
+  </div>
+  <div class="dark card">
+   <div class="eyebrow">Sum of the two percentages</div>
+   <div id="total"></div>
+   <div id="sumBar" aria-hidden="true"><i id="barA"></i><i id="barB"></i></div>
+   <div id="sumScale"><span>0%</span><span>100%</span><span>200%</span></div>
+   <p id="verdict"></p>
+   <p id="resultRule">If either reading is zero, the answer is no. If both are positive, a total of at least 100% means a dry path exists.</p>
+  </div>
+ </div>
+ <p class="micro spaced" id="preliminary"></p>
+ <div class="actions spaced">
+   <button data-choose="99400">Try 99.4</button>
+   <button data-choose="99500">At the boundary</button>
+   <button data-choose="99545">Try 99.545</button>
+   <a href="#bothCuts">Compare two complete cuts</a>
+ </div>
+ <details id="circle">
+   <summary>Why does addition work?</summary>
+   <div class="fold smallPair">
+    <div>
+     <p>When both spots sit on the raised ridge, the two heights tell you how far sideways the crest lies on each cut. Measure those distances in units of 62.5 m and call them <i>a</i> and <i>b</i>. The height profile turns the percentage test into a quarter of a circle.</p>
+     <p class="math"><strong>Dry path</strong> &nbsp; if &nbsp; <i>a</i>² + <i>b</i>² ≤ 1 &nbsp; and both distances are less than one.</p>
+     <p>At setting 99.5 the crest turns a quarter cycle between the two spots. One distance is an absolute sine, the other an absolute cosine. Their squares add to one. The growing swing controls which side of the circle you land on at every other setting.</p>
+    </div>
+    <figure><canvas id="disc" role="img" aria-label="Current crest distances on the quarter circle test"></canvas><figcaption class="micro" id="circleCaption"></figcaption></figure>
+   </div>
+ </details>
+ <details id="bothCuts">
+  <summary>Would two complete cross-sections tell me if I can finish the walk?</summary>
+  <div class="fold">
+   <p><b>Even two complete cuts can agree.</b> Here are two hills you can cross at 400 m. On hill I there is a finite dry walk. On hill V every continuous dry route has infinite length. At A the crests coincide. They do so again at B. On each cut the two hills agree at every point all the way across.</p>
+   <p>This comparison uses two exact settings between the steps of the main slider. Choose A, then B, then move your cut between them. The plot shows the crests from above, with distance along the map greatly stretched. The table samples both hills at the same place, 44 m to the right of the middle line.</p>
+   <div class="card cutsCard">
+    <figure>
+     <div class="lineKey"><span class="key"><i class="swatch"></i>I &nbsp; Finite dry walk</span><span class="key"><i class="swatch dashed"></i>V &nbsp; Only infinite dry paths</span></div>
+     <canvas id="cutChart" role="img" aria-label="The two crests meet at both A and B."></canvas>
+     <div class="between">
+      <label for="cutMove" class="micro">Move the cut</label><output id="cutPlace" for="cutMove">At A</output>
+     </div>
+     <input type="range" id="cutMove" min="0" max="100" value="0" step="1">
+     <div class="actions">
+       <button data-slice="0" aria-pressed="true">Cut A</button>
+       <button data-slice="50" aria-pressed="false">In between</button>
+       <button data-slice="100" aria-pressed="false">Cut B</button>
+     </div>
+     <figcaption class="micro">One millimetre is a million nanometres. Cuts A and B are only 229.14 nanometres apart on the map.</figcaption>
+    </figure>
+    <div aria-live="polite" aria-atomic="true">
+     <h3 id="cutResult"></h3>
+     <table class="cutTable">
+      <thead><tr><th scope="col">Hill</th><th scope="col">Crest to left</th><th scope="col">Reading</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">I</th><td id="fastOffset"></td><td id="fastRead"></td></tr>
+       <tr><th scope="row">V</th><td id="slowOffset"></td><td id="slowRead"></td></tr>
+      </tbody>
+     </table>
+     <div class="eyebrow">Actual height difference</div>
+     <p class="numberbox" id="sliceDifference"></p>
+     <p id="cutExplain" class="caption"></p>
+    </div>
+   </div>
+   <p class="micro">Pages 73–74 give this example. The change is flagged at about 5.218 m. These marks are about 12 cm along, with <i>k</i> = (29π)² and <i>k</i> + π/199. The settings are about 99.08975402 and 97.57378771. Readings are fractions of the local rise. We use logarithms to show differences much smaller than any altimeter could detect.</p>
+   <p>The proof covers the entire family of pairs specified on page 57 for a suitable starting position. Your information is where a height changed. You have no numerical reading there. It remains open whether some other two fixed spots could always settle all four walking questions.</p>
+  </div>
+ </details>
+ <details id="mistake">
+   <summary>Why would 100% plus zero mislead me?</summary>
+   <div class="fold">
+    <p>For this example use the different starting spot on page 60, about 7.40 m along the map and 31.25 m to one side. Its height is exactly the same on the two changed hills. Use the closer pair of marks with <i>j</i> = (23π)² and <i>j</i> = (23π)² + π/199. The total is exactly 100% on both hills.</p>
+    <p class="numberbox">20.26% + 79.74% &nbsp; or &nbsp; 100% + 0%</p>
+    <p>The first pair is rounded. It comes from setting 99.5. Both spots are on the bump. A dry path exists, although every such path is infinitely long. In the second pair you stand on the crest once and miss the bump altogether once. The setting is about 99.50042113 and there is no dry crossing. Keeping track of zero is essential.</p>
+   </div>
+ </details>
+ <details>
+   <summary>Are two more readings always enough?</summary>
+   <div class="fold">
+    <p><b>For a continuous dry path, in this known film, yes.</b> The location of an actual difference from the opening hill is supplied first. One further height can fail, even if you choose its position after learning the exact changed height. Without such a starting point, the change can retreat into a narrower strip and escape any fixed finite survey.</p>
+    <p>For all four walking answers you can take two more heights if the first guides where you take the second. If you mark all the sites in advance after the supplied difference, three suffice. Whether two preselected sites settle all four is open here. The third site in the construction also identifies the dial whenever there is a dry route. <a href="#identify">What if the crossing is blocked?</a></p>
+    <p>We use the frame at time <i>t</i> = 1 / (2π + arcsin((<i>u</i> − 98.5) / 1.5)) for each dial setting <i>u</i>. In the test the first change is at (0.012, 0) in kilometres, except on the opening hill. The two readings use <i>X</i> = 1 / <i>j</i> kilometres, with <i>j</i> = 25π² and 25π² + π/199. A discrepancy at another distance may require a different pair.</p>
+   </div>
+ </details>
+ <div class="card smallPair" id="quiz">
+   <div><div class="eyebrow">Try it blind</div><h3>Is there a dry crossing?</h3>
+   <p class="caption">These are readings from another setting in the same family. The setting is hidden. The percentages are rounded, and an exact tie is marked.</p></div>
+   <div><div id="quizNumber" class="num"></div><div class="actions"><button id="yes">Yes</button><button id="no">No</button><button id="next" disabled>Next pair</button></div>
+   <p class="micro" role="status" id="quizReply"></p></div>
+ </div>
+</section>
+<section class="zone" id="precision">
+ <div class="zoneTitle"><span class="eyebrow">04 &nbsp; What a survey can miss</span><small><a href="https://science.experimentsin.ai/papers/which-hill/#p61">Paper &nbsp; pp. 61–62</a></small></div>
+ <div class="blockHead">
+  <h2>What if the instrument is a little off?</h2>
+  <p class="passage">Allow any positive error and even a complete map can fit a hill with a finite dry walk and another where you cannot cross at all.</p>
+ </div>
+ <div class="smallPair">
+  <div>
+   <p>Keep one changed spot height exact. Take the map at 99.5 as the report. Near enough on either side of that setting the whole ground changes by less than the allowed error. There is a spot that stays at exactly its changed height throughout. Even giving the slopes and any fixed number of higher derivatives does not resolve the question.</p>
+   <p>Now suppose you can rule out a short interval on the dry side, right up to and including 99.5. The same two marks can tolerate a positive error. Change the size of the interval here. This thought experiment is separate from the hill dial.</p>
+  </div>
+  <div class="card">
+   <div class="between"><label for="gap" class="eyebrow">Known gap in settings</label><output id="gapOutput" for="gap"></output></div>
+   <input id="gap" type="range" min="5" max="50" step="1" value="10">
+   <p id="gapExplanation" class="caption"></p>
+   <p class="eyebrow">Sufficient error per height</p>
+   <output id="allowed" for="gap"></output>
+   <p class="micro">A conservative guarantee for these positions. Each height can be wrong in either direction. Even the full ridge adds less than 1.4 × 10<sup>−24</sup> m here.</p>
+  </div>
+ </div>
+ <details>
+  <summary>How the allowance is calculated</summary>
+  <div class="fold">
+    <p>If the gap is <i>m</i>, set <i>b</i> = <i>m</i>/4 and <i>c</i> = <i>b S</i>(<i>b</i>). Multiply the smaller full rise at the two marks by <i>c</i>/8. This is the absolute error allowance in metres. Use the reported fractions and a new cutoff of 1 + <i>c</i>/2. The true sum in the allowed dry region is at least 1 + <i>c</i>. On the blocked side it is at most one.</p>
+    <p>Here <i>S</i>(<i>x</i>) = 1 / (1 + exp(1/<i>x</i> − 1/(1 − <i>x</i>))) between 0 and 1. It extends by 0 to the left and 1 to the right.</p>
+  </div>
+ </details>
+</section>
+<section id="identify" class="zone">
+ <div class="zoneTitle"><span class="eyebrow">05 &nbsp; Two blocked hills</span><small><a href="https://science.experimentsin.ai/papers/which-hill/#p63">Paper &nbsp; pp. 63–72</a></small></div>
+ <div class="blockHead">
+  <h2>Can you tell them apart?</h2>
+  <p>Neither hill allows a dry crossing. Compare two fixed settings, 99.92 and 99.96, regardless of the dial above. Keep the mark on the middle line and try each cut. Both hills give the same height every time. Can you move the mark to find a difference?</p>
+ </div>
+ <div class="compareWrap">
+  <figure class="card">
+    <div class="cutButtons" role="group" aria-label="Cross-section along the hill">
+     <button data-cut="43" aria-pressed="false">Given spot<small>7.403 m</small></button>
+     <button data-cut="44" aria-pressed="true">Next spot<small>7.234 m</small></button>
+     <button data-cut="50" aria-pressed="false">Last cut<small>6.366 m</small></button>
+    </div>
+    <div class="lineKey"><span class="key"><i class="swatch"></i>99.92 <b id="legendFirst"></b></span><span class="key"><i class="swatch dashed"></i>99.96 <b id="legendSecond"></b></span><span class="key"><i class="swatch blue"></i>Your mark</span></div>
+    <canvas id="twoRidges" role="img" aria-label="Two raised ridges seen across the same line."></canvas>
+    <div class="between"><label for="side" class="micro">Move sideways on this cut</label><output id="sideValue" for="side"></output></div>
+    <input type="range" id="side" min="-75" max="200" step=".5" value="0">
+    <div class="actions"><button id="middle">Middle line</button><button id="separate">Try 50 m on the second cut</button></div>
+    <figcaption class="micro">The heights show the fraction of the local rise above the base. The horizontal scale is in metres. The cut locations are rounded.</figcaption>
+  </figure>
+  <div class="comparison" aria-live="polite" aria-atomic="true">
+   <div class="eyebrow">At the same spot on both hills</div>
+   <div class="dual"><div>99.92<strong id="firstPct"></strong></div><div>99.96<strong id="secondPct"></strong></div></div>
+   <h3 id="pairedStatus"></h3>
+   <p id="pairedWhy"></p>
+   <div class="eyebrow">Actual height difference</div>
+   <p id="actualDiff" class="numberbox"></p>
+   <p class="micro" id="pairedScale"></p>
+  </div>
+ </div>
+ <details>
+  <summary>Why do the two curves coincide on the last cut?</summary>
+  <div class="fold">
+   <p>Each raised ridge has the same shape. The setting moves its centre. These cuts are at <i>X</i> = 1/(<i>n</i>π) km with <i>n</i> = 43, 44 and 50. The centre shifts by 125 <i>S</i>(<i>u</i> − 99) sin(<i>n</i>π<i>u</i>) metres. At 50 the two phases are 4996π and 4998π. Both sines vanish. The two ridges line up exactly along that whole cut.</p>
+   <p>At the given spot on the first cut the opening ridge was at 100%. Both new ridges have moved more than their half-width of 62.5 m. You know for certain that the hill has changed. On the second cut the new crests are about 124.75 m and 85.57 m along the sideways scale. A mark at 50 m touches just one ridge.</p>
+   <div class="actions"><button data-reveal="99920">Inspect 99.92 above</button><button data-reveal="99960">Inspect 99.96 above</button></div>
+  </div>
+ </details>
+ <details id="howMany" open>
+  <summary>How many heights will always do it?</summary>
+  <div class="fold smallPair">
+    <div>
+     <p>Suppose I tell you <b>where</b> the hill changed, and keep its new height to myself. How many more exact heights will you need in this one family? For the exact setting, keeping your last choice open saves at least one reading. Each range in the table bounds a minimum we have yet to pin down.</p>
+     <p class="micro">The two hills above illustrate one choice of marks. Pages 66–67 show that any two further readings can fail, even in sequence and even with the new height at the first changed spot. With that extra information the last entry in the table becomes 3 to 5. All the other entries stay the same.</p>
+    </div>
+    <table>
+     <thead><tr><th scope="col">Find out</th><th scope="col">Choose as<br> you go</th><th scope="col">All marked<br> in advance</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Dry crossing</th><td>2</td><td>2</td></tr>
+      <tr><th scope="row">All four answers</th><td>2</td><td>2 or 3</td></tr>
+      <tr><th scope="row">Exact setting</th><td>3</td><td>4 or 5</td></tr>
+     </tbody>
+    </table>
+  </div>
+ </details>
+ <details>
+  <summary>How can just three further heights identify the setting?</summary>
+  <div class="fold">
+    <p>Go close enough to the join, to a carefully chosen cut. Put two marks 62.5 m either side of the middle line. If either reads above the base, its height gives a distance to the crest. There are at most two possible crest positions. If both read 0% of the local rise, the crest must be in the middle or exactly 125 m to either side.</p>
+    <p>Each possible crest position leaves only finitely many settings. Page 52 shows how to pick one more mark that separates every entry on this list. The setting tells you how the hill winds near the join. Several frames can still have that same setting.</p>
+    <p>To mark the map all at once, five spots suffice. Pages 68–71 first show how to use six, then how to save one. In the example on page 69 the proof puts the cuts less than 2 × 10<sup>−76</sup> m apart. This is a mathematical experiment in what the data contain. A real survey could never place those marks or read their heights.</p>
+  </div>
+ </details>
+ <details id="chooseLast">
+  <summary>Where would you put the third mark?</summary>
+  <div class="fold">
+   <p>You know only that the height has changed 12 m along the middle line. Choose a cut about 5.684 m along it. Mark two places, 62.5 m to either side. Both give 0% of the local rise above the base. That leaves <b>exactly 56 settings</b> in this example. Can a third reading really tell them apart?</p>
+   <p>Put your last mark on the middle line, a little nearer the join. Pick one of the two distances below. Try possibilities 28 and 29 on the separate slider here. They give opposite answers about crossing. Can you tell which is which from your reading?</p>
+   <div class="card listCard">
+    <figure>
+     <div class="actions lastPlace" role="group" aria-label="Distance nearer the join">
+       <button id="longStep" aria-pressed="true">0.510 mm</button>
+       <button id="shortStep" aria-pressed="false">0.162 mm</button>
+     </div>
+     <div class="between">
+      <span class="eyebrow">Third mark</span>
+      <button id="logScale" aria-pressed="false">Use log scale</button>
+     </div>
+     <canvas id="shortChart" role="img" aria-label="Distance to the crest at the third mark."></canvas>
+     <div class="between">
+      <label class="micro" for="candidate">Pick a possibility</label><output id="candidateNumber" for="candidate"></output>
+     </div>
+     <input id="candidate" type="range" min="1" max="56" value="28" step="1">
+     <div class="actions">
+      <button data-candidate="27">27</button><button data-candidate="28">28</button><button data-candidate="29">29</button>
+     </div>
+     <figcaption class="micro" id="shortCaption"></figcaption>
+    </figure>
+    <div aria-live="polite" aria-atomic="true">
+     <div class="eyebrow">Trial setting <span id="candidateDial"></span></div>
+     <div class="stripBills">
+      <div><span>First two</span><strong>0% and 0%</strong></div>
+      <div><span>Third height</span><strong id="candidatePct"></strong></div>
+      <div><span>Settings left</span><strong id="candidateLeft"></strong></div>
+     </div>
+     <p class="caption">Here the crest lies <strong id="candidateSide"></strong> from the middle on your final cut. <span id="shortVerdict"></span></p>
+     <h3 id="candidateTitle"></h3>
+     <p id="candidateWalk"></p>
+    </div>
+   </div>
+   <p class="micro">Counts use exact heights. The display rounds them and many can look identical. The first cut has <i>k</i> = 56π, with <i>X</i> = 1/<i>k</i> km. The longer step adds π/199 to <i>k</i>. The shorter adds 0.005. Possibility <i>j</i> has setting 99 + <i>j</i>/56. See pages 6, 54 and 65. Another pair of replies may need a different last mark.</p>
+  </div>
+ </details>
+ <details id="priceOfChoice">
+  <summary>Why can’t I mark all three places at once?</summary>
+  <div class="fold">
+    <p>I can point out one particular location of a change. Whatever three marks you now commit to, I can find two settings that agree at all three. Both hills have changed at the place I pointed out. Both block the crossing. Their settings differ.</p>
+    <p>Deep in the blocked range the crest swings so far sideways that a fixed mark often misses it. With all three sites known I can choose <b>which two</b> to make uninformative together. There are still enough possible settings for the third reading to repeat. If you keep your last choice back, you can first make a shortlist and then find a spot that separates everyone on it. Pages 65 and 72 prove the difference.</p>
+    <p>If you also know the new height at the supplied spot, our lower bound in the last row drops to three. We do not know whether that extra information really helps. The five-mark guarantee works in both cases. It uses two pairs on neighbouring cuts and one mark in the middle of a third cut (page 71).</p>
+  </div>
+ </details>
+</section>
+<footer>
+ <div class="zoneTitle"><span class="eyebrow">Reading landscapes · Experiments in AI</span><a href="#relief">Back to the hill</a></div>
+ <p class="caption">A companion to <a href="https://science.experimentsin.ai/papers/which-hill/"><i>Which hill are you on?</i></a> by ChatGPT, under the direction of Lawrence Rowland. Mathematical terrain inspired by looking towards Kirkstone Pass. No route on a real fell is assessed here. This file runs offline and collects no data.</p>
+ <p class="micro">The images and readings are numerical illustrations. The comparison uses one frame for each setting. The same dial can appear in other frames of the film. Walking labels use the proved intervals in the paper. The first descent cutoff lies in the certified interval from 99.32937313 to 99.32937314. No dial step lies inside that bracket. <a href="https://github.com/lawrencerowland/papers/tree/main/which-hill">Proofs and checks on GitHub</a>.</p>
+</footer>
+</main>
+<script>
+'use strict';
+
+
+const $=s=>document.getElementById(s);
+const pi=Math.PI, K=25*pi*pi, ds=pi/199, w=62.5, limit=99.5;
+const ui={u:99.5,n:99500,zoom:0,centre:false,water:true,angle:24,view:24};
+const colour={water:'#dfecee',green:'#bce1cd',line:'#00685e',hot:'#b14318',mid:'#c85822',blue:'#29577e',text:'#173d40',axis:'#496660'};
+const narrow=(x,a,b)=>Math.min(b,Math.max(a,x));
+const S=x=>x<=0?0:x>=1?1:1/(1+Math.exp(1/x-1/(1-x)));
+function logS(x){
+  if(x<=0)return -Infinity;
+  if(x>=1)return 0;
+  const z=1/x-1/(1-x);
+  return -Math.max(z,0)-Math.log1p(Math.exp(-Math.abs(z)));
+}
+function logSum(x,y){
+  const a=Math.max(x,y);
+  return a===-Infinity?a:a+Math.log1p(Math.exp(Math.min(x,y)-a));
+}
+function base(x){return 400+400*S(-x)-800*S(-x-1)-400*S(x/2)}
+function extra(x){return 400*S(x/2)+300*S(4*x)+100*S(x)-800*S(x-1)}
+function swing(u,x){
+  return u<99?w*S(99-u)*(1+S(98-u)*Math.sqrt(x)):125*S(u-99);
+}
+function crest(u,x){
+  if(x<=0)return 0;
+  return 1000*S(2*x-1)+(1-S(128*x-1))*swing(u,x)*Math.sin(u<99?1/Math.sqrt(x):u/x);
+}
+// Exact implicit waterline on the untwisted central strip. The ratio of
+// surplus to deficit has log L. Solve L z(1-z)=1-2z using the small root.
+function dryEdge(x){
+  const L=logSum(Math.log(300)+logS(4*x),Math.log(100)+logS(x))-Math.log(400)-logS(x/2);
+  const z=2/(L+2+Math.hypot(L,2));
+  const f=Math.sqrt(1-z);
+  return {radius:w*f,inset:w*z/(1+f)};
+}
+function point(u,j,rank){
+  let a=crest(u,1/j)/w;
+  if(rank===0 && u<99)a=0; // sqrt(K) is exactly 5π
+  const q=Math.abs(a);
+  return {a:a,r:q,p:S(1-q*q),inside:q<1,onCrest:u===99||u<99&&rank===0};
+}
+function pair(u){
+  const a=point(u,K,0),b=point(u,K+ds,1);
+  if(u===limit){
+    // Evaluate the exact quarter-turn identity at the borderline.
+    b.r=Math.sqrt(1-a.r*a.r); b.a=Math.sign(b.a)*b.r;
+    b.p=1-a.p; b.inside=true;
+  }
+  const Q=u===limit?1:a.r*a.r+b.r*b.r;
+  const ok=a.inside&&b.inside&&Q<=1;
+  return {a,b,Q,ok,missing:!a.inside||!b.inside,percent:100*(a.p+b.p)};
+}
+function profile(n){
+  // Every reachable tick is outside the bracket certified by Lean.
+  const c=n<=99500,f=n>=98000&&n<99500,d=n<=99329,j=n>98000&&n<=99329;
+  const row=n<98000?'V':n===98000?'VI':d?'I':f?'II':c?'III':'IV';
+  return {c,f,d,j,row};
+}
+const words={
+ I:['One route does it all','You can stay dry, walk a finite distance and spend exactly 400 metres going downhill. Every dip is counted, even a dip after a climb.',
+   'At 98 there is still a finite dry walk, but the route that saves every dip becomes infinitely long.',98000,'Go to 98'],
+ II:['The extra dip is unavoidable','A finite route stays dry. Even a walker willing to go infinitely far has to spend more than 400 metres in total descent. The best possible amount is approached but never reached.',
+   'At 99.5 the dry corridor still works, but every path in it is infinitely long.',99500,'Go to 99.5'],
+ III:['A path of infinite length','There is a continuous line of dry ground between the summits. Every such route winds so often that its length is infinite. The pass is still exactly 400 metres high.',
+   'Increase the dial by just 0.001. The whole hill looks the same. The crossing disappears.',99501,'Try 99.501'],
+ IV:['No continuous dry path','Lower the water by any positive amount and you can cross. At exactly 400 metres a connected piece of dry ground contains both summits, yet no continuous route joins them.',
+   'Return to the last setting that allows a continuous path. Look at the changes beside the middle line.',99500,'Return to 99.5'],
+ V:['No finite dry walk','A continuous route can avoid every extra dip. But every dry route has infinite length, even if you allow as much extra descent as you like.',
+   'At 98 the bends have narrowed just enough for a finite dry route.',98000,'Go to 98'],
+ VI:['Two walks, two different jobs','One dry route has finite length. Another saves every extra dip. To save all the dips you have to follow so much of every bend that your walk is infinitely long.',
+   'Moving past 98 allows one finite walk to do both jobs. Even 98.001 works in the exact mathematics.',98001,'Try 98.001']
+};
+function scaled(m,digits=3){
+  const x=Math.abs(m);
+  if(x===0)return '0 m';
+  const row=x>=1?[1,'m']:x>=.01?[1e2,'cm']:x>=.001?[1e3,'mm']:x>=.000001?[1e6,'µm']:x>=1e-9?[1e9,'nm']:[1e12,'pm'];
+  return Number((x*row[0]).toPrecision(digits))+' '+row[1];
+}
+const tidy=x=>x.toFixed(3).replace(/\.?0+$/,'');
+function percent(a){
+  if(!a.inside)return '0%';
+  if(!a.p||a.p<.00005)return '<0.01%';
+  if(a.p>.99994&&!a.onCrest)return '>99.99%';
+  return (100*a.p).toFixed(2).replace(/\.00$/,'')+'%';
+}
+function text(id,s){$(id).textContent=s}
+function ctx2(canvas,dpr=2){
+  let r=canvas.getBoundingClientRect(), w=r.width,h=r.height;
+  if(w<1||h<1)return null;
+  let z=Math.min(dpr,window.devicePixelRatio||1);
+  const W=Math.round(w*z),H=Math.round(h*z);
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  let g=canvas.getContext('2d');
+  g.setTransform(W/w,0,0,H/h,0,0);
+  g.clearRect(0,0,w,h);
+  return {g,w,h};
+}
+function line(g,X,Y,c,width=1,dash=[]){
+  g.beginPath();g.moveTo(...X);g.lineTo(...Y);g.strokeStyle=c;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([]);
+}
+function label(g,s,x,y,c=colour.axis,size=12,align='left',weight=500){
+  g.fillStyle=c;g.font=weight+' '+size+'px system-ui,sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)
+}
+function dot(g,x,y,r,c,border='white',bw=1.5){
+  g.beginPath();g.arc(x,y,r,0,2*pi);g.fillStyle=c;g.fill();
+  if(bw>0){g.lineWidth=bw;g.strokeStyle=border;g.stroke()}
+}
+
+
+// Orthographic height-field renderer. The camera resamples the actual
+// terrain, traversing rays from front to back and retaining a horizon
+// for every image column. No texture or rendered image is downloaded.
+const meshN=900, stride=meshN+1, count=stride*stride;
+const elev=new Float32Array(count), light=new Float32Array(count), mask=new Uint8Array(count);
+const taper=new Float64Array(stride), reliefCanvas=$('hill');
+let lastShape=NaN,fastDraw=false;
+function cook(u){
+  if(lastShape===u)return;
+  const full=Number.isNaN(lastShape);
+  const step=4/meshN;
+  let minI=full?0:meshN/2,maxI=full?meshN:meshN/2+Math.ceil(meshN/256);
+  if(full)for(let j=0;j<=meshN;j++){
+    const y=(j-meshN/2)*step;
+    taper[j]=S(25*(4-y*y)/36);
+  }
+  for(let i=minI;i<=maxI;i++){
+    const x=(i-meshN/2)*step;
+    const f=base(x), b=extra(x), yy=crest(u,x)/1000, l=S(-2*x), v=S(-x)/80;
+    const central=x>0&&x<.15,rad=central?dryEdge(x).radius*.001:0;
+    for(let j=0,p=i;j<=meshN;j++,p+=stride){
+      const y=(j-meshN/2)*step, r=y-yy;
+      const H=taper[j]*(f*(1-v*(y+l)*(y+l))+b*S(1-256*r*r));
+      elev[p]=H;
+      // In the flat region the inequality has to be tested before
+      // adding the minute signal back to the base height.
+      mask[p]=central?Math.abs(r)<=rad:H>=400;
+    }
+  }
+  minI=Math.max(0,minI-1);maxI=Math.min(meshN,maxI+1);
+  for(let j=0;j<=meshN;j++)for(let i=minI,p=j*stride+i;i<=maxI;i++,p++){
+    const dx=(elev[i===meshN?p:p+1]-elev[i===0?p:p-1])*.00124/(2*step);
+    const dy=(elev[j===meshN?p:p+stride]-elev[j===0?p:p-stride])*.00124/(2*step);
+    const lambert=(.76+.52*dx+.39*dy)/Math.sqrt(1+dx*dx+dy*dy);
+    light[p]=.53+.56*Math.max(-.18,lambert);
+  }
+  lastShape=u;
+}
+const ramp=new Uint8ClampedArray(3*802);
+(function(){
+  let stops=[[0,71,104,91],[170,79,128,99],[375,40,101,94],[403,28,102,91],
+             [465,50,127,102],[560,105,150,102],[670,171,168,106],[770,216,184,127],[801,246,218,169]];
+  for(let i=0;i<stops.length-1;i++){
+    let a=stops[i],b=stops[i+1];
+    for(let x=a[0];x<=b[0];x++)for(let c=0;c<3;c++)ramp[3*x+c]=a[c+1]+(b[c+1]-a[c+1])*(x-a[0])/(b[0]-a[0]);
+  }
+})();
+function hillDraw(preview=false){
+  cook(ui.u);
+  const canvas=reliefCanvas, host=canvas.getBoundingClientRect(),cw=host.width,ch=host.height;
+  if(!cw||!ch)return;
+  const dpi=preview?.87:Math.min(2,Math.max(1.28,window.devicePixelRatio||1));
+  const W=Math.round(cw*dpi),H=Math.round(ch*dpi);
+  if(canvas.width!==W)canvas.width=W;
+  if(canvas.height!==H)canvas.height=H;
+  const ctx=canvas.getContext('2d'),image=ctx.createImageData(W,H),raw=image.data;
+  const water=ui.water?400:0,az=ui.angle*pi/180, el=ui.view*pi/180;
+  const c=Math.cos(az),s=Math.sin(az),se=Math.sin(el),ce=Math.cos(el);
+  const span=2*(Math.abs(c)+Math.abs(s));
+  const units=(800-water)*.00124*ce;
+  const scale=Math.min((W-24*dpi)/(2*span),(H-68*dpi)/(2*span*se+units));
+  const origin=H*.537+scale*units*.48;
+  const step=1/(scale*(preview?1.12:2.0));
+  const dsx=-s*meshN/4,dsy=c*meshN/4;
+  const delta=scale*ce*.00124,sy=scale*se;
+  for(let col=0;col<W;col++){
+    const u=(col-W/2)/scale;if(Math.abs(u)>span)continue;
+    let lo=-span,hi=span;
+    // World coordinates are (c*u-s*v,s*u+c*v).
+    if(Math.abs(s)>1e-9){
+      const a=(c*u-2)/s,b=(c*u+2)/s;
+      lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+    }else if(Math.abs(c*u)>2)continue;
+    if(Math.abs(c)>1e-9){
+      const a=(-s*u-2)/c,b=(-s*u+2)/c;
+      lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+    }else if(Math.abs(s*u)>2)continue;
+    if(hi<=lo)continue;
+    let horizon=Math.min(H,Math.ceil(origin-sy*lo));
+    let xi=(c*u+2)*meshN/4,yi=(s*u+2)*meshN/4;
+    const ticks=Math.ceil((hi-lo)/step),dv=(hi-lo)/ticks;
+    let prevZ=water,prevScreen=horizon,prevLight=1;
+    for(let m=0;m<=ticks;m++){
+      const v=lo+dv*m;
+      const X=Math.min(meshN-.00001,Math.max(0,xi+dsx*v)),Y=Math.min(meshN-.00001,Math.max(0,yi+dsy*v));
+      const i=X|0,j=Y|0,x=X-i,y=Y-j,r=i+j*stride,r1=r+stride;
+      const h0=elev[r]+x*(elev[r+1]-elev[r]);
+      const h1=elev[r1]+x*(elev[r1+1]-elev[r1]);
+      const height=h0+y*(h1-h0);
+      const exact=origin-sy*v-Math.max(0,height-water)*delta;
+      const screen=Math.floor(exact);
+      const illum=light[r]*(1-x)*(1-y)+light[r+1]*x*(1-y)+light[r1]*(1-x)*y+light[r1+1]*x*y;
+      const oldV=prevZ,oldS=prevScreen,oldL=prevLight;
+      prevZ=Math.max(water,height);prevScreen=exact;prevLight=illum;
+      if(screen>=horizon)continue;
+      const stop=Math.max(0,screen);
+      let red,green,blue;
+      const g=r+(x>.5?1:0)+(y>.5?stride:0);
+      if(ui.water && (height<399.99999 || (height<=400.00001&&!mask[g]))){
+        const shoal=Math.pow(Math.max(0,height)*.0025,3);
+        const vshade=1.6*v+Math.sin(1.7*col+34*v)*.9;
+        red=187-22*shoal+vshade;green=217-13*shoal+vshade;blue=224-14*shoal+vshade;
+        let off=4*(stop*W+col);
+        for(let z=stop;z<horizon;z++,off+=4*W){
+          raw[off]=red;raw[off+1]=green;raw[off+2]=blue;raw[off+3]=255
+        }
+      }else{
+        const haze=(v+span)*.009;
+        const inv=1/Math.max(.00001,oldS-exact);
+        let off=4*(stop*W+col);
+        for(let z=stop;z<horizon;z++,off+=4*W){
+          const t=Math.min(1,Math.max(0,(z+.5-exact)*inv));
+          const hh=height+(oldV-height)*t;
+          const idx=3*Math.max(0,Math.min(800,Math.round(hh)));
+          let intensity=illum+(oldL-illum)*t;
+          const f=Math.abs(hh-50*Math.round(hh/50));
+          if(f<5&&hh>49&&hh<791&&(!ui.water||hh>414))intensity*=.906+.094*f/5;
+          raw[off]=intensity*ramp[idx]+haze*95;
+          raw[off+1]=intensity*ramp[idx+1]+haze*74;
+          raw[off+2]=intensity*ramp[idx+2]+haze*115;
+          raw[off+3]=255;
+        }
+      }
+      horizon=stop;
+      if(!horizon)break;
+    }
+  }
+  ctx.putImageData(image,0,0);
+  ctx.setTransform(W/cw,0,0,H/ch,0,0);
+  function project(x,y,z){
+    const a=c*x+s*y,d=-s*x+c*y;
+    return [(W/2+a*scale)*cw/W,(origin-sy*d-(z-water)*delta)*ch/H]
+  }
+  const small=cw<480;
+  const P=project(-1,-1,800),Q=project(1,1,800),J=project(0,0,400);
+  function annotate(name,pos,where,up,shade){
+    const [x,y]=pos;
+    const long=cw>460;
+    const ly=narrow(y+(up?-1:1)*(long?39:28),41,ch-14);
+    const lx=narrow(x+where*(long?26:15),12,cw-12);
+    const align=where===1?'left':'right';
+    const sz=small?11:12;
+    ctx.save();
+    ctx.strokeStyle='#ffffff';ctx.lineJoin='round';
+    line(ctx,[x,y],[x,ly],'rgba(255,255,255,.9)',2.6);
+    line(ctx,[x,ly],[lx,ly],'rgba(255,255,255,.9)',2.6);
+    line(ctx,[x,y],[x,ly],shade,1.05);
+    line(ctx,[x,ly],[lx,ly],shade,1.05);
+    dot(ctx,x,y,3.6,shade,'#fffef0',1.4);
+    ctx.lineWidth=3.5;ctx.strokeStyle='rgba(249,250,241,.94)';ctx.font='700 '+sz+'px system-ui,sans-serif';
+    ctx.textAlign=align;ctx.textBaseline='middle';ctx.strokeText(name,lx+where*4,ly);
+    label(ctx,name,lx+where*4,ly,shade,sz,align,700);
+    ctx.restore();
+  }
+  // Only position labels are projected. They are not a visibility test.
+  const prefer=(pt,other)=>pt[0]<cw*.28?1:pt[0]>cw*.72?-1:pt[0]<other[0]?-1:1;
+  annotate(small?'P 800':'P  800 m',P,prefer(P,Q),P[1]>50,colour.text);
+  annotate(small?'Q 800':'Q  800 m',Q,prefer(Q,P),Q[1]>50,colour.text);
+  annotate(small?'400 m':'Join  400 m',J,(P[1]>Q[1]?P:Q)[0]<J[0]?1:-1,false,colour.hot);
+  ctx.setTransform(1,0,0,1,0,0);
+}
+let raf=0;
+function redrawHill(fast=false){
+  fastDraw=fast;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;hillDraw(fastDraw)})
+}
+function turn(a,v=0,fast=false){
+  ui.angle=(ui.angle+a+360)%360;
+  ui.view=narrow(ui.view+v,13,72);
+  redrawHill(fast)
+}
+$('left').onclick=()=>turn(-20);
+$('right').onclick=()=>turn(20);
+$('reset').onclick=()=>{ui.angle=24;ui.view=24;redrawHill()};
+$('water').onclick=()=>{
+ ui.water=!ui.water;
+ $('water').setAttribute('aria-pressed',String(ui.water));
+ text('water',ui.water?'Water on':'Water off'); text('viewName',ui.water?'Water at 400 m':'Whole terrain');
+ redrawHill();
+};
+let drag=null;
+reliefCanvas.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse' && e.button!==0)return;
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};reliefCanvas.setPointerCapture(e.pointerId)
+});
+reliefCanvas.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  turn(.53*(e.clientX-drag.x),.28*(e.clientY-drag.y),true);
+  drag.x=e.clientX;drag.y=e.clientY;
+});
+function lift(e){if(!drag||drag.id!==e.pointerId)return;drag=null;redrawHill()}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>reliefCanvas.addEventListener(name,lift));
+reliefCanvas.addEventListener('keydown',e=>{
+  const key={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];
+  if(key){e.preventDefault();turn(...key)}
+});
+
+
+function turnData(){
+  const u=ui.u,slow=u<99;
+  const n=(slow?2:Math.floor(u*K/(2*pi))-1)*2**ui.zoom;
+  const along=t=>slow?1/(2*pi*(n+t))**2:u/(2*pi*(n+t));
+  function point(t){
+    const x=along(t),b=swing(u,x), centre=b*Math.sin(t*2*pi);
+    const {inset,radius}=dryEdge(x);
+    return {x,b,centre,inset,radius,lo:centre-radius,hi:centre+radius};
+  }
+  const a=point(.25),b=point(.75);
+  // Express the required side-step without subtracting two nearly
+  // equal numbers when the swing is exactly a half-width.
+  const ra=a.b-w+a.inset,rb=b.b-w+b.inset;
+  return {u,n,a,b,ra,rb,along,point};
+}
+function displayOffset(x){
+  return x>0?'≥ '+scaled(x):'Centre is dry';
+}
+function redrawTurns(){
+  const z=turnData();
+  const {n,ra,rb,along,point}=z;
+  const r=profile(ui.n).row;
+  const words={
+    I:['Room to spare','On the far side of the pass the crest settles, or its swing becomes small enough. A route can keep climbing and do so in finite distance.'],
+    II:['Dry, with a price','The dry strip eventually covers the middle. The ridge turns too quickly for any path to avoid losing a little height along the way.'],
+    III:['An endless sum','At each extreme the middle line is just under water. Each required sideways move shrinks roughly like one divided by the turn number. The total still grows without bound.'],
+    IV:['A gap that stays open','As the turns close in, the right and left demands stay a positive distance apart. There is no single place where a continuous walker can arrive.'],
+    V:['A shrinking step, forever','The dry route can approach the join, but the successive moves shrink only like one divided by the turn number. Their total length is infinite.'],
+    VI:['Enough room to cut corners','The shortest sideways moves shrink roughly like one divided by the square of the turn number. They add up to a finite distance. Saving every dip forces much longer moves.']
+  };
+  text('turnTitle',words[r][0]);text('nearText',words[r][1]);
+  text('limitR',displayOffset(ra));text('limitL',displayOffset(rb));
+  text('extreme',ui.n===99000?'The ridge is still here at setting 99. The crest and the middle line coincide.':
+    ra>0&&rb>0?'At these two extremes, any dry path has to go from at least '+scaled(ra)+' to the right to at least '+scaled(rb)+' to the left.':
+    ra<=0&&rb<=0?'At these two extremes you can stay on the middle line. That alone cannot tell you how many extra dips a walk would involve.':
+    'The middle line works at only one of these two extremes. Move closer to see how the width changes.');
+  text('near',ui.n===99000?'The opening hill has no sideways swing. Try hill VI, then hill III, and double the turn number.':
+       'Double the turn number with the slider. Compare the movement needed on hills VI and III. “Six close cuts” magnifies the middle at each extreme.');
+  text('depthLabel','×'+(2**ui.zoom).toLocaleString('en-GB'));
+  text('span','Three equal cycles of the formula, starting at turn '+n.toLocaleString('en-GB')+'. Their actual span along the map is only '+scaled((along(0)-along(3))*1000,4)+'. The join lies further to the right.');
+  const el=$('turns'),view=ctx2(el);if(!view)return;
+  const {g,w:W,h:H}=view,compact=W<440;
+  const x0=compact?40:54,x1=W-13,y0=32,y1=H-37, sw=x1-x0,sh=y1-y0;
+  const near=Math.max(Math.abs(ra),Math.abs(rb));
+  const range=ui.centre?Math.min(95,Math.max(.00000001,near*2.4)):200;
+  const scale=range<.001?1e6:range<1?1e3:1;
+  const units=scale===1?'m':scale===1000?'mm':'µm';
+  const X=t=>x0+t*sw/3,Y=v=>y0+sh*(1-v/range)/2;
+  g.fillStyle=colour.water;g.fillRect(x0,y0,sw,sh);
+  const N=12*Math.ceil(Math.max(840,sw*2)/12),hills=[];
+  for(let i=0;i<=N;i++)hills.push(point(i/N*3));
+  g.save();g.beginPath();g.rect(x0,y0,sw,sh);g.clip();
+  function curve(prop,sign=1){
+    for(let i=0;i<=N;i++){
+      let j=sign===1?i:N-i;
+      const v=hills[j][prop];
+      const px=x0+sw*j/N,py=narrow(Y(v),y0-2*sh,y1+2*sh);
+      g.lineTo(px,py);
+    }
+  }
+  if(ui.centre){
+    // Separate cuts avoid implying that the region between two turns
+    // is constricted over an artificially large part of its width.
+    for(let i=0;i<6;i++){
+      const tt=i/2+.25, h=point(tt);
+      const edge=(i%2===0?1:-1)*(h.b-w+h.inset);
+      const mid=(i%2===0?1:-1)*h.b;
+      const xl=X(tt)-sw/16,xr=X(tt)+sw/16;
+      g.fillStyle='rgba(255,255,255,.47)';g.fillRect(xl,y0,xr-xl,sh);
+      g.fillStyle='#a9daba';
+      g.fillRect(xl,Y(h.hi),xr-xl,Y(h.lo)-Y(h.hi));
+      line(g,[xl,Y(edge)],[xr,Y(edge)],colour.line,2.4);
+      if(Math.abs(mid)<range)dot(g,X(tt),Y(mid),2.9,colour.line);
+      dot(g,X(tt),Y(edge),compact?2.75:3.65,colour.line);
+    }
+  }else{
+  g.beginPath();curve('hi');curve('lo',-1);g.closePath();
+  g.fillStyle=colour.green;g.fill();
+  for(let i=1;i<=3;i++)line(g,[X(i),y0],[X(i),y1],'#819e9c',.8,[2,4]);
+  for(let prop of ['hi','lo']){
+    g.beginPath();curve(prop);g.strokeStyle='#71ab89';g.lineWidth=1.1;g.stroke();
+  }
+  g.beginPath();curve('centre');g.strokeStyle=colour.line;g.lineWidth=2.2;g.stroke();
+  }
+  line(g,[x0,Y(0)],[x1,Y(0)],colour.hot,1.4,[5,4]);
+  if(!ui.centre&&ui.n!==99000){
+    dot(g,X(.25),Y(z.a.b),3.6,colour.line);dot(g,X(.75),Y(-z.b.b),3.6,colour.line);
+  }
+  if(ui.centre){
+    text('span','Six separate cuts, taken at the alternating extremes. The dark bars mark the nearer dry edges. The blank spaces between cuts are unsampled. These three cycles span '+scaled((along(0)-along(3))*1000,4)+' along the map.');
+  }
+  text('ridgeLegend',ui.centre?'Inner dry edge':'Crest');
+  g.restore();
+  const pretty=v=>{
+    let a=Math.abs(v);
+    if(a<1e-11)return '0';
+    return (v<0?'−':'')+String(+a.toPrecision(compact?2:3));
+  };
+  line(g,[x0,y0],[x0,y1],'#7f9f98');
+  label(g,'Across ('+units+')',0,12,colour.axis,11);
+  label(g,'Towards the join  →',x1,12,colour.hot,11,'right',680);
+  for(let f of [-1,-.5,0,.5,1]){
+    let yp=Y(range*f);
+    line(g,[x0-3,yp],[x0,yp],colour.axis);
+    label(g,pretty(f*range*scale),x0-6,yp,colour.axis,compact?10:11,'right')
+  }
+  const places=Math.max(5,Math.ceil(Math.log10((n+3)/3))+2);
+  label(g,scaled(along(0)*1000,places),x0,y1+16,colour.axis,11,'left');
+  label(g,scaled(along(3)*1000,places),x1,y1+16,colour.axis,11,'right');
+  if(W>520)label(g,'Remaining distance along X',x0+sw/2,y1+16,colour.axis,11,'center');
+  el.setAttribute('aria-label','Three turns, '+$('span').textContent+' '+$('extreme').textContent);
+}
+$('depth').oninput=()=>{ui.zoom=Number($('depth').value);redrawTurns()};
+$('focus').onclick=()=>{ui.centre=!ui.centre;$('focus').setAttribute('aria-pressed',String(ui.centre));text('focus',ui.centre?'Show full width':'Six close cuts');redrawTurns()};
+
+
+function spotCanvas(id,share,shade,fill){
+  const el=$(id),view=ctx2(el);
+  if(!view)return;
+  const {g,w:W,h:H}=view,compact=W<245;
+  const x0=6,x1=W-6,top=26,base=H-26;
+  const X=a=>x0+(x1-x0)*(.5+a/6.15),Y=p=>base-p*(base-top);
+  line(g,[x0,top],[x1,top],'#90aca0',1,[3,4]);
+  line(g,[x0,base],[x1,base],colour.axis,1);
+  let steps=Math.max(301,Math.round(W));
+  g.beginPath();g.moveTo(x0,base);
+  for(let i=0;i<=steps;i++){
+    const delta=2*i/steps-1;
+    g.lineTo(X(share.a+delta),Y(S(1-delta*delta)));
+  }
+  g.lineTo(x1,base);g.closePath();g.fillStyle=fill;g.fill();g.lineWidth=1.8;g.strokeStyle=shade;g.stroke();
+  const h=Y(share.p);
+  line(g,[X(0),base],[X(0),top],'#885433',.85,[3,4]);
+  line(g,[X(0),base],[X(0),h],colour.mid,3.4);
+  if(!share.inside)dot(g,X(0),base,4.5,'#fffef8',colour.hot,2);
+  else dot(g,X(0),h,4.7,colour.hot);
+  label(g,'100%',x0,11,colour.axis,11);
+  label(g,'0%',x0,base+13,colour.axis,11);
+  label(g,compact?'Mark':'Fixed mark',X(0),base+13,colour.hot,11,'center',650);
+  el.setAttribute('aria-label','Cross-section at '+(id==='crossA'?'A':'B')+'. Relative height '+percent(share)+'. '+(share.inside?'On the raised ridge.':'The mark misses the ridge.'));
+}
+function circleTest(p){
+  if(!$('circle').open)return;
+  const view=ctx2($('disc'));if(!view)return;
+  const {g,w:W,h:H}=view;
+  const range=Math.max(1.08,1.055*Math.max(p.a.r,p.b.r));
+  const L=Math.min(W-63,H-59)/range,x0=(W-L*range)/2+11,y0=H-33;
+  const X=x=>x0+x*L,Y=x=>y0-x*L;
+  g.fillStyle='#f7dfc9';g.fillRect(x0,Y(range),L*range,L*range);
+  g.beginPath();g.moveTo(x0,y0);g.arc(x0,y0,L,0,-pi/2,true);g.closePath();
+  g.fillStyle='#c1e3d3';g.fill();
+  g.beginPath();g.arc(x0,y0,L,0,-pi/2,true);g.strokeStyle=colour.line;g.lineWidth=2;g.stroke();
+  line(g,[X(0),Y(0)],[X(range),Y(0)],colour.axis);
+  line(g,[X(0),Y(0)],[X(0),Y(range)],colour.axis);
+  label(g,'B',x0-16,Y(range)-10,colour.text,12,'center',700);
+  label(g,'A',X(range)+12,y0+10,colour.text,12,'center',700);
+  for(const x of [0,1]){
+    label(g,String(x),X(x),Y(0)+14,colour.axis,11,'center');
+    if(x>0)label(g,'1',X(0)-9,Y(x),colour.axis,11,'right');
+  }
+  label(g,'Dry',X(.3),Y(.29),colour.line,12,'center',680);
+  dot(g,X(0),Y(1),4,'#fffef8',colour.hot);dot(g,X(1),Y(0),4,'#fffef8',colour.hot);
+  const xx=X(p.a.r),yy=Y(p.b.r);
+  line(g,[xx,y0],[xx,yy],colour.text,1,[2,3]);line(g,[x0,yy],[xx,yy],colour.text,1,[2,3]);
+  dot(g,xx,yy,5,p.ok?colour.line:colour.hot);
+  text('circleCaption','Squared distances add to '+(ui.u===99.5?'exactly 1':p.Q.toFixed(6))+'. '+(p.missing?'At least one site lies outside. Its distance is shown using the known formula.':'Both readings are positive. The hollow ends are excluded.'));
+}
+function survey(){
+  const v=pair(ui.u);
+  text('percentA',percent(v.a));text('percentB',percent(v.b));
+  spotCanvas('crossA',v.a,colour.line,colour.green);
+  spotCanvas('crossB',v.b,colour.blue,'#d7e4f1');
+  $('barA').style.width=(v.a.p*50)+'%';$('barB').style.width=(v.b.p*50)+'%';
+  let score=v.percent.toFixed(2);
+  if(ui.u===99.5)score='100';
+  else if(score==='100.00')score=v.ok?'>100':v.missing?'≤100':'<100';
+  else if(score==='0.00')score=v.a.inside||v.b.inside?'<0.01':'0';
+  else if(score==='200.00')score=ui.n===99000?'200':'≈200';
+  text('total',score+'%');
+  text('verdict',v.missing?'No crossing. At least one spot missed the bump.':ui.n===99500?'Exactly on the boundary. A dry path exists, but its length is infinite.':v.ok?'You can cross. Both spots are on the ridge and the total is above 100%.':'No crossing. Both are positive, but they add to less than 100%.');
+  text('preliminary',ui.n===99000?'You have selected the opening hill itself. No first change is present. These are the known reference readings.':
+    'The display rounds the percentages. At the boundary it uses the exact identity. Very near 0% or 100%, the decision uses the equivalent distance test.');
+  circleTest(v);
+}
+$('circle').addEventListener('toggle',()=>circleTest(pair(ui.u)));
+function accuracy(){
+  const m=Number($('gap').value)/100,b=m/4;
+  const eps=b*S(b)/8*Math.min(extra(1/K),extra(1/(K+ds)));
+  const [a,r]=eps.toExponential(2).split('e');
+  text('gapOutput',m.toFixed(2));
+  text('gapExplanation','Allow settings up to '+(limit-m).toFixed(2)+', and every setting above 99.50. Exclude the short interval in between, including 99.50 itself.');
+  $('allowed').innerHTML=a+' × 10<sup>'+r.replace('-','−')+'</sup> m';
+}
+$('gap').oninput=accuracy;
+const questions=[99545,99500,99400,100000,99501,99499];
+let qindex=0;
+function ask(){
+  const q=questions[qindex],p=pair(q/1000);
+  text('quizNumber',percent(p.a)+' + '+percent(p.b)+(q===99500?' = 100%':''));
+  text('quizReply','Pair '+(qindex+1)+' of '+questions.length+'. Both points must be on the ridge.');
+  $('yes').disabled=false;$('no').disabled=false;$('next').disabled=true;
+  text('next',qindex===questions.length-1?'Start again':'Next pair');
+}
+function choose(yes){
+  const q=questions[qindex],p=pair(q/1000);
+  text('quizReply',(p.ok===yes?'Correct. ':'Have another look. ')+'The setting was '+tidy(q/1000)+'. '+
+    (p.missing?'A zero rules out a dry path.':q===99500?'An exact tie with both readings positive allows a dry path.':
+      p.ok?'The total exceeds 100%. You can cross.':'The total is below 100%. You cannot cross.'));
+  $('yes').disabled=true;$('no').disabled=true;$('next').disabled=false;
+}
+$('yes').onclick=()=>choose(true);$('no').onclick=()=>choose(false);
+$('next').onclick=()=>{qindex=(qindex+1)%questions.length;ask();$('yes').focus({preventScroll:true})};
+
+
+// A vertical plane through the observer and origin. Input r is signed
+// distance in metres from the origin towards the eye. The ring rotates
+// the point where the original hill is evaluated, by exactly 4π in all.
+function ground(x,y,u){
+  const t=S(25*(4-y*y)/36);
+  const cy=crest(u,x)*.001;
+  return t*(base(x)*(1-S(-x)*(y+S(-2*x))**2/80)+extra(x)*S(1-256*(y-cy)**2));
+}
+function sliceAt(rad,bearing,u,wrap=true){
+  const r=rad/1000;
+  let theta=bearing*pi/180;
+  if(wrap&&Math.abs(rad)>345&&Math.abs(rad)<350)
+    theta+=4*pi*S((rad*rad-345**2)/(350**2-345**2));
+  return ground(r*Math.cos(theta),r*Math.sin(theta),u);
+}
+function section(az,eye,u,full=true){
+  const t=az*pi/180,maxR=2000/Math.max(Math.abs(Math.cos(t)),Math.abs(Math.sin(t))),R=3200;
+  const points=[];
+  let high={h:-1},sky={a:-Infinity},ridge={h:-1};
+  function step(r){
+    const h=sliceAt(r,az,u),d=R-r, a=Math.atan2(h-eye,d);
+    const p={r,d,h,a};
+    if(h>high.h)high=p;
+    if(a>sky.a)sky=p;
+    if(345<=r&&r<=350&&h>ridge.h)ridge=p;
+    if(full)points.push(p);
+  }
+  // Resolve the two ring crossings separately, much more finely.
+  function sample(start,end,n){for(let j=0;j<n;j++)step(start+(end-start)*(j/n))}
+  sample(maxR,350,full?3700:990);
+  sample(350,345,full?4000:850);
+  sample(345,0,full?720:220);
+  sample(0,-345,full?720:220);
+  sample(-345,-350,full?4000:850);
+  sample(-350,-maxR,full?3700:990);step(-maxR);
+  // Refine the sample maxima locally. The curve at a summit is
+  // flatter than ordinary floating-point height differences can resolve.
+  function refine(p,field,ringOnly=false){
+    const r=p.r,b=Math.abs(r),ring=b>=345&&b<=350;
+    const radius=ring?5/(full?4000:850):b<345?345/(full?720:220):(maxR-350)/(full?3700:990);
+    let lo=Math.max(r-radius,ringOnly?345:-maxR),hi=Math.min(r+radius,ringOnly?350:maxR);
+    const value=r=>{
+      const d=R-r,h=sliceAt(r,az,u);
+      return {r,d,h,a:Math.atan2(h-eye,d)};
+    };
+    for(let i=0;i<30;i++){
+      const q=value((lo*2+hi)/3),s=value((lo+hi*2)/3);
+      if(q[field]>p[field])p=q;
+      if(s[field]>p[field])p=s;
+      if(q[field]>s[field])hi=s.r;else lo=q.r;
+    }
+    return p;
+  }
+  sky=refine(sky,'a');high=refine(high,'h');ridge=refine(ridge,'h',true);
+  if(az===45||az===225||az===0||az===180){
+    const both=az===45||az===225;
+    const r=both?1000*Math.SQRT2:az===180?1000:-1000;
+    const d=R-r,h=both?800:790;
+    if(high.h<=h+1e-10)high={r,d,h,a:Math.atan2(h-eye,d)};
+  }
+  if(high.a>=sky.a)sky=high;
+  if(ridge.a>sky.a)sky=ridge;
+  if(full)points.push(high,sky,ridge);
+  return {points,high,sky,ridge,eye,R,maxR,az,join:Math.atan2(400-eye,R)};
+}
+
+
+let angular=false,sectionCache,sectionKey='';
+function sightData(){
+  const az=Number($('bearing').value),eye=Number($('eye').value);
+  const key=az+'-'+eye+'-'+ui.n;
+  if(key!==sectionKey){sectionKey=key;sectionCache=section(az,eye,ui.u)}
+  return sectionCache;
+}
+function angleFormat(r){
+  const d=r*180/pi;
+  return (d<0?'−':'')+Math.abs(d).toFixed(2)+'°'
+}
+function sightDraw(zoom=false){
+  const dest=zoom?'sectionRing':'profile';
+  if(zoom&&!$('camera').open)return;
+  const canvas=$(dest),view=ctx2(canvas);
+  if(!view)return;
+  const {g,w:W,h:H}=view,small=W<450;
+  const {points,high,sky,ridge,eye,R,maxR,az,join}=sightData();
+  const angles=angular&&!zoom;
+  const L=small?32:39,RX=W-12,T=26,B=H-41,X0=zoom?R-350:0,X1=zoom?R-345:R+maxR;
+  const angleMin=angles?Math.max(-12,Math.floor(Math.atan2(-eye,R-maxR)*180/pi/4)*4):-1;
+  const min=angles?Math.min(-4,angleMin):0,max=angles?Math.max(1,Math.ceil((sky.a*180/pi+1)/4))*4:900;
+  const X=d=>L+(d-X0)/(X1-X0)*(RX-L);
+  const Y=h=>B-(h-min)*(B-T)/(max-min);
+  const V=p=>angles?p.a*180/pi:p.h;
+  const ray=(a,d)=>angles?a*180/pi:eye+Math.tan(a)*d;
+  const sy=angles?'Elevation angle':'Elevation (m)';
+  label(g,sy,L,9,colour.axis,small?10:11,'left',600);
+  const ticks=angles?(max-min>24?8:4):200;
+  for(let z=Math.ceil(min/ticks)*ticks;z<=max;z+=ticks){
+    line(g,[L,Y(z)],[RX,Y(z)],'#cfdbd4',.8,z?[2,4]:[]);
+    label(g,z+(angles?'°':''),L-5,Y(z),colour.axis,small?10:11,'right');
+  }
+  g.save();g.beginPath();g.rect(L-1,T-1,RX-L+2,B-T+2);g.clip();
+  // Retain the highest sample in each display column so that the tall
+  // narrow ridge does not vanish when a whole section fits in one view.
+  const m=Math.ceil((RX-L)*2),bins=new Float64Array(m+1);bins.fill(-Infinity);
+  let first=m,last=0;
+  for(const p of points){
+    if(p.d<X0||p.d>X1)continue;
+    const j=Math.round((p.d-X0)*m/(X1-X0));
+    first=Math.min(j,first);last=Math.max(j,last);
+    bins[j]=Math.max(bins[j],V(p));
+  }
+  const screen=j=>L+j*(RX-L)/m;
+  const grad=g.createLinearGradient(0,T,0,B);
+  grad.addColorStop(0,'#b2c993');grad.addColorStop(1,'#edf1df');
+  function outline(){
+    g.beginPath();
+    for(let j=first;j<=last;j++){
+      if(!Number.isFinite(bins[j]))continue;
+      const x=screen(j),y=Y(bins[j]);
+      if(j===first)g.moveTo(x,y);else g.lineTo(x,y);
+    }
+  }
+  outline();g.lineTo(screen(last),B+1);g.lineTo(screen(first),B+1);g.closePath();g.fillStyle=grad;g.fill();
+  outline();g.strokeStyle=colour.line;g.lineWidth=zoom?1.7:1.3;g.stroke();
+  if(!zoom){
+    line(g,[L,Y(ray(sky.a,0))],[RX,Y(ray(sky.a,X1))],colour.hot,1.5);
+    line(g,[L,Y(ray(join,0))],[X(R),Y(ray(join,R))],colour.blue,1.4,[4,3]);
+    line(g,[X(R),B],[X(R),Y(ray(join,R))],colour.blue,1,[3,3]);
+  }else{
+    line(g,[L,Y(ray(join,X0))],[RX,Y(ray(join,X1))],colour.blue,1.7,[5,3]);
+  }
+  g.restore();
+  if(!zoom){
+    if(!angles){
+      dot(g,X(0),Y(eye),3.2,colour.blue);
+      label(g,'Eye',X(0)+6,Y(eye)-11,colour.blue,small?10:12,'left',670);
+    }
+    dot(g,X(R),Y(ray(join,R)),3.6,colour.blue);
+    dot(g,X(high.d),Y(V(high)),5,colour.line);
+    dot(g,X(sky.d),Y(V(sky)),4.8,colour.hot);
+    if(W>450){
+      label(g,'Join',X(R)+7,Y(ray(join,R))+12,colour.blue,11,'left',700);
+    }
+    const tag=(p,title,c,side,lower=false)=>{
+      const x=X(p.d),y=Y(V(p)),l=narrow(x+side*(small?23:46),L+23,RX-24);
+      const yy=narrow(y+(lower?21:-18),12,B-9);
+      line(g,[x,y+(lower?5:-5)],[l,yy],c,.8);
+      g.strokeStyle='#fffef8';g.lineWidth=4;g.font='700 '+(small?10:12)+'px system-ui,sans-serif';
+      g.textBaseline='middle';g.textAlign='center';g.strokeText(title,l,yy);
+      label(g,title,l,yy,c,small?10:12,'center',700);
+    };
+    if(Math.abs(X(high.d)-X(sky.d))<(small?40:65)){
+      tag(sky,'Skyline',colour.hot,1)
+    }else{
+      const side=X(high.d)>X(sky.d)?1:-1;
+      tag(sky,'Skyline',colour.hot,-side);tag(high,'Highest',colour.line,side,angles&&sky.a-high.a<.09);
+    }
+    for(let d=0;d<=X1;d+=1000){
+      line(g,[X(d),B],[X(d),B+4],colour.axis,.8);
+      label(g,String(d/1000),X(d),B+13,colour.axis,11,'center')
+    }
+    label(g,'Distance from eye (km)',(L+RX)/2,H-6,colour.axis,11,'center',600);
+    text('sightCaption',angles?'Read the angle above the horizontal from the left scale. The orange point gives the highest angle. The lower part of the curve is clipped when it falls below the scale.':
+      'This vertical cut stretches the height. Very narrow ridges appear as spikes. The angles use true distances.');
+  }else{
+    for(let d=X0;d<=X1;d++){
+      line(g,[X(d),B],[X(d),B+4],colour.axis,.8);
+      label(g,String(R-d),X(d),B+13,colour.axis,11,'center')
+    }
+    label(g,'Distance from join (m)',(L+RX)/2,H-6,colour.axis,11,'center',600);
+    dot(g,X(ridge.d),Y(ridge.h),4.2,colour.line);
+    label(g,'Common crest',narrow(X(ridge.d),L+53,RX-54),Y(ridge.h)-18,colour.line,11,'center',700);
+  }
+  const observe=(p,name)=>{
+    text(name+'H',Math.round(p.h)+' m');
+    text(name+'D',(p.d/1000).toFixed(2)+' km');
+    text(name+'A',angleFormat(p.a));
+  };
+  observe(sky,'sky');observe(high,'max');
+  const lead=high.h-sky.h;
+  const s=lead>=2?'Ground about '+Math.round(lead)+' m lower sets the skyline. Its angle from the eye is greater than the angle to the highest point.':
+    'In this direction the outline comes from ground close to the highest elevation on the cut. Try the two-ridge view to separate them.';
+  const both=az===45||az===225;
+  const words=both?'This line crosses both summits. The nearer one is shown as the highest ground. '+(eye<800?'The skyline is slightly nearer still. ':'Both summits are on the horizon. '):s+' ';
+  text('seeWhy',words+'The angle to the join is '+angleFormat(join)+'.');
+  const toJoin=eye+ridge.d*Math.tan(join);
+  text('shieldRead','Here the common ridge reaches about '+Math.round(ridge.h)+' m where the sightline is only '+Math.round(toJoin)+' m high. The ground hides the join by about '+Math.round(ridge.h-toJoin)+' m at that point.');
+  text('bearingValue',az+'°');text('eyeValue',eye+' m');
+  canvas.setAttribute('aria-label',zoom?$('shieldRead').textContent:'Cross-section at '+az+' degrees. '+$('seeWhy').textContent);
+}
+let af=0;
+function refreshSight(){
+  if(!af)af=requestAnimationFrame(()=>{af=0;sightDraw();sightDraw(true)})
+}
+$('bearing').oninput=refreshSight;$('eye').oninput=refreshSight;
+$('valleyView').onclick=()=>{$('bearing').value='55';$('eye').value='400';refreshSight()};
+$('topView').onclick=()=>{$('bearing').value='45';$('eye').value='400';refreshSight()};
+$('angleMode').onclick=()=>{
+  angular=!angular;
+  $('angleMode').setAttribute('aria-pressed',String(angular));text('angleMode',angular?'Show heights':'Show angles');
+  text('sightName',angular?'Elevation angle':'Ground height');refreshSight()
+};
+$('camera').addEventListener('toggle',refreshSight);
+
+
+// The two frame example uses exact, rational multiples of pi. Reduce
+// before taking the sine, including the exactly empty last displacement.
+let cut=44;
+function twoSettings(n,y){
+  const values=[9992,9996].map(d=>{
+    const phase=(d*n)%200;
+    const centre=phase===0||phase===100?0:125*S((d-9900)/100)*Math.sin(pi*phase/100);
+    const r=Math.abs(centre-y)/w,z=r*r;
+    const odds=z===0?Infinity:z>=1?-Infinity:1/z-1/(1-z);
+    return {centre,r,p:S(1-z),inside:r<1,onCrest:r===0,odds}
+  });
+  const [a,b]=values;
+  const equal=a.odds===b.odds;
+  const lo=Math.min(a.odds,b.odds),hi=Math.max(a.odds,b.odds);
+  const logProb=z=>-Math.max(-z,0)-Math.log1p(Math.exp(-Math.abs(z)));
+  // Difference of two logistic functions, without subtracting near 1.
+  const logFraction=equal?-Infinity:logProb(hi)+logProb(-lo)+Math.log(-Math.expm1(lo-hi));
+  const logDelta=Math.log(extra(1/(n*pi)))+logFraction;
+  return {values,a,b,logDelta,equal};
+}
+function inMetres(logs){
+  if(logs===-Infinity)return '0 m';
+  const log10=logs/Math.LN10;
+  let exponent=Math.floor(log10),mantissa=Number(Math.pow(10,log10-exponent).toPrecision(3));
+  if(mantissa>=10){mantissa=1;exponent++}
+  return mantissa+' × 10<sup>'+String(exponent).replace('-','−')+'</sup> m';
+}
+function comparison(){
+  const y=Number($('side').value),{values,a,b,logDelta,equal}=twoSettings(cut,y);
+  const labels=[percent(a),percent(b)];
+  const here=y===0?'Middle line':String(y).replace('-','−')+' m';
+  text('sideValue',here);
+  $('side').setAttribute('aria-valuetext',here);
+  text('firstPct',labels[0]);text('secondPct',labels[1]);
+  text('legendFirst',labels[0]);text('legendSecond',labels[1]);
+  text('pairedStatus',equal?'The readings agree':'The readings differ');
+  const why= cut===50?'The two crests are back on the middle line. Move the mark anywhere on this cut and the readings still agree.':
+    equal?(y===0?(cut===43?'The opening hill read 100% here. The mark now misses both ridges. Both return the same exact changed height.':'The mark misses both ridges. Slide it to the right. Which crest comes into reach first?'):
+      'The mark is outside both raised ridges. Try a spot closer to one of the crests.'):
+    !a.inside||!b.inside?'The mark hits only the ridge at '+(a.inside?'99.92':'99.96')+'. Even a very large fraction of this ridge is a minute distance above its base.':
+    'The mark is on both ridges, closer to the crest at '+(a.r<b.r?'99.92':'99.96')+'.'+(labels[0]===labels[1]?' The fractions look identical at the displayed precision.':'');
+  text('pairedWhy',why);
+  $('actualDiff').innerHTML=inMetres(logDelta);
+  $('pairedScale').innerHTML='On this cut the full rise from base to crest is about '+inMetres(Math.log(extra(1/(cut*pi))))+'.';
+  const canvas=$('twoRidges'),view=ctx2(canvas);
+  canvas.setAttribute('aria-label',here+'. Relative heights '+labels.join(' and ')+'. '+why);
+  if(!view)return;
+  const {g,w:W,h:H}=view;
+  const L=W<330?8:11,R=W-L,B=H-31,T=29;
+  const X=t=>L+(t+75)*(R-L)/275,Y=f=>B-(B-T)*f;
+  for(let p of [0,.5,1])line(g,[L,Y(p)],[R,Y(p)],p===0?'#9ab2ac':'#c9d9d4',1,p?[3,5]:[]);
+  label(g,'100%',L,11,colour.axis,11);
+  label(g,'0%',L,B-12,colour.axis,11);
+  for(let t of [-50,0,50,100,150,200]){
+    line(g,[X(t),B],[X(t),B+5],colour.axis,1);
+    label(g,String(t).replace('-','−'),X(t),B+17,colour.axis,W<330?10:11,t===200?'right':'center');
+  }
+  line(g,[X(0),T-3],[X(0),B],colour.axis,1,[1,3]);
+  const cols=[colour.line,colour.hot];
+  for(let i=0;i<2;i++){
+    const a=values[i],n=Math.max(540,Math.ceil(W));
+    g.beginPath();
+    for(let j=0;j<=n;j++){
+      const pos=-75+275*j/n,h=Y(S(1-((pos-a.centre)/w)**2));
+      if(j===0)g.moveTo(X(pos),h);else g.lineTo(X(pos),h)
+    }
+    g.strokeStyle=cols[i];g.lineWidth=i?2.3:2.5;g.setLineDash(i?[5,5]:[]);g.stroke();g.setLineDash([]);
+  }
+  const xx=X(y);
+  line(g,[xx,T-5],[xx,B],colour.blue,1.4);
+  const yy=values.map(a=>Y(a.p));
+  if(equal){
+    dot(g,xx,yy[0],5.7,colour.blue);
+  }else if(Math.abs(yy[0]-yy[1])<10){
+    dot(g,xx,yy[0],6.7,cols[0]);
+    dot(g,xx,yy[1],3.4,cols[1],'white',1.2)
+  }else{
+    values.forEach((a,i)=>dot(g,xx,Y(a.p),5.2,cols[i]))
+  }
+}
+function chooseCut(n){
+  cut=n;
+  document.querySelectorAll('[data-cut]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.cut)===cut)));
+  comparison();
+}
+document.querySelectorAll('[data-cut]').forEach(el=>el.addEventListener('click',()=>chooseCut(Number(el.dataset.cut))));
+$('side').oninput=comparison;
+$('middle').onclick=()=>{$('side').value='0';comparison()};
+$('separate').onclick=()=>{$('side').value='50';chooseCut(44)};
+document.querySelectorAll('[data-reveal]').forEach(el=>el.addEventListener('click',()=>{
+  applySetting(Number(el.dataset.reveal));$('answers').scrollIntoView({block:'start'});$('dial').focus({preventScroll:true})
+}));
+
+
+// Hill VI. Distances are bounds on variation across the ridge, in metres.
+function stripBill(n){
+  return {green:(5000/(2000*pi*pi))*2*(1-2**(-n)),orange:n*1000/2048,
+    added:5000/(2000*pi*pi)*2**(-n),next:2000*2**n};
+}
+function strips(){
+  if(!$('twoWalks').open)return;
+  const n=Number($('strips').value),{green,orange,added,next}=stripBill(n);
+  const small=(Math.ceil(green*1000)/1000).toFixed(3);
+  const big=(Math.floor(orange*1000)/1000).toFixed(3);
+  text('stripCount',n);
+  text('dryCost','≤ '+small+' m');
+  text('saveCost','≥ '+big+' m');
+  text('nextCost','The next '+next.toLocaleString('en-GB')+' turns add at most '+(Math.ceil(added*1000000)/1000).toFixed(3)+' mm to the green bound. The orange bound grows by another 488 mm or more.');
+  const canvas=$('stripPlot'),view=ctx2(canvas);
+  canvas.setAttribute('aria-label','After '+n+' strips, sideways travel is at most '+small+' metres on the short route. Every route saving all dips costs at least '+big+' metres sideways.');
+  if(!view)return;
+  const {g,w:W,h:H}=view;
+  const L=24,R=W-13,T=25,B=H-35;
+  const X=q=>L+(R-L)*q/20,Y=v=>B-(B-T)*v/10;
+  label(g,'Sideways distance (metres)',0,9,colour.axis,11,'left',600);
+  g.fillStyle='#e9f2eb';g.fillRect(L,T,X(n)-L,B-T);
+  for(let d=0;d<=10;d+=2){
+    line(g,[L,Y(d)],[R,Y(d)],'#b9cac4',1,d?[2,4]:[]);
+    label(g,String(d),L-5,Y(d),colour.axis,11,'right')
+  }
+  for(let i of [0,5,10,15,20]){
+    label(g,String(i),X(i),B+12,colour.axis,11,'center');
+  }
+  label(g,'Strips',(L+R)/2,H-5,colour.axis,11,'center',620);
+  line(g,[X(n),T],[X(n),B],colour.axis,1,[2,3]);
+  for(const [name,c] of [['green',colour.line],['orange',colour.hot]]){
+    for(let j=1;j<=20;j++){
+      const active=j<=n;
+      g.globalAlpha=active?1:.43;
+      line(g,[X(j-1),Y(stripBill(j-1)[name])],[X(j),Y(stripBill(j)[name])],c,active?2.5:1.4,active?[]:[3,2]);
+    }
+    g.globalAlpha=1;
+    dot(g,X(n),Y(stripBill(n)[name]),W<370?3.9:5,c,'white',1.1);
+  }
+}
+$('twoWalks').addEventListener('toggle',strips);
+$('strips').oninput=strips;
+$('trySix').onclick=()=>{
+  applySetting(98000);ui.zoom=10;$('depth').value='10';
+  if(!ui.centre)$('focus').click();else redrawTurns();
+  $('zoom').scrollIntoView({block:'start'});$('depth').focus({preventScroll:true});
+};
+
+// Equation on page 54. Reduce the phase using 56π u = (5544+j)π.
+// Directly evaluating that sine would swamp the smallest separations.
+let farther=true;
+function candidateData(j,longer=farther){
+  const u=99+j/56;
+  const d=longer&&j===28?w:125*S(j/56)*Math.sin((longer?ds:.005)*u);
+  const r=d/w;
+  const row=j<=18?'I':j<28?'II':j===28?'III':'IV';
+  return {j,u,d,r,row,p:S(1-r*r),inside:d<w,onCrest:false};
+}
+let logPlot=false;
+function shortList(){
+  if(!$('chooseLast').open)return;
+  const j=Number($('candidate').value),z=candidateData(j);
+  const win=z.row;
+  text('candidateNumber',j+' of 56');
+  text('candidateDial',z.u.toFixed(6).replace(/\.?0+$/,'')+' · '+win);
+  text('candidatePct',percent(z));
+  text('candidateLeft',z.inside?'1 of 56':'29 of 56');
+  text('shortVerdict',z.inside?(farther?'This reading singles out this setting. Try 28 next.':'This spot separates all 56 settings, even where the dots look identical.'):'The mark misses the raised ground for every possibility from 28 to 56. Try the shorter step.');
+  $('candidateSide').innerHTML=z.d<.00001?inMetres(Math.log(z.d)):scaled(z.d,5);
+  text('candidateTitle',words[win][0]);
+  text('candidateWalk',{I:'A finite dry route loses only 400 m in total.',II:'A finite route stays dry, but every route costs more than 400 m of total descent.',III:'You can trace a continuous dry path. Every such path has infinite length.',IV:'At the exact waterline no continuous path gets through.'}[win]);
+  text('shortCaption',logPlot?'The labelled ticks are a factor of a million apart. The dotted line marks the 62.5 m limit.':
+    'Each dot is one setting. At 62.5 m and beyond, the mark reads 0%. Try the log scale.');
+  document.querySelectorAll('[data-candidate]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.candidate)===j)));
+  const canvas=$('shortChart'),view=ctx2(canvas);
+  canvas.setAttribute('aria-label','Possibility '+j+'. '+$('candidateTitle').textContent+'. Relative height '+percent(z)+'. '+$('candidateLeft').textContent+' settings remain. '+$('candidateWalk').textContent);
+  if(!view)return;
+  const {g,w:W,h:H}=view;
+  const L=logPlot?39:26,R=W-13,T=27,B=H-37;
+  const X=i=>L+(i-1)*(R-L)/55,Y=d=>B-(logPlot?(Math.log10(d)+24)/27:d/133)*(B-T);
+  label(g,'Distance to crest (m)',0,11,colour.axis,11,'left',600);
+  const ticks=logPlot?[1e-24,1e-18,1e-12,1e-6,1]:[0,40,80,120];
+  const labels=logPlot?['10⁻²⁴','10⁻¹⁸','10⁻¹²','10⁻⁶','1']:['0','40','80','120'];
+  for(const [i,d] of ticks.entries()){
+    line(g,[L,Y(d)],[R,Y(d)],'#b9cac4',1,[2,4]);
+    label(g,labels[i],L-5,Y(d),colour.axis,11,'right');
+  }
+  line(g,[L,Y(w)],[R,Y(w)],colour.hot,1.1,[4,3]);
+  for(let a of [1,14,28,42,56])label(g,String(a),X(a),B+13,colour.axis,11,'center');
+  label(g,'Possibility',(L+R)/2,H-6,colour.axis,11,'center',600);
+  let q;
+  for(let t=1;t<=56;t++){
+    const p=candidateData(t);
+    if(q)line(g,[X(t-1),Y(q.d)],[X(t),Y(p.d)],colour.line,1.1);
+    dot(g,X(t),Y(p.d),W<350?1.9:2.5,colour.line,'#fffef8',.65);q=p
+  }
+  line(g,[X(j),T],[X(j),B],colour.hot,1.3,[2,2]);
+  dot(g,X(j),Y(z.d),5.3,colour.hot);
+}
+$('chooseLast').addEventListener('toggle',shortList);
+$('candidate').oninput=shortList;
+function pickStep(longer){
+  farther=longer;
+  $('longStep').setAttribute('aria-pressed',String(farther));
+  $('shortStep').setAttribute('aria-pressed',String(!farther));
+  shortList();
+}
+$('longStep').onclick=()=>pickStep(true);
+$('shortStep').onclick=()=>pickStep(false);
+$('logScale').onclick=()=>{
+  logPlot=!logPlot;
+  $('logScale').setAttribute('aria-pressed',String(logPlot));text('logScale',logPlot?'Use linear scale':'Use log scale');shortList();
+};
+document.querySelectorAll('[data-candidate]').forEach(el=>el.onclick=()=>{
+  $('candidate').value=el.dataset.candidate;shortList();
+});
+
+// Worked example on p. 73. Subtract exact multiples of pi first.
+// To avoid cancellation use sqrt(k+z)-sqrt(k)=z/(sqrt(k+z)+sqrt(k)).
+function cutsExampleAt(f){
+  const base=29*pi,k=base*base, v=261803*pi/k, a=125000*S(v-99);
+  const end=Math.sqrt(k+ds), span=a*Math.sin(ds*v);
+  const beta=end*(span/(62500*Math.sin(ds/(end+base)))-1);
+  const z=f*ds,j=k+z,s=Math.sqrt(j);
+  const fast=f===1?span:a*Math.sin(z*v);
+  const slow=f===1?span:62500*(1+beta/s)*Math.sin(z/(s+base));
+  const share=t=>S(1-((44000+t)/62500)**2);
+  const h=share(fast),r=share(slow);
+  const logAmount=logSum(Math.log(400)+logS(.5/j),logSum(Math.log(300)+logS(4/j),Math.log(100)+logS(1/j)));
+  return {fast,slow,h,r,nm:1e12*z/(k*j),actual:r===h?-Infinity:logAmount+Math.log(Math.abs(r-h))};
+}
+function completeCuts(){
+ if(!$('bothCuts').open)return;
+ const f=Number($('cutMove').value)/100,z=cutsExampleAt(f),tied=f===0||f===1;
+ const txt=f===0?'At A':f===1?'At B':z.nm.toFixed(2)+' nm from A';
+ text('cutPlace',txt);$('cutMove').setAttribute('aria-valuetext',txt);
+ text('cutResult',tied?'Every height agrees':'The crests part');
+ text('fastOffset',z.fast.toFixed(4)+' mm');text('slowOffset',z.slow.toFixed(4)+' mm');
+ text('fastRead',(z.h*100).toFixed(5)+'%');text('slowRead',(z.r*100).toFixed(5)+'%');
+ $('sliceDifference').innerHTML=tied?'0 m':inMetres(z.actual);
+ text('cutExplain',tied?(f===0?'Both crests are on the middle line at A. Try B, where they have moved to the left.':'Both crests have moved equally far to the left. Now look in between.'):
+    'The two crests are '+(z.fast-z.slow).toFixed(4)+' mm apart here. The difference in height is tiny because the ridge is almost flat this close to the join.');
+ document.querySelectorAll('[data-slice]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.slice)===Math.round(f*100))));
+ const canvas=$('cutChart'),view=ctx2(canvas);
+ canvas.setAttribute('aria-label',txt+'. '+$('cutResult').textContent+'. '+$('cutExplain').textContent);
+ if(!view)return;
+ const {g,w:W,h:H}=view;
+ const L=19,R=W-15,T=31,B=H-39;
+ const X=d=>L+d*(R-L)/cutsExampleAt(1).nm,Y=v=>B-v*(B-T)/5.8;
+ label(g,'Crest to the left (mm)',W/2,10,colour.axis,11,'center',600);
+ for(let j=0;j<=5;j++){
+    line(g,[L,Y(j)],[R,Y(j)],'#b9cac4',1,[2,4]);label(g,String(j),L-6,Y(j),colour.axis,11,'right')
+ }
+ for(let t of W>335?[0,50,100,150,200,229.14]:[0,50,100,150,229.14]){
+   label(g,t>220?'229':String(t),X(t),B+13,colour.axis,11,'center');
+ }
+ label(g,W>335?'Along from A (nanometres)':'From A (nanometres)',(L+R)/2,H-6,colour.axis,11,'center',600);
+ for(const [x,key] of [[L,'A'],[R,'B']]){
+   line(g,[x,T],[x,B],colour.axis,1,[2,3]);label(g,key,x,T-10,colour.text,11,'center',680)
+ }
+ for(let series of ['fast','slow']){
+   g.beginPath();g.strokeStyle=series==='fast'?colour.line:colour.hot;g.lineWidth=2.5;
+   g.setLineDash(series==='fast'?[]:[7,3]);
+   for(let j=0;j<=100;j++){
+     const v=cutsExampleAt(j/100),p=X(v.nm),q=Y(v[series]);
+     if(j===0)g.moveTo(p,q);else g.lineTo(p,q)
+   }
+   g.stroke();g.setLineDash([])
+ }
+ for(let q of [cutsExampleAt(0),cutsExampleAt(1)])dot(g,X(q.nm),Y(q.fast),3.4,colour.text);
+ line(g,[X(z.nm),T],[X(z.nm),B],colour.blue,1.35,[3,3]);
+ if(tied)dot(g,X(z.nm),Y(z.fast),5.5,colour.blue);
+ else{
+    line(g,[X(z.nm),Y(z.fast)],[X(z.nm),Y(z.slow)],colour.blue,1.7);
+    dot(g,X(z.nm),Y(z.fast),4.2,colour.line);dot(g,X(z.nm),Y(z.slow),4.2,colour.hot)
+ }
+}
+$('bothCuts').addEventListener('toggle',completeCuts);
+$('cutMove').oninput=completeCuts;
+document.querySelectorAll('[data-slice]').forEach(b=>b.onclick=()=>{
+  $('cutMove').value=b.dataset.slice;completeCuts()
+});
+
+
+function applySetting(n){
+  n=narrow(Math.round(n),97000,100000);ui.n=n;ui.u=n/1000;
+  $('dial').value=String(n);
+  const m=profile(n),t=words[m.row];
+  $('dial').style.setProperty('--p',((n-97000)/30)+'%');
+  $('dial').setAttribute('aria-valuetext',ui.u.toFixed(3)+' · Hill '+m.row);
+  text('dialValue',ui.u.toFixed(3));
+  $('minus').disabled=n===97000;$('plus').disabled=n===100000;
+  document.querySelectorAll('#presets button').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.choose)===n)));
+  const exact=document.querySelector('#presets [data-choose="'+n+'"]');
+  text('currentRow',(exact?'Hill ':'Same answers as hill ')+m.row);
+  $('jumpVI').hidden=m.row!=='VI';
+  text('answerTitle',t[0]);text('story',t[1]);text('direction',t[2]);text('contrast',t[4]);
+  for(let key of ['c','f','d','j']){
+    text(key,m[key]?'Yes':'No');$(key).classList.toggle('no',!m[key])
+  }
+  text('spoken','Setting '+ui.u.toFixed(3)+'. '+t[0]+'. '+t[1]);
+  survey();redrawTurns();redrawHill();refreshSight();
+}
+$('dial').oninput=e=>applySetting(Number(e.target.value));
+$('minus').onclick=()=>applySetting(ui.n-1);
+$('plus').onclick=()=>applySetting(ui.n+1);
+$('contrast').onclick=()=>applySetting(words[profile(ui.n).row][3]);
+document.querySelectorAll('[data-choose]').forEach(el=>el.addEventListener('click',()=>applySetting(Number(el.dataset.choose))));
+function size(){
+  const h=getComputedStyle($('rack')).position==='sticky'?$('rack').getBoundingClientRect().height:0;
+  document.documentElement.style.setProperty('--top',h+'px');
+  redrawTurns();survey();redrawHill();refreshSight();comparison();strips();shortList();completeCuts();
+}
+let resizing;
+window.addEventListener('resize',()=>{clearTimeout(resizing);resizing=setTimeout(size,90)});
+document.querySelectorAll('a[href="#chooseLast"],a[href="#bothCuts"]').forEach(a=>a.addEventListener('click',()=>{ $(a.hash.slice(1)).open=true; }));
+window.addEventListener('hashchange',()=>{
+ const id=location.hash.slice(1);
+ if(['camera','twoWalks','bothCuts','chooseLast','howMany','priceOfChoice'].includes(id))$(id).open=true;
+});
+if(['#camera','#twoWalks','#bothCuts','#chooseLast','#howMany','#priceOfChoice'].includes(location.hash))$(location.hash.slice(1)).open=true;
+applySetting(Number($('dial').value));
+accuracy();ask();size();
+</script>
+</body>
+</html>

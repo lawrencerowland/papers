@@ -1,0 +1,102 @@
+\section{When the curvature itself is controlled}\label{sec:morse}
+
+There is a second regime in which the waterline observations are much more informative. We now ask about any two compatible hills, even if nobody can deform one into the other through compatible hills. The extra hypotheses matter. Smoothness of each hill, without uniform controls, was already present in the preceding counterexamples.
+
+\paragraph{Class.}
+Keep the two peaks of height one, the disc and normalized area. Take the pass at the origin of the map, of height $s\in[.45,.55]$. Assume a $C^2$ norm bound $K$, a boundary value zero, and throughout the disc
+\[
+ \|\nabla^2 f(z)-\nabla^2 f(z')\|\le K\sigma(|z-z'|),\qquad |z-z'|\le1,
+\]
+for a fixed normalized concave modulus $\sigma$ as in Section~\ref{sec:setup}. At the pass the gradient vanishes and the two eigenvalues of the Hessian have opposite signs and magnitudes at least $\kappa>0$. In the entire range $[.35,.65]$ require $|\nabla f(z)|\ge\gamma |z|$ for some fixed $\gamma>0$. Thus no other nearly stationary region in this range can imitate the pass. Write
+\[
+ F_f(t)=m\{f\le t\},\qquad
+ a_f=\frac{2}{\pi\sqrt{|\det\nabla^2 f(0)|}},\qquad a_f\ge a_*>0.
+\]
+Levels in this window have zero area. A dry reading there determines $F_f$ by subtraction from one. No condition is needed on the derivatives of $F_f$ outside this window.
+
+\begin{lemma}[The measurable contrast]\label{lem:contrast}
+For the second difference $C_f(t,h)=F_f(t+h)-2F_f(t)+F_f(t-h)$, put
+$P(u)=u\log(1/|u|)$ for $u\ne0$ and $P(0)=0$. Uniformly for $|t-s|\le 5h$ and small $h>0$,
+\begin{equation}\label{eq:contrast}
+ C_f(t,h)=a_f\big(P(t-s+h)-2P(t-s)+P(t-s-h)\big)+O(h\sigma(\sqrt h)).
+\end{equation}
+The constant depends only on the class controls. In particular, no constant background density has to be estimated.
+\end{lemma}
+
+\begin{proof}
+Use an invertible linear change at the saddle taking the quadratic term to $uv$. In signed orthonormal coordinates with Hessian eigenvalues $\lambda,-\mu$, take $u=(\sqrt\lambda x+\sqrt\mu y)/\sqrt2$ and $v=(\sqrt\lambda x-\sqrt\mu y)/\sqrt2$. The normalizing area factor is $1/(\pi\sqrt{\lambda\mu})$, and the linear map and its inverse are uniformly bounded. In the square $[-d,d]^2$ the area between levels 0 and $z$ of $uv$, with sign, is
+\[
+ 2z\big(1+\log(d^2/|z|)\big),\qquad 0<|z|<d^2.
+\]
+For positive $z$ integrate $\min(d,z/u)$ over $0<u<d$ in each of two quadrants. Reflection gives the other sign. The linear term disappears in the second difference.
+
+Here are details for the uniform error in replacing the surface by its quadratic. These are useful even for a modulus so slow that a constant term in the density expansion might not exist. Use a smooth cutoff supported in a small fixed ball in $(u,v)$, equal to one on a smaller ball. For the quadratic, the difference between this cutoff and the square contributes $O(h^2)$ by regularity away from zero, including transverse intersections with the edges of the square near level zero. For the actual surface the contribution off the cutoff is also $O(h^2)$ by the lower gradient bound. Indeed on the relevant compact strip away from the saddle, a derivative is uniformly separated from zero on each of a bounded number of boxes of uniform size. Use a smooth partition supported inside enlarged boxes, taking height as one coordinate. The resulting area density has bounded first derivative, by differentiating the weight divided by the absolute value of that partial derivative. The boundary stays uniformly away from the strip by the gradient upper bound and the boundary value.
+
+Decompose the cutoff into dyadic annuli of scales $r$, using $\chi(w/r)-\chi(2w/r)$ for $w=(u,v)$, where $\chi$ equals one on the unit ball and vanishes outside the ball of radius two. At scale $r$ dilate position by $1/r$ and height relative to $s$ by $1/r^2$. Taylor's formula and concavity of $\sigma$ give an error at most $C\sigma(r)$ in $C^2$ from the product on the fixed annulus. Start with a sufficiently small outer scale. On this annulus the weighted sublevel functions of the two models differ by $O(\sigma(r))$ in supremum norm, and so do their second derivatives.
+
+For the first estimate, the two sublevels differ only in a strip of width $O(\sigma(r))$ in product height, with bounded density. For the second, cover the annulus with finitely many coordinate boxes where one product derivative is separated from zero. On a box using the second coordinate, for example, write $z=H(u,v)$, $v=V(u,z)$. The density integrates the local weight $b(u,V)$ divided by $|H_v(u,V)|$. Differentiating in $z$ applies $(1/H_v)\partial_v$ to this quotient. The inverses differ by $O(\sigma(r))$ where the weight is relevant. The first and second derivatives of $H$ there differ by $O(\sigma(r))$ from those of the product, whose derivatives are Lipschitz. This gives the claimed second derivative bound. The weights vanish in a fixed margin at each box edge, so extending the integrands by zero causes no boundary term. This argument needs no third derivatives of the hill.
+
+Returning to the original units gives an error per annulus of at most
+\[
+ C\sigma(r)\min(r^2,h^2/r^2).
+\]
+For $r\le\sqrt h$ sum the first bound using monotonicity. For $r\ge\sqrt h$ use $\sigma(r)\le(r/\sqrt h)\sigma(\sqrt h)$ in the second. Both geometric sums are $O(h\sigma(\sqrt h))$. The omitted centre has zero area and the exterior $O(h^2)$ is absorbed. This proves \eqref{eq:contrast}.
+\end{proof}
+
+\subsection{The price of hiding a small displacement}
+
+Let $r_\sigma(L)$ be the unique solution of $r^2\sigma(r)=L$ in $(0,1)$ and set
+$\Lambda(L)=\log(1/\sigma(r_\sigma(L)))$. This tends to infinity. The parameter $L$ is now a difference in pass heights. It is separate from the error $\delta$ in area.
+
+\begin{theorem}[Two sufficiently regular hills]\label{thm:morse}
+Suppose two members of this class fit one all-level report within error $\delta$. Their pass heights differ by at most
+\begin{equation}\label{eq:morse}
+ \left(\frac4{a_*}+o(1)\right)\frac{\delta}{\Lambda(\delta)} .
+\end{equation}
+This constant is attained for the class with saddle Hessian $\operatorname{diag}(1/2,-1/2)$ and sufficiently generous fixed bounds. Even a fixed report arising from one smooth terrain can attain it through a connected family with the same outlines and first contacts as in Section~\ref{sec:view}. For $\sigma(r)=r^\alpha$, $0<\alpha\le1$, the coefficient of $\delta/\log(1/\delta)$ is $4(2+\alpha)/(a_*\alpha)$. For the indicated Hessian and Lipschitz second derivatives it is $3\pi$.
+\end{theorem}
+
+\begin{proof}
+First $L$ tends uniformly to zero with $\delta$. Given a fixed putative separation $\ell>0$, the second surface has uniformly bounded area density near the first pass if $L\ge\ell$. This follows by the same regular boxes as above, since the $C^1$ bound excludes a disc of fixed radius about its own saddle from those levels. On the first surface the average density in a band of half-width $h$ at its pass grows uniformly at least as a positive multiple of $\log(1/h)$ by the Lipschitz gradient bound and a common testing radius. The latter follows from the height and boundary margins and the uniform gradient bound. Taking one fixed small $h$ and then $\delta$ small contradicts the possible $4\delta$ discrepancy between the two band masses.
+
+Write the pass heights as $s$ and $s+L$, $L>0$. Set $r=r_\sigma(L)$ and $h=r^2$. Evaluate both contrasts at $s$. For the first hill the product term is zero by oddness. For the second it is $a_g$ times
+\[
+ 2L\log(h/L)+(h+L)\log(1+L/h)-(h-L)\log(1-L/h)
+ \ \ge\ 2L\Lambda(L).
+\]
+The errors are $O(h\sigma(\sqrt h))=O(L)$. Each contrast has measurement error at most $4\delta$, so
+\begin{equation}\label{eq:price}
+ 8\delta\ge 2a_* L\Lambda(L)-O(L).
+\end{equation}
+Eventually $L\le\delta$ and $\Lambda(L)\ge\Lambda(\delta)$. This proves the upper bound.
+
+\paragraph{Attainment.}
+Start from the unmodified $g$ in the first paragraph of Section~\ref{sec:global}, with $s_0=1/2$ and a true quadratic saddle. Here $a_*=4/\pi$. For $-L/2\le \tau\le L/2$ add
+\[
+ \tau\,\psi(|z|^2/r^2)
+\]
+with a fixed smooth $\psi$ taking values in $[0,1]$, equal to one up to $1/4$ and zero from one onwards. The Hessian perturbation is $O(L/r^2)=O(\sigma(r))$ and its Lipschitz bound is $O(\sigma(r)/r)$. Taking the lesser of the two increment estimates gives the required modulus by concavity. On the transition annulus the gradient perturbation is $O(r\sigma(r))$, much smaller than the original gradient. Thus no critical point has been added, the Hessian at the saddle is unchanged and the axial signs persist. All the stated class controls hold with fixed constants. The pass is $s_0+\tau$.
+
+Compared to $g$, each sublevel area changes with the opposite sign to $\tau$, only near $s_0$. Its absolute change is at most
+\begin{equation}\label{eq:lift}
+ a_* |\tau|\Lambda(L)+O(L).
+\end{equation}
+Indeed on the support of the perturbation only a height interval of length $|\tau|$ in the original quadratic can change side. Enclose the transformed ball in a product square of side $C r$. Of all intervals with this length the one centred at zero has largest mass, by the decreasing logarithmic density on each side. The square formula gives \eqref{eq:lift} since $|\tau|\log(L/|\tau|)=O(L)$, with value zero at $\tau=0$.
+
+On the separate regular patch of \eqref{eq:spare} add to the cumulative area
+\[
+ (a_*/2)\,\tau\,\Lambda(L)\,\zeta(t),
+\]
+where $\zeta$ is a smooth cutoff supported in $V$, between zero and one and equal to one on a fixed neighbourhood of $s_0$. This is done by using the displayed function in place of $D_s$ in \eqref{eq:spare}. Its derivatives tend uniformly to zero at every fixed order. The correction halves the worst deviation in \eqref{eq:lift}. Throughout the family the report of $g$ is now accurate within
+\[
+ \delta_L=(a_*/4)L\Lambda(L)+O(L).
+\]
+The bump and the patch are in the hidden box of Section~\ref{sec:view}. This proves the leading cost for a prescribed displacement.
+
+For clarity on inversion, if $x\le y$ are small then
+\[
+ 0\le\Lambda(x)-\Lambda(y)
+ \le\log(y/x).
+\]
+This follows from $y/x=(r_\sigma(y)/r_\sigma(x))^2\sigma(r_\sigma(y))/\sigma(r_\sigma(x))$. For any fixed $0<c<4/a_*$ choose $L=c\delta/\Lambda(\delta)$. Then $\Lambda(L)=\Lambda(\delta)+O(\log\Lambda(\delta))$, so $\delta_L\le\delta$ eventually. Let $c$ tend to $4/a_*$. For powers of $r$ the formula for $\Lambda$ follows by direct substitution.
+\end{proof}

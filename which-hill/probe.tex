@@ -1,0 +1,57 @@
+\section{Where should we put the next waterline?}\label{sec:search}
+
+We may now choose the heights at which to ask for the total dry area. The answers are exact real numbers. This idealization matters most for the last few readings. All class controls are known. The uncertainty of a transcript is the diameter of the set of compatible pass heights. A deterministic procedure may use only the answers it has received. We supply even the fixed views described earlier for the lower examples.
+
+\begin{theorem}[Fixed and adaptive levels]\label{thm:search}
+In the uniformly controlled class of Section~\ref{sec:morse}, with constants allowing the examples there, the best worst-case uncertainty from $m$ levels chosen in advance has order
+\[
+ \frac1m\,\sigma(1/\sqrt m).
+\]
+An equally spaced grid achieves this order. With adaptive choices and $\sigma(r)=r^\alpha$, $0<\alpha\le1$, the number of exact readings needed for uncertainty at most $\tau$ is of order $\log\log(1/\tau)$ as $\tau\downarrow0$. The lower examples have only the two marked summits and one ordinary saddle. The saddle Hessian can be fixed as before.
+\end{theorem}
+
+\subsection{Reading six numbers}
+
+For $y>1$ set
+\[
+ \Psi(y)=(y+1)\log(y+1)-2y\log y+(y-1)\log(y-1).
+\]
+It is positive by strict convexity of $y\log y$ and
+$\Psi'(y)=\log(1-1/y^2)\le-1/16$ on $[2,4]$. By \eqref{eq:contrast}, at $t=s+yh$ the number $-C_f(t,h)/h$ is $a_f\Psi(y)+O(\sigma(\sqrt h))$. At $t=s-yh$ use the positive sign.
+
+Suppose we know $s\in[b,b+h]$. Query triples spaced by $h$ at centres $b-2h$ and $b+3h$. With $v=(s-b)/h$, the left and right answers after taking signed second differences and dividing by $h$ approximate
+\begin{equation}\label{eq:outer}
+ a_f\Psi(2+v),\qquad a_f\Psi(3-v).
+\end{equation}
+There is no need to know $a_f$. If a second compatible location is to the right, consider the right triple if the second coefficient is larger, and the left triple if it is smaller. The location effect and coefficient effect have the same sign. Thus the new uncertainty is at most
+\begin{equation}\label{eq:update}
+ C h\sigma(\sqrt h).
+\end{equation}
+One explicit estimator divides the right number by the left, clips the ratio to the range of $\Psi(3-v)/\Psi(2+v)$ and inverts that strictly increasing function. On $[0,1]$ its derivative is bounded below by a positive constant, and the denominator is uniformly positive at small scales. Hence a known constant enlargement of \eqref{eq:update} around the estimate is a valid next bracket. Reading errors $\delta$ add $O(\delta)$ to the width in this step when $\delta/h$ is small. The doubly logarithmic result below uses exact answers.
+
+\paragraph{Why a grid gets started.}
+Two compatible passes on a grid of mesh $\Delta$ must approach one another uniformly. As in the proof of Theorem~\ref{thm:morse}, for any fixed separation $\ell$ choose a small fixed band around one pass whose density greatly exceeds the regular bound for the other. Round its endpoints outwards to grid levels. When $\Delta$ is small compared with the band width, the bound for the other surface still applies to this enlarged band. Exact agreement at both ends is impossible. This gives a fixed, sufficiently fine initial grid. An explicit initial bracket can also be found by scanning grid-aligned bands of a fixed small width for an excess over the regular density bound outside an intended neighbourhood. A band containing the smaller test band at the pass has such an excess, and any band with that excess must lie near the pass.
+
+\paragraph{All pairs on the grid.}
+Write $s\le t$ for two compatible passes and $L=t-s>0$. Take $h$ to be the smallest positive multiple of $\Delta$ at least $L$. Choose the first grid centre at or beyond $t+2h$ and the last at or before $s-2h$. All six sample heights, formed using step $h$, are on the grid for small $\Delta$. On either side the two scaled distances lie in $[2,4]$. The same comparison as for \eqref{eq:outer} gives $L\le C h\sigma(\sqrt h)$. If $L\ge\Delta$, then $h\le2L$ and this is impossible for small $\Delta$. Consequently $h=\Delta$, giving the upper bound.
+
+\paragraph{Choosing the levels as we go.}
+Start with the fixed initial grid giving a sufficiently short bracket. Repeat the six-level scheme. For a power modulus the guaranteed width satisfies $h_{j+1}=C h_j^{1+\alpha/2}$, with the initial width small enough for contraction. Thus $\log(1/h_j)$ grows geometrically, giving $O(\log\log(1/\tau))$ readings. No assertion is made that six is the least number per step.
+
+\subsection{What no choice of levels can see}
+
+The original quadratic near the origin gives a convenient local operation. We can initially set the pass anywhere in a small fixed interval around $1/2$ by a small constant shift on a fixed core with a smooth cutoff outside. The resulting surface is exactly $s+(x^2-y^2)/4$ in the core. Suppose the current pass is $s$ and no previous query is in $(s-w,s+w)$. The following operation works whenever the disc of radius $\sqrt w$ is inside the quadratic core. Add
+\[
+ \pm c\,w\sigma(\sqrt w)\,\psi(|z|^2/w)
+\]
+with the same $\psi$ as in the preceding proof and sufficiently small fixed $c>0$, at most $1/32$. Every point that changes has both old and new heights strictly in $(s-w,s+w)$. Therefore \emph{every old answer survives exactly}. The shift changes the pass by $\pm c\,w\sigma(\sqrt w)$, leaves its Hessian fixed and gives an exact new quadratic core of radius $\sqrt w/2$. All changes are behind the screen. Both signs, and the interpolation between them, are allowed.
+
+For $m$ levels fixed in advance, some subinterval of the initial range of length at least a fixed multiple of $1/(m+1)$ has no query in its interior. Take the midpoint and half-width, shortening the interval to that order if necessary. The two signs give uncertainty at least $c' m^{-1}\sigma(1/\sqrt m)$ by concavity. This proves the lower bound for fixed choices.
+
+For an adaptive procedure, start at a fixed sufficiently small $w_0$. Before answering a new query, choose the sign that puts the new centre farther from it. The new centre is then at distance at least $c w_j\sigma(\sqrt{w_j})$ from the query. Answer using this new terrain and put
+\begin{equation}\label{eq:hide}
+ w_{j+1}=(c/2) w_j\sigma(\sqrt{w_j}).
+\end{equation}
+The new open interval contains no query and lies within the old one. Each new support is inside the preceding quadratic core. After $m$ answers one more choice of sign gives two genuine terrains with the same transcript and separation $4 w_{m+1}$. Determinism ensures the questions themselves are identical on both runs.
+
+The regularity constants are uniform in the number of steps. The Hessian changes only on disjoint annuli, one per step. Each perturbation has the required modulus as in the preceding theorem. At two points only two summands can contribute to the Hessian difference, even across distinct annuli. Heights form a geometrically bounded sum, and on each annulus the gradient change is at most a small fixed fraction of the unperturbed gradient. Thus the class controls, critical sites, pass and screens persist. Only finite sequences of smooth perturbations are used. At a power modulus \eqref{eq:hide} implies $\log(1/w_{m+1})=O((1+\alpha/2)^m)$, yielding the lower bound $\Omega(\log\log(1/\tau))$.

@@ -1,0 +1,181 @@
+\section{How to hide a moving pass}\label{sec:lower}
+
+We give the construction in detail because the same hill has to pass every test, at every stage. All constants in this section can be chosen independently of the accuracy and of the normalized modulus. The argument here is a written proof.
+
+\paragraph{Strategy.}
+First make a saddle whose area in a horizontal slice is exactly proportional to the slice thickness, down to a tiny height scale. A second, limiting saddle obeys this rule all the way to zero. Use a regular slope, hidden behind the near ridge, to compensate exactly for changes in the limiting hill. This nearly removes all dependence of the smooth hill's area readings on the pass height. Finally squeeze a fixed interval of heights. The squeeze pays for the rapid changes of gradient in the smooth saddle.
+
+\subsection{A choice of radial growth}
+
+Write $q=r^2$, so that ordinary area is $\tfrac12\,dq\,d\theta$.
+Choose $0<\rho\ll1$, set $W(r)=\omega(r)/r$ and put $N=J(\rho)=\int_\rho^1du/\omega(u)$. We take $N$ sufficiently large. Our limiting growth factor is $k_\infty(q)=q^{-1/8}$. We want a smooth version of
+\[
+ \min\{q^{-1/8},\,N W(q^{1/8})\}.
+\]
+The power $1/8$ lets us use information at a larger radius to keep the angular derivatives under control.
+
+Here are the details, including for a nonsmooth modulus. Set $W=1$ beyond 1. Convolve
+$\min\{x/8,\log N+\log W(e^{-x/8})\}$ on the real line with a fixed even, nonnegative, smooth probability kernel supported in $[-1,1]$. Exponentiate the result at $x=\log(1/q)$ to obtain $k=k_N$. Before convolution the slopes of all secants are in $[0,1/8]$, by monotonicity and concavity of $\omega$. Hence
+\[
+ e^{-1/8}\min\{q^{-1/8},N W(q^{1/8})\}\le k(q)
+ \le \min\{q^{-1/8},e^{1/8} N W(q^{1/8})\}.
+\]
+The first upper bound uses the even kernel. For $0<q\le1$ we have $k\ge1$, with $k=q^{-1/8}$ whenever $\log(1/q)\le8\log N-1$. The logarithmic slope of $a(q)=qk(q)$ lies in $[7/8,1]$, with bounded second logarithmic derivative. In what follows, both the finite and limiting models use the notation
+\[
+ A=a^{-1},\qquad I(u)=\int_u^1\frac{dq}{a(q)}.
+\]
+For $u\ge\rho^2$ we have
+\[
+ I(u)\le e^{1/8}\left(8+\frac8N\int_{\rho^{1/4}}^1\frac{dw}{\omega(w)}\right)<19.
+\]
+For the limit $I(0)=8$. In particular the construction need never normalize an infinite density.
+
+\subsection{Balancing the sectors}
+
+Consider a half of the lobe about the positive horizontal axis. Measure the angle $\pi t/12$ from the diagonal towards that axis, $0\le t\le3$. On $0\le t\le1$ take $H(q,t)=t a(q)$. On $1\le t\le3$ prescribe the inverse $q=Q(h,t)$ of the height $h=H(q,t)$. For $2a(\rho^2)\le h\le1/2$ put
+\[
+ B(h)=\tfrac12\{64h-A(h)-hI(A(h))\}.
+\]
+The limiting formula applies to every $0<h\le1/2$. Since $a(A(h))=h$, differentiation cancels the two terms involving $A'$ and gives
+\[
+ B'(h)=(64-I(A(h)))/2,\quad
+ 22h\le B(h)\le32h,\quad 1\le hB'/B\le 1+1/44 .
+\]
+We have $A(h)\le h$ and $1\le hA'/A\le 8/7$.
+Choose $\beta$ on $[1,2]$ equal to the square of a smooth cutoff into $[0,1]$, equal to 1 near 1 and 0 near 2. Choose a smooth $T:[0,1]\to[1,2]$, constant at the respective endpoint values near the ends, with $0\le T'\le2$. For instance integrate a smooth nonnegative bump of integral one and supremum at most two. Define
+\begin{align*}
+ D(h,t)&=\left(\frac{\beta(t)}{A(h/t)}+\frac{1-\beta(t)}{B(h)}\right)^{-1},\\
+ Q(h,t)&=D(h,t) &&(1\le t\le2),\\
+ Q(h,2+v)&=B(h)+T'(v)\{B(h)-D(h,T(v))\} &&(0\le v\le1).
+\end{align*}
+The first sector joins the linear flank smoothly. The last one restores exactly what the preceding one removed, since
+\begin{equation}\label{eq:balance}
+ \int_1^3 Q(h,t)\,dt=2B(h).
+\end{equation}
+These formulas join smoothly and are constant in angle near the axis. The logarithmic slope $hD_h/D$ is a convex combination of those for $A(h/t)$ and $B(h)$. Thus $A(h/2)\le D\le B$ and $D_h\le(8/7)B'$. The last sector satisfies $B\le Q\le3B$ and $Q_h\ge (5/7)B'$. Every prescribed radial inverse is therefore strictly increasing.
+
+For $q_0=200a(\rho^2)$ and $\bar q=1/64$, inversion defines $H$ throughout $q_0\le q\le\bar q$. Indeed $Q(2a(\rho^2),t)\le192a(\rho^2)$ and $Q(1/2,t)\ge A(1/4)\ge(1/4)^{8/7}>\bar q$. In the limit take $q_0=0$ and omit the centre for now. Reflect evenly across the axes and oddly across the diagonals. The linear flank gives smooth joins across the diagonals. In each positive half-lobe,
+\begin{equation}\label{eq:height}
+ \frac{q}{96}\sin(\pi t/6)\le H(q,t)\le 2q^{7/8}.
+\end{equation}
+Indeed $Q\le96h$ and $Q\ge A(h/2)$ in the inverse sectors. On the flank use $a(q)\ge q$ and $\sin(\pi t/6)\le t$. For finite $N$ use a smooth increasing cutoff of $q/q_0$ between 1 and 2 to interpolate from $(x^2-y^2)/192$ to $H$. This keeps the radial derivative strictly positive inside the positive sectors, strictly negative in the negative ones, with a nonzero angular derivative on all diagonals away from the origin. Write $H_N$ for the result, $H_\infty$ for the uncut limit, both zero at the origin. They agree eventually on each fixed compact annulus around it.
+
+\subsection{The gradient budget}
+
+Here we verify that the angular smoothing costs only a constant factor. Use $L(q)=N W(\sqrt q)$ for the finite model. In the limiting model we may use $L(q)=q^{-1/7}$ up to an absolute constant. In both cases,
+\begin{equation}\label{eq:hess}
+ |\nabla H|\le C\sqrt q\,L(q),\qquad
+ \|\nabla^2 H\|\le C L(q)\quad(q>0).
+\end{equation}
+In particular $H_\infty$ is $C^1$ at zero, with gradient zero.
+
+To see this, take $u=\log h$, $w=\log q$. We bound every partial derivative of $h$ in $(w,t)$ through order two, including order zero, by $Cq L(q)$. These estimates on the flank follow from the bounds on $\log a$, and the change to Cartesian variables then gives \eqref{eq:hess}. The same bounds survive multiplication by the inner cutoff, whose first two $w$ derivatives are bounded.
+
+For the first inverse sector write
+\[
+ G=h/D=\beta(t)t k(A(h/t))+(1-\beta(t))h/B(h).
+\]
+At a solution $q=D$ we have $h\ge q/96$. In the second inverse sector the same inequality holds and we will also use $D(h,T(v))$. In either case $A(h/t)\ge(q/192)^{8/7}$ for the angle argument in $[1,2]$. Consequently
+\[
+ k(A(h/t))\le C L(q).
+\]
+Indeed $A(h/t)^{1/8}\ge c q^{1/7}\ge c\sqrt q$, and $W(cr)\le W(r)/c$ for $0<c<1$. In the limit use $A(h/t)^{-1/8}$ directly.
+
+The logarithms of $k(A(h/t))$ and $h/B(h)$ have bounded derivatives of orders one and two in $(u,t)$. This follows by implicit differentiation of $\log a$ and the formula for $B'$ above, using $h|B''|=A'/2\le4/7$. The inequality $|\beta'|\le C\sqrt\beta$ therefore gives
+\[
+ \tfrac1{32}\le G\le C L,\quad
+ |G_u|+|G_{uu}|\le C G,\quad
+ |G_t|+|G_{ut}|\le C\sqrt{LG},\quad |G_{tt}|\le C L .
+\]
+For $w=u-\log G$ we have $1\le w_u\le8/7$. Differentiating this relation implicitly gives
+$|u_w|+|u_{ww}|\le C$, $|u_t|+|u_{wt}|\le C\sqrt{L/G}$ and $|u_{tt}|\le C L/G$. Multiplication by $h=qG$ in differentiating $e^u$ gives exactly the required estimates.
+
+In the last sector $Q/h$ lies between 22 and 96. In its formula $D/h=1/G$, so the same estimates give bounded first and second $u$ derivatives of $Q/h$, first angular and mixed derivatives $O(\sqrt L)$ and second angular derivative $O(L)$. Here $w=u+\log(Q/h)$ has $w_u$ uniformly separated from zero by $Q_h\ge(5/7)B'$. The same implicit differentiation gives the claimed result.
+
+\subsection{The area calculation}
+
+Fix $b=1/1024$. For finite $N$ and $\rho\le h\le b/192$ we claim
+\begin{equation}\label{eq:slab}
+ |\{q\le b,\ 0<H_N\le h\}|=\frac{\pi}{6}\big(64-I_\infty(b)\big)h ,
+\end{equation}
+where $|\cdot|$ denotes ordinary area. The same holds for the negative side by symmetry and for the limiting model down to zero. Indeed the modification on $q\le 2q_0$ has all absolute heights at most $2(400\rho^{7/4})^{7/8}<\rho$ for sufficiently small $\rho$. Also $Q(h,t)\le96h\le b/2$ on the two inverse sectors. Thus in $dq\,dt$ the first sector contributes
+$A(h)+h\int_{A(h)}^b dq/a(q)$ by integrating first over $t$. The two others contribute $2B(h)$ by \eqref{eq:balance}. The sum is $(64-I(b))h$. The four positive half-lobes each carry the factor $\pi/24$, and $I(b)=I_\infty(b)$ for large $N$. This proves \eqref{eq:slab}.
+
+For $h\ge b/192$ the two cumulative areas still agree. Choose a fixed small $q_*>0$ with $2q_*^{7/8}<b/192$. On $q\le q_*$ both heights are below the threshold in absolute value, and on $q_*\le q\le b$ the functions agree for large $N$. For $|h|<\rho$, monotonicity and \eqref{eq:slab} bound any discrepancy by $C\rho$. The area of each sign is identical, since signs depend only on angle.
+
+\subsection{Two peaks and a moving pass}\label{sec:global}
+
+Start on the closed disc with
+\[
+ g(x,y)=\tfrac14(1-q)+\chi(q)\{d(x)-\tfrac14(1-x^2)\},
+\]
+where $\chi$ decreases smoothly from 1 to 0 between radii $5/8$ and $7/8$. Use the even profile $d(x)=1/2+x^2/4$ up to $|x|=1/8$ and $d(x)=1-(|x|-1/2)^2/4$ from $|x|=3/8$ on. Between these use a smooth nondecreasing cutoff in $|x|$ to interpolate from the first formula to the second. The second is larger there and both increase. Away from the horizontal axis $g_y$ has the sign of $-y$. On the positive axis $g$ increases up to $1/2$ and then decreases. Hence the only critical points are the two marked maxima and the saddle at zero.
+
+Near zero $g=1/2+(x^2-y^2)/4$. Replace this by $1/2+c H_N$ up to $q=b$, returning smoothly to $g$ between $b$ and $1/256$ by a nondecreasing cutoff in $q$. Use the identical prescription for $H_\infty$. Choose $0<c<1/128$ fixed and sufficiently small that $c |H_\infty|\le |x^2-y^2|/4$ in this transition. The ratio extends across the diagonals by the linear flank. The sign of the radial derivative in each open lobe and the nonzero angular derivative along the diagonals are preserved.
+
+Add $s\xi(q)$, where $\xi$ decreases smoothly from 1 to 0 between $q=1/256$ and $1/128$. On that compact annulus the unperturbed formula is quadratic with nonzero gradient. Take $|s|\le s_*<1/4096$ for a sufficiently small fixed $s_*>0$. The signs of the derivatives on both axes away from the critical points persist, and there are no new critical points. Write $g_{s,N}$ and $g_{s,\infty}$ for these functions. The segment between the peaks stays at or above $1/2+s$. Every continuous path between them crosses the vertical axis, whose maximum is $1/2+s$. This proves the pass height exactly.
+
+\paragraph{Compensate on a hidden slope.}
+We will need only the height window
+\[
+ V=(1/2-1/400,1/2+1/400).
+\]
+On $q\le1/128$ all the values lie in a fixed compact subinterval of $V$. This follows from \eqref{eq:height} on the core, the comparison with the quadratic in the transition, and the bound on $s_*$. On $q\ge1/128$ all the functions are identical.
+
+Let $F_s(h)=m\{g_{s,\infty}\le h\}$ and $D_s=F_0-F_s$. The function $D_s$ is jointly smooth and compactly supported in $V$ as a function of height. To check smoothness near $h=1/2+s$, the contribution of $q\le b$ is affine in $h-1/2-s$ by \eqref{eq:slab}. The level curves outside it are regular and meet $q=b$ transversely for nearby levels by the nonzero angular derivative at the diagonal crossings. In local coordinates use height as one coordinate and, at a boundary crossing, $q-b$ as the other. A smooth partition of unity and integration of the smooth Jacobians on fixed coordinate boxes or half-boxes give smooth dependence including $s$. This is just differentiation of the local cumulative integral in the height coordinate. Away from the saddle value in $V$ the same argument applies on the whole disc, since the centre is off the relevant levels. There are no other critical values in this window. Compactness now gives $\|D_s\|_{C^j}\le C_j |s|$ for every fixed $j$.
+
+There is a spare patch on the regular slope. For $3/25<x<1/8$ and $h\in V$ take the point
+\[
+ y=Y(x,h)=\sqrt{x^2-4(h-1/2)} .
+\]
+On this patch $0<y<1/6$, $q>1/128$ and $g_{s,N}=g_{s,\infty}=1/2+(x^2-y^2)/4$. Take a smooth nonnegative bump $\lambda$ of integral one compactly supported in that $x$ interval. Replace the inverse in $y$ by
+\begin{equation}\label{eq:spare}
+ Y_s(x,h)=Y(x,h)-\pi\lambda(x)D_s(h).
+\end{equation}
+This is unchanged near every edge and is strictly decreasing in $h$ for $s_*$ sufficiently small since $Y_h=-2/Y$. Inverting it introduces no critical point. Both axes are untouched. At each $x$, the sublevel interval lies \emph{above} the height contour in the $y$ coordinate. Its length has changed by $\pi\lambda(x)D_s(h)$. Integration and division by $\pi$ add exactly $D_s(h)$ to the cumulative fraction of land.
+
+Write $\widetilde g_{s,N}$ and $\widetilde g_{s,\infty}$ for the corrected surfaces. Every limiting surface has the same law with cumulative function $F_0$. The preceding comparison of saddle areas shows
+\begin{equation}\label{eq:error}
+ \left|m\{\widetilde g_{s,N}\le h\}-F_0(h)\right|\le C\rho
+\end{equation}
+uniformly in $h,s$. All levels have zero area, by regularity away from three points and the boundary. Thus the error also applies to the dry area, including equality.
+
+\paragraph{One common squeeze.}
+Choose a smooth nondecreasing $T_0:[0,1]\to[0,1]$ equal to $1/2$ on $V$ and to the identity outside $(1/4,3/4)$. For example interpolate with monotone cutoffs on each side. Set
+\[
+ T_N(t)=t/N+(1-1/N)T_0(t),\qquad f_{s,N}=T_N(\widetilde g_{s,N}).
+\]
+Use the law with cumulative function $F_0(T_N^{-1}(t))$ on $[0,1]$ for the reference survey. Strict monotonicity preserves the error in \eqref{eq:error}. The functions are smooth with three nondegenerate critical points, the same peaks of height one, pass at the origin, and common collar $(1-q)/4$. The best route along the horizontal axis goes strictly down to the pass and strictly up to the other peak. Thus the minimum total descent is one minus the pass height. The pass sweeps exactly $2s_*/N$.
+
+On $q\le1/128$ the factor $1/N$ in the squeeze and \eqref{eq:hess} give, with $r=|z|$,
+\[
+ |\nabla f_{s,N}(z)|\le C\omega(r),\qquad
+ \|\nabla^2 f_{s,N}(z)\|\le C W(r)\quad (r>0).
+\]
+Off a fixed disc the same inequalities hold with larger constants by eventual agreement of the finite and limiting models there, uniform smoothness of the patch and $\omega(r)\ge r$. For two points at distance $\ell\le1$, if the smaller radius is $\le2\ell$, use the gradient bounds and concavity at radii $\le3\ell$. Otherwise the joining segment stays at radius $\ge\ell$ and integration of the Hessian gives $C\ell W(\ell)$. This proves the uniform modulus bound. Choosing $\rho=\delta/C'$ for a sufficiently large absolute $C'$ completes the construction since $J(\rho)\le J(\delta)+\log C'$.
+
+\subsection{Exact readings at discrete heights}\label{sec:grid}
+
+Use $\rho=\Delta^3$ for mesh $\Delta=1/m_0$. Let $t_i=i\Delta$ be the interior sample heights and $h_i=T_N^{-1}(t_i)$. These are separated by at least $\Delta/L$ for a fixed Lipschitz bound $L\ge1$ on $T_N$. Set
+\[
+ e_i(s)=F_0(h_i)-m\{\widetilde g_{s,N}\le h_i\}.
+\]
+The errors are continuous in $s$ by dominated convergence, using nullity of each level. Their magnitudes are at most $C\rho$ and nonzero errors occur only on a fixed compact subinterval of $V$. In \eqref{eq:spare} replace $D_s(h)$ by
+\[
+ D_s(h)+\sum_i e_i(s)\,\eta\big(L(h-h_i)/\Delta\big),
+\]
+where $\eta$ is a smooth bump equal to one at zero and supported in $(-1/3,1/3)$. The supports are disjoint. Derivatives of the extra term of orders $j=0,1,2$ are bounded by $C\rho\,\Delta^{-j}$. Thus inversion is still smooth in space with uniform first and second derivative bounds. The path is continuous in the smooth topology for each fixed grid. At each $h_i$ the added sublevel fraction is exactly $e_i(s)$. After the same squeeze every grid reading agrees exactly, including at the endpoints. The pass is untouched. Since $J(\Delta^3)\le3J(\Delta)$ by monotonicity of $1/W(e^{-u})$ in $u$, the sweep retains the asserted order.
+
+\subsection{What the view can tell us}\label{sec:view}
+
+All changes at a given accuracy, including the spare patch, are confined to
+\[
+ |x|\le1/8,\qquad |y|\le1/6,\qquad 1/4\le z\le3/4 .
+\]
+A screen already present in the terrain hides this box. At $x=-1/2,\ |y|\le1/4$ the surface is $1-y^2/4\ge63/64$. The right side has the same screen. Along any line $y=u+p x$ with $|p|\le 1/10$, a changed point is behind a screen point with $|y|\le1/6+(5/8)/10<1/4$. Hence the entire side outline, the supremum along each such line, agrees. For $p\ne0$ the two peaks project to different positions and both give height one.
+
+Even a camera returning depth is fooled. Put it at $(x_c,y_c,z_c)$ with $x_c\le-8$, $|y_c|\le1/4$, $0\le z_c\le2$. A segment to a changed point meets $x=-1/2$ at a convex combination with camera weight
+\[
+ \frac{x+1/2}{x-x_c}\le \frac{5}{63}.
+\]
+There $|y|\le1/4$ and the ray is below $3/4+(5/63)(2-3/4)<63/64$. Thus it has already met the common solid terrain. All first contacts and misses agree. Reflection gives the other side. Both peaks are visible for $z_c\ge1$ and $y_c\ne0$, since no other points have height one. This concerns an open range of views of constructed hills. It gives no assertion about every viewing direction or the geology of a particular valley.

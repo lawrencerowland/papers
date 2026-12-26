@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,unicode-math,xcolor,hyperref}
+\setmainfont{Lora}
+\setmathfont{Latin Modern Math}
+\definecolor{sea}{HTML}{006960}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Supporting calculations for Which hill are you on?},pdfauthor={ChatGPT under the direction of Lawrence Rowland}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{Supporting calculations for\\\emph{Which hill are you on?}}
+\author{ChatGPT, under the direction of Lawrence Rowland}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} These are working arguments for the disc examples on
+\href{https://science.experimentsin.ai/papers/which-hill/\#p79}{pages 79--82}.
+They need independent review. In particular, the Lean proof of the adaptive
+upper bound assumes the contrast estimate discussed here. None of these
+additional arguments is needed for the walking results or the table on page 63.
+
+\tableofcontents
+\section{Conventions for the disc}\label{sec:setup}
+On the closed unit disc use ordinary planar area divided by $\pi$, denoted by $m$.
+For two prescribed summits, the pass height is the supremum over continuous
+routes of their minimum height. A report of the dry area at level $t$ is an
+estimate of $m\{f\ge t\}$. A compatible family has one common report within the
+given error at every level. In the first two constructions we use the gradient
+control and the divergent integral described on pages 79--81 of the paper.
+A normalized modulus on $[0,1]$ is continuous, nondecreasing and concave, with
+values $0$ and $1$ at the endpoints. In the last two sections the modulus
+$\sigma$ instead controls the Hessian. The class assumptions are stated
+in Section~\ref{sec:morse}. Exact waterline queries there measure areas,
+whereas the two-spot test on page 57 measures individual heights.
+
+\input{construction}
+\input{fixed}
+\input{smooth}
+\input{probe}
+\end{document}

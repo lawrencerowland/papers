@@ -1,0 +1,25 @@
+
+\section{What if the original survey stays fixed?}\label{sec:fixed}
+
+The little-$o$ improvement for one report does not have a uniform rate of its own. We show this even if the report is the tail of one atomless law with full support. This is a written extension of the example.
+
+Fix any positive function $b_*(\delta)$ with $J(\delta)b_*(\delta)\to0$. We construct a single report and accuracies $\delta_n\downarrow0$ with sweeps whose lengths divided by $b_*(\delta_n)$ tend to infinity. Write $p(s)=1/2+s$ and $p_0=1/2$. On one side of $p_0$, inside that range, take consecutive intervals
+\[
+ E_n=[p_0+c_*2^{-n},\,p_0+2c_*2^{-n}]
+\]
+with small fixed $c_*>0$. Put $\rho_n=\delta_n/C'$ for a sufficiently large constant. Choose a decreasing sequence of accuracies so that
+\[
+ N_n=J(\rho_n)\ge2^{n^2},\qquad
+ N_n b_*(\delta_n)\le 2^{-2n}.
+\]
+This is possible since $J(\rho_n)\le J(\delta_n)+\log C'$. We may take $N_n$ increasing strictly.
+
+Choose one smooth, strictly increasing $T$ equal to the identity outside $(1/4,3/4)$, with $T(p_0)=1/2$, and derivative $1/N_n$ throughout the middle half of $E_n$. Here are construction details. Make the derivative constant on each middle half and join the neighbouring constants across each gap using a rescaled smooth nondecreasing step, flat at the ends. On the gap from $E_{n+1}$ to $E_n$, derivatives of order $j$ of this function are bounded by $C_j2^{nj}/N_n$. All jets vanish at $p_0$. Use a small positive multiple of $\exp(-1/(u-p_0)^2)$ on the other side near $p_0$. Join to positive smooth functions equal to one near $1/4$ and $3/4$, continuing by 1. The interval carrying the prescribed values can be made small, so by initially keeping the other integrals small and then adding nonnegative smooth bumps, each side has integral $1/2$. The derivative is positive except at $p_0$. Integrate it starting from zero.
+
+The fixed reference is the image under $T$ of the law with cumulative function $F_0$. This law has no atoms and gives positive mass to every open subinterval, by continuity and the full range of the limiting hill. Use the models with parameter $N_n$, restricting $s$ to the interval on which $p(s)$ runs through the middle half of $E_n$. To avoid additional critical points in the smooth hills use $T^{(n)}=(1-\sigma_n)T+\sigma_n\,\mathrm{id}$ with $0<\sigma_n\le 1/N_n$. Choose $\sigma_n$ so small that the two transformed reference laws have cumulative discrepancy at most $\rho_n$. This is possible by uniform continuity of $T^{-1}$ and $F_0$, since $\|T^{(n)}-T\|_\infty\le\sigma_n$. The total error is at most $\delta_n$, with the same fixed $C'$ chosen to absorb the preceding local error and this extra unit.
+
+To check the gradient budget when the squeezed interval is short, put $u=\widetilde g_{s,N_n}$. Near zero, the bound \eqref{eq:height} gives $|u-p(s)|\le Cq^{7/8}$. Since the second derivatives of $T^{(n)}$ are bounded independently of $n$,
+\[
+ (T^{(n)})'(u)\le 2/N_n+Cq^{7/8}.
+\]
+For the first term use \eqref{eq:hess} with $L=N_nW(\sqrt q)$, and for the second use $L=q^{-1/7}$. The term containing $(T^{(n)})''$ is bounded by the uniform gradient bound. This recovers precisely the same modulus estimate as before. The bump on the spare slope is unchanged and the screen argument still applies within each family. The sweep is at least $c_*2^{-n-1}/N_n$, which proves the assertion. The example uses a fixed report and a sequence of families, each connected. It does not produce a single family with varying pass and exactly fixed law.
