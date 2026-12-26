@@ -4,6 +4,12 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [Choice by rounding down](subgroup-rounding/)
+
+*Algebra and set theory* · **Mathematical note · Awaiting independent review** · If every subgroup of a free abelian group has a basis of its own, can we choose a member of each set in any family? Halving the coordinates of a double gives a finite answer in every set.
+
+[PDF](subgroup-rounding/paper.pdf) · [Markdown](subgroup-rounding/paper.md) · [Isabelle/ZF](subgroup-rounding/isabelle/) · [Verification](subgroup-rounding/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/subgroup-rounding/)
+
 ## [Six colours on the cubic grid](six-colours/)
 
 *Group actions and probability* · **Working paper · Awaiting independent review** · You see every step one person takes. Can you tell which of two rules moves everybody together? Both give exactly the same simple random walk. Only one action is extensively amenable.
@@ -122,6 +128,6 @@ Companion note on Science & Mathematics · [How much choice does an iteration ne
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Choice by rounding down*, *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.

@@ -1,0 +1,4 @@
+session Rounding_Choice = ZF +
+  options [document = false, quick_and_dirty = false, skip_proofs = false, record_theories = true]
+  theories
+    Audit_Abelian
