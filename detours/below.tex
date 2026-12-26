@@ -1,0 +1,157 @@
+\sectionpage{What if you count only wet ground?}{The band below the pass}\label{wet}
+
+Use $s=s_f$ and $\mu=\mu_f$. Write $A_-(h)=\mu([s-h,s))$. Land at the pass is excluded. \emph{Which hill are you on?} proves that a finite crossing is forced if
+\[
+  \int_{z<s}(s-z)^{-1/2}\,d\mu(z)<\infty.
+\]
+In particular it is enough that $\sum_{j\ge0}2^j A_-(4^{-j})$ converge.
+To see this, put heights with deficits between $4^{-j-1}$ and $4^{-j}$ in
+one bin. Their weight is at most $2^{j+1}$. Deficits above one cost at most
+the area of the map.
+
+\subhead{A sharp distinction}
+Consider the proposed test for all sufficiently small $h>0$,
+\[
+ A_-(h)\ \le\ C\,\frac{\sqrt h}{(1+\log(1/h))^\beta}.
+\]
+If $\beta>1$, the series converges by comparison with the $p$-series.
+The borderline $\beta=1$ allows a hill with \emph{no continuous
+crossing} at $s$. Consequently even $A_-(h)=O(h^\alpha)$ for every
+$\alpha<1/2$ together is insufficient. For the area test using \emph{both} sides of the pass, any positive power suffices (\pg{area}).
+
+\subhead{Why this can happen}
+Imagine a set of concentric ditches. Each has a dry way through,
+alternately on opposite sides of the hill. Almost all the ground around
+the ditches is just \emph{above} the pass. Each wet strip is exceptionally
+thin. The crucial trick is to vary its depth along the ditch so that a
+single band of heights samples very little of its length at once.
+
+\illustration{gaps}{Successive openings on opposite sides. Widths and heights are exaggerated.
+The limit circle is dry but the walker cannot reach it from the outside at exactly 400 m.}
+
+\status{Scope}{The counterexample that follows is a separate construction with two
+summits. It makes no claim to share the camera or survey record of the winding ridges.
+The demonstration is a written proof.}
+
+\sectionpage{Two summits and a circle}{Construction of the hill}
+
+Use coordinates on the open square obtained by putting
+$u(x)=x/(4-x^2)$ and taking polar coordinates $(r,\theta)$ of
+\[
+  \frac32\big(u(x)+u(y)+2/3,\ u(y)-u(x)\big).
+\]
+The map before passing to polar coordinates is a diffeomorphism onto the
+plane. It sends $P$ to the origin and $Q$ to $(2,0)$. On compact annuli
+both area and length change by bounded factors.
+
+Use the functions $E$ and $S$ defined earlier. For $r\le1$ put
+$f=400+400S(1-r)$. The inner summit has height 800 and the circle $r=1$
+has height 400. For $1<r\le2$ start with
+\[
+ f_0=400+(1-\lambda)E(r-1)+300\lambda S(r-1),\qquad
+ \lambda=S(10(r-1)-1).
+\]
+Both contributions being blended increase strictly and
+$300 S(v)\ge150 E(v)$ on $(0,1]$. Thus $f_0$ increases strictly to 700.
+For $r>2$ take $f_0=700\exp(-(r-2)E(r-2))$, strictly decreasing to
+zero. For all $r>1$ add
+\[
+ 50(1+\cos\theta)S(2r-3)(1-S(2r-4)).
+\]
+This term increases weakly up to $r=2$ and decreases weakly thereafter.
+It selects the only outer summit, $Q$, at 800. Beyond $r=5/2$ the
+height depends only on $r$. There is a single regular circle at height
+400 there, since $700\exp(-E(1/2)/2)>400$. Its contribution to $A_-(h)$
+is $O(h)$ by the mean value theorem.
+
+\subhead{Check the edges}
+The joins at 1 and 2, and the radial expression at the origin, are
+smooth by flatness of the step. In the original square all derivatives
+at the rim vanish. Indeed, each derivative of the coordinate map grows
+at most polynomially in $1+r$, since $u(x),u(y)=O(1+r)$. The outer
+radial tail and all its derivatives decay exponentially there. Extend
+by zero outside. All further changes are made in $1<r<1.1$.
+
+\sectionpage{How the openings alternate}{Crossing the ditches}
+
+Here $t=1/(r-1)$ and the unmodified height is $400+e^{-t}$. For each
+integer $n\ge 12$ work in $|t-n|<1/3$. Take a smooth $0\le\chi\le1$
+supported in $(-1/3,1/3)$, equal to one on $[-1/4,1/4]$. Such a cutoff
+is a product of two rescaled steps. Put $w=t-n$, $b(w)=(1-w^2)\chi(w)$,
+and $\phi=\theta-n\pi$ modulo $2\pi$. With $B=e^n$, define
+\[
+\begin{aligned}
+ v(\phi)&=\sqrt{\sin^2(\phi/2)+e^{-8B}},&
+ D(\phi)&=\exp[-\exp(B(1+v(\phi)))],\\
+ c(\phi)&=S(2(1+\cos\phi)),&
+ a(\phi)&=c(\phi)(1+D(\phi)).
+\end{aligned}
+\]
+Replace the height inside the strip by
+\[
+             400+e^{-t}\,[1-b(w)a(\phi)] .
+\]
+The strips are disjoint. At each fixed order the derivatives of $D$ are
+bounded by $C_k e^{C_k B}\exp[-\exp B]$. Indeed each differentiation costs
+a bounded number of factors of $B$, $1/v\le e^{4B}$ and
+$\exp(B(1+v))\le e^{3B}$. Consequently all derivatives of $a$ are bounded
+uniformly in $n$. Taking derivatives in $r$ costs powers of $t$, which
+$e^{-t}$ absorbs. The perturbation extends smoothly and flatly to the circle.
+
+Where $b>0$, the height increases strictly with $|\phi|$ from 0 to
+$\pi$, since $D$ decreases strictly and $c>0$ before $\pi$.
+At $\pi$ the unchanged height increases outwards. At $b=0$ the radial
+derivative is positive because $b'=0$. There are no new maxima. Points
+of the limiting circle have higher neighbours inside.
+
+At $t=n$, staying dry requires $|\phi|>2\pi/3$ because $c=1$ on the
+complement and $D>0$. The allowed arcs alternate between two separated
+sectors. Along a path starting outside, the first times reaching the
+successive circles increase to a limit. The corresponding positions cannot
+converge. Yet every lower floor works. Cross finitely many ditches at
+$\phi=\pi$, changing angle between strips, then follow a radius through
+the tail where all deficits tend uniformly to zero. The circle itself
+bounds the pass above. Hence $s=400$.
+
+\sectionpage{Count the ground just below 400 m}{The borderline estimate}
+
+Fix one strip and restrict to $a>1$. By symmetry take $0\le\phi\le\pi$.
+Write $q=1-1/a$, $U=\log(1/q)$ and $V=\exp(B(1+v))$. Then
+$0<q\le D=e^{-V}$. We claim, with an absolute constant,
+\[
+ \big|\{\phi:a>1,\ j\le U<j+1\}\big|\le \frac{C}{B j}
+       \qquad (j=1,2,\ldots).
+\]
+On $a>1$ we have $c>1/2$, so $\phi$ is bounded away from $\pi$
+uniformly. For $\phi\ge e^{-4B}$ this gives
+$v'=\sin(\phi)/(4v)\ge c_0>0$. Write $d=a-1\le D<1/e$. Then
+\[
+ U'=\frac{-a'}{a d}\ge\frac{B v' V D}{(1+D)d}
+             \ge \frac{B v'}{4}\, U .
+\]
+The last step uses that $x\log(1/x)$ increases up to $1/e$, so
+$V D\ge d\log(1/d)$, and $U\le 2\log(1/d)$. Integrate on the interval
+in question. On the remaining arc of length $e^{-4B}$, $c=1$ and
+$U=V+\log(1+D)\le e^{2B}$. Its entire length meets the same bound.
+
+\subhead{Integrate the widths}
+Within this strip wet ground requires $w^2<q$, so $|w|<1/4$ and $\chi=1$. The deficit
+is $e^{-n-w}a(q-w^2)$. Put $\ell=\log(1/h)$ and $m=\ell-n$. By
+subtracting square roots, the length in $w$ with deficit in $(0,h]$ is at most
+\[
+ C\min\{\sqrt q,e^n h/\sqrt q\}
+       = C e^{n/2}\sqrt h\, e^{-|U-m|/2}.
+\]
+The angular claim bounds the integral of the last exponential by
+$C/[B(1+\max(m,0))]$. Indeed sum $e^{-|j-m|/2}/j$ over $j\ge1$.
+For $m>2$, split at $m/2$ and bound the lower part by
+$e^{-m/4}(1+\log m)$ and the upper by a geometric sum times $2/m$.
+For $m\le2$ use a constant.
+
+The area factor is $O(n^{-2})$ since $|dr|=t^{-2}|dw|$.
+Using $(1+\ell)/(1+\max(m,0))\le n+1$ for $\ell\ge0$, summation gives
+\[
+ A_-(h)\le O(h)+
+  \frac{C\sqrt h}{1+\ell}\sum_{n\ge12}\frac{n+1}{n^2}e^{-n/2}.
+\]
+This proves the claimed borderline example.

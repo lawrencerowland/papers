@@ -1,0 +1,516 @@
+\newcommand{\Dips}{L^{\downarrow}}
+\sectionpage{The price of climbing back up}{Every dip}\label{walkbill}
+\lead{I can tell you every shortest distance for the walk that keeps its feet dry. What happens to the distance if you count every metre of climbing instead?}
+
+\illustration{bills}{Heights in metres. Both walks start and end at 800 m. The one that stays higher descends further. The half-metre difference is too small to see at this scale.}
+
+For a continuous walk $\gamma$ write $h=f\circ\gamma$. Count all the drops by
+\[
+ V^-(h)=\sup_{u_0<\cdots<u_n}
+       \sum_{i=0}^{n-1}\max\{h(u_i)-h(u_{i+1}),0\},
+\]
+taking all finite partitions from start to finish. This includes every descent, however small. Since the summits have equal heights, on each partition the upward sum equals the downward sum. Both suprema are half the total variation, possibly infinite.
+
+On A, $200+110=310$. On B, $800-499.5=300.5$. For a 500 m pass with one extra metre to spend, A passes the floor test and fails the 301 m bill. B passes both. In this example the runner may choose only between these two walks.
+
+\subhead{Ask for the shortest trip under that bill}
+Use the square, ruler, clock and two summits from \pg{rules}. The infimum possible descent is $800-s_f$ by the earlier \href{https://science.experimentsin.ai/papers/which-hill/}{\emph{Which hill are you on?}} For $\delta>0$, define
+\[
+ \Dips_f(\delta)=\inf\{d:\text{a trip of duration }d
+             \text{ has }V^-(f\circ\gamma)\le 800-s_f+\delta\}.
+\]
+There is no floor condition here. A partition through any one point forces the height there to be at least $s_f-\delta$. Hence $L_f(\delta)\le\Dips_f(\delta)$.
+
+\checked{\code{Descent.Check.sample} tests the original partition definition on three profiles. \code{count\_drops} proves the inequality and existence of a minimiser for every positive allowance. Waiting does not affect the bill.}
+
+\sectionpage{The distance table can be identical}{Every dip}\label{billmain}\cut
+\lead{One hill has a finite walk with the best possible bill. The other can make you run as far as you like just to get close to it.}
+
+\subhead{G1\enspace The speed limit}
+For each smooth hill and every $p>0$,
+\[
+            \lim_{\delta\downarrow0}\delta^p\Dips_f(\delta)=0 .
+\]
+The proof is on \pg{account}–\pageref{allowance}. The estimate still leaves room for a remarkable disparity between hills.
+
+\subhead{G2\enspace What can be hidden}
+Fix one smooth hill $f$ with the survey record of \pg{survey}, pass 400 m, and one trip $T$ of duration $d\le267$ km at unit speed or slower. It spends exactly 400 m of descent on $f$. These choices can be made \emph{before} you give me a rate $R$.
+
+Take any real function $R$ with $\delta^p R(\delta)\to0$ for all $p>0$. For example, $R(\delta)=\exp\sqrt{\log(1/\delta)}$ near zero. I can make a second smooth hill $g$ with the same summits, the same pass, height distribution, column distributions, exterior silhouettes and the stated first contacts. Further,
+\[
+      \boxed{\quad C_f(a,l)\ \Longleftrightarrow\ C_g(a,l)
+                   \quad\text{for every floor }a\text{ and distance }l.\quad}
+\]
+This includes exactly 400 m. Even $T$ itself stays dry at that level on $g$. Yet no continuous walk on $g$ spends only 400 m of descent, even if we allow infinite length. With positive allowances the two distances satisfy
+\[
+ \Dips_f(\delta)\le d,\qquad
+ \frac{\Dips_g(\delta)}{1+|R(\delta)|}\longrightarrow+\infty .
+\]
+One fixed $g$ works throughout the limit. We can choose it arbitrarily close to $f$ through any fixed finite number of derivatives (\pg{probebill}).
+
+\subhead{What the table leaves out}
+It answers whether \emph{some} walk fits each pair of limits. It does not give the height profile along any individual walk. G2 uses the sum of horizontal changes. G3 on \pg{shoulder} gives identical routes with a different order of choices. Growth orders and the failure at equality survive with ordinary straight-line map distance.
+
+\checked{\code{dip\_rate}, \code{both\_rates} and \code{same\_walks}. The number 267 is a convenient upper bound on one constructed walk. It is neither a shortest distance nor an estimate of a race leg. The only local maxima are the two summits.}
+
+\sectionpage{Keeping an account along the walk}{The upper bound for every dip}\label{account}
+\lead{Two facts let us shorten a trip. We can keep track of its spending at every instant, and a monotone shortcut never costs extra descent.}
+
+\subhead{A running total}
+A height record $h$ on $[0,d]$ costs at most $b$ if and only if there is a nondecreasing account $w$, taking values in $[0,b]$, such that
+\[
+              h(u)-h(v)\le w(v)-w(u) \qquad (u\le v).
+\]
+Sum over a partition for one direction. For the other, take $w(v)$ to be the supremum of downward sums ending at $v$. Each is at most $b$, since one can append the rest of the walk. Appending $v$ to partitions ending at $u$ proves the inequality. No differentiability of the walk is used.
+
+\subhead{A shortest trip exists}
+Fix a continuous height field and one feasible bill $b$. Extend the walker and its account constantly outside the trip interval. Record the walker at every real time in the compact square and the account in $[0,b]$. The possible records form a compact product before we impose conditions.
+
+The start, the speed bound, the account inequalities and
+\[
+                \|\gamma(t)-Q\|_1\le |t-d|\qquad(t\in\R)
+\]
+are closed conditions on the records together with $d\ge0$. The last forces arrival at $d$. Projection along a compact factor is closed, so the set of feasible durations is closed. Its nonnegative infimum is feasible. For the hills here, every strictly positive allowance has a finite trip by the earlier strict-budget result and a change of clock.
+
+\subhead{A shortcut rule}
+A segment from height $a$ to height $c$ costs at least $(a-c)_+$. If the height along the straight chord is monotone, that chord costs exactly $(a-c)_+$. The square is convex. Replace the old segment, then join the three accounts by adding their end values. On a shortest trip such a replacement cannot strictly reduce distance.
+
+\checked{\code{Expense}, \code{ExpenseLimit}, \code{ExpenseJoin}, \code{ExpenseChord}, \code{Reclock} and \code{DescentWalk}. With the same endpoints, running a trip on another nondecreasing clock cannot increase its bill.}
+
+\sectionpage{Tilt the hill by a tiny amount}{The upper bound for every dip}\label{billtilt}\cut
+\lead{Counting crossings of a fixed height no longer does the job. A cut might stay dry yet contain an expensive dip. Count contacts with a fixed \emph{slope} instead.}
+
+Use the auxiliary height
+\[
+                 g_t(x,y)=f(x,y)-t(x+y),\qquad |t|\le\eta .
+\]
+On a trip of length at most $r$ the change of bill in either direction is at most $\eta r$. Indeed the sum of the absolute changes of $x+y$ is at most $r$. The tilt is a tool for finding a route. It need not preserve the summits or any survey.
+
+\subhead{The obstruction on a cut}
+Fix $t$ and any feasible bill for $g_t$. Choose a shortest trip. As on \pg{upper}, take one visit to a vertical cut from each partition step straddling it. Between two such visits the trip leaves the cut. A straight chord along it would strictly save horizontal travel and would use no more vertical travel. Thus its height cannot be monotone, by \pg{account}.
+
+The visits are distinct. On the chord, the continuous function $y\mapsto g_t(x,y)$ cannot be injective, since a continuous injection on an interval is strictly monotone. Rolle between equal values gives a point strictly inside the chord with
+\[
+                           \partial_y f(x,y)=t .
+\]
+Sort the visits by position. There is one such mark in each gap. Horizontal cuts work with $\partial_x f$.
+
+\subhead{One slope controls every bill}
+Use the counting argument of \pg{charge} with these two derivatives as the fields. Let $\nu$ be the sum of their two distributions under area, of mass $32$. Choose $0<\alpha\le1/2$, $k\alpha\ge2$ and $M>0$ bounding their pure $k$th derivatives. At a given $t$ every shortest duration is at most
+\[
+              k\Big(8+2\int P_k(t,z)\dd\nu(z)\Big).
+\]
+Average over $-\eta<t<0$ as on \pg{average}. For $u>\eta$, $\nu([-u,u])\le(32/\eta^\alpha)u^\alpha$. Some $t$ works simultaneously for every feasible bill with bound
+\[
+       k\big[8+12(32/\eta^\alpha)(M4^k)^\alpha\big]+1
+            \le H(\eta):=C\eta^{-\alpha} \quad(0<\eta\le1).
+\]
+
+\checked{\code{Tilt}, \code{ExpenseCount} and \code{TiltScan}. The average controls a single measurable upper bound depending on $t$. No choice of a measurable family of shortest walks is required.}
+
+\sectionpage{Get rid of the original distance}{The upper bound for every dip}\label{allowance}
+\lead{A long walk makes even a slight tilt expensive. Start with a tilt so small that its cost is harmless. Then work back in steps.}
+
+Take any trip of duration $r$ and bill at most $b$ on $f$. At tilt scale $\eta$ choose the slope from \pg{billtilt}. The trip costs at most $b+\eta r$ on the auxiliary hill. Minimise distance there under that bill and return to $f$. This produces a trip with
+\[
+       \text{duration}\le H(\eta),\qquad
+       \text{bill}\le b+\eta\big(r+H(\eta)\big).
+\]
+The occurrence of $r$ on the right seems to defeat a uniform conclusion.
+
+\subhead{A geometric sequence of tilts}
+Since $\alpha\le1/2$, $H(\eta/4)\le2H(\eta)$. If $r\le H(\eta/4^n)$ we claim that some trip has duration at most $H(\eta)$ and bill at most
+\[
+                          b+6\eta H(\eta).
+\]
+For $n=0$ keep the trip. For $n+1$, use the induction hypothesis with $\eta/4$. The first shortening costs at most $6(\eta/4)H(\eta/4)\le3\eta H(\eta)$. Its duration is at most $2H(\eta)$. The displayed transfer at scale $\eta$ costs at most another $3\eta H(\eta)$. This proves the claim. Every finite $r$ fits for some $n$.
+
+\subhead{Choose the scale}
+Given $p>0$, take $0<2\alpha<\min(p,1)$ and $\eta=\delta^2$. The additional cost is at most $6C\delta^{2-2\alpha}$, eventually at most $\delta/2$. Start with a finite trip spending at most $800-s_f+\delta/2$. We obtain
+\[
+        0\le\delta^p\Dips_f(\delta)
+                     \le C\delta^{p-2\alpha}\ \longrightarrow\ 0 .
+\]
+Even the shortening step itself is uniform in $b$ and $r$ for any fixed smooth field on the square. It uses the summit assumptions only to supply the starting trip at the specified bill.
+
+\subhead{How old is this question?}
+M. de Berg and M. van Kreveld, \href{https://doi.org/10.1007/PL00009159}{\emph{Trekking in the Alps without freezing or getting tired}}, Algorithmica \textbf{18} (1997), 306–323, compute minimum total ascent or descent on polyhedral terrain. For a related minimum of total variation along paths in an image, see \href{https://www.cs.technion.ac.il/wp-content/ron-kimmel/papers/Conference/DubrovinaHershkovitzKimmel_ICIP2014.pdf}{\emph{Image editing using level set trees}} (ICIP 2014), equation (1). The question here is how much map distance it takes to \emph{approach} the minimum on a fixed smooth hill.
+
+\checked{\code{shorten\_all} and \code{dip\_rate}. By $L_f\le\Dips_f$, the earlier examples already rule out a universal subpower bound. The next construction keeps $L_f$ bounded, indeed identical on two hills.}
+
+\sectionpage{A straight way through the bends}{Hiding the climb}\label{billridge}\cut
+\lead{Before, a bend pushed the runner right off the straight line. Now we let the two sides just overlap. The line stays open. From time to time it runs over the crest and down the other side.}
+
+\illustration{swings}{Three waves in the central half of a strip. Below, the straight walk keeps dipping and the crest climbs steadily. The graph shows the limiting shape after dividing excess height by $300e^{1-n}$, with $n$ the strip number. The troughs are positive.}
+
+\subhead{Change one number}
+Keep (4), (5) and the common screen (6) from \pg{terrain}–\pageref{survey}. Replace $1/8$ in the centre formula by
+\[
+             A=251/4096,\qquad \text{just below }1/16=256/4096.
+\]
+Smoothness, the two summits, the 400 m pass and all the survey equalities follow as before. In the core, physical coordinates are $(y,x)$ with $x$ transverse. For $0\le y\le1/128$ and $|x|\le3/16$ the height is simply
+\[
+       F(y)+B(y)W(x-c(y)),\qquad |c(y)|\le A .
+\]
+Here $F=400-400S(y/2)$ and $B=400S(y/2)+300S(4y)+100S(y)$.
+
+Throughout these rows $x=0$ is dry at 400. Indeed $1-256A^2\ge2y$, so $W(-c)\ge S(2y)$. For $0<y\le1/128$, $S(y/2)\le S(y)S(2y)$ and $B\ge400S(y)$, enough to pay the deficit in $F$. For the step inequality use $e^{-1/u}\le S(u)\le e^{2-1/u}$ for $0<u\le1/2$.
+
+\checked{\code{DipRidge}, \code{DipCorridor} and \code{DipStrip}. The diagram uses $q=1/(4y)=n+\theta$, with $\theta$ decreasing from $3/4$ to $1/4$. The normalised limit on the crest is $e^{-\theta}$ and on the axis it is $e^{-\theta}W(c)$.}
+
+\sectionpage{Why a small cut costs descent}{Hiding the climb}\label{billdrop}\cut
+\lead{On the straight crossing you have already spent 400 m getting to the pass. Each little dip on the way up now comes out of the extra allowance.}
+
+Fix strip $n\ge32$, with $q=1/(4y)=n+\theta$, $0\le\theta\le1$. Suppose $m=N_n\ge1$. As in \pg{gates}, use the $m+1$ rows
+\[
+        q_i=n+\tfrac14+\frac{i+1/2}{4m},\qquad 0\le i\le m .
+\]
+There $c=(-1)^i A$. On the journey from $P$ to $Q$ select visits in ascending $y$, hence descending $i$. Continuity gives them in order, regardless of backtracking. Use the first coordinate after applying (6) to read $y$ anywhere on the map.
+
+\subhead{Assume two successive visits take less than $1/2048$ km}
+A bill at most $400+\delta$ forces height at least $400-\delta$. Take $0\le\delta\le e^{-16n}$. Through this strip $400S(y/2)\ge400e^{-8q}>\delta$. A dry visit therefore needs the bump. It has $|x-c|<256/4096$ and lies in the untwisted core. This follows first in the original coordinates, then in the physical ones by (6).
+
+The opposite centres are $\pm251/4096$. At one visit $x>-5/4096$, at the other $x<5/4096$. The assumed length leaves less than $2/4096$ for lateral movement, so at both visits $|x|\le7/4096$. Between them some row has $c=0$. At a visit there $|x|\le9/4096$.
+
+\subhead{Compare heights, in time order}
+Write $q_*$ for the middle row and $q_+$ for the later extreme. There
+\[
+ \begin{aligned}
+ h_* &\ge400+100e^{-q_*},\\
+ h_+ &\le400+800e^{-6-q_+}.
+ \end{aligned}
+\]
+The estimates are proved on \pg{billgap}. Since $q_*\le n+1$ and $q_+\ge n$, we have $h_*-h_+>\delta$. Before reaching the middle, the walker crossed $y=0$ at height at most 400. The account therefore exceeds $400+\delta$, a contradiction.
+
+\checked{\code{DipLevels}, \code{DipTurns} and \code{DipSequence}. A single partition can include the bar, the middle and the later visit. There is no assumption about where a shortest walk turns.}
+
+\sectionpage{Make the discrepancy as large as desired}{Hiding the climb}\label{billgap}\cut
+\subhead{Check the two estimates}
+For the rows in question,
+\[
+  300S(4y)\le B(y)\le800S(4y),\qquad 400S(y/2)\le 50e^{-q}.
+\]
+Use monotonicity and $400e^{2-8q}\le50e^{-q}$ for $q\ge32$. At the intermediate row $1-256x^2\ge1/2$, so $W(x)\ge1/2$. The extra height is at least $(150-50)e^{-q_*}$. At the later extreme $|x-c|\ge61/1024$, so $1-256(x-c)^2\le1/10$ and $W(x-c)\le e^{-8}$. Now $B\le800e^{2-q_+}$ gives the second estimate. The difference exceeds $e^{-16n}$ since $800e^{-5}+1<100$.
+
+\subhead{Choose the number of bends}
+Summing the $m$ disjoint trips between visits on \pg{billdrop} gives
+\[
+                \Dips_g(\delta)\ge N_n/2048
+                  \qquad(0<\delta\le e^{-16n}) .
+\]
+Start with one reference sequence $N^0_{32}=1$, all other entries zero. For each integer $k\ge0$ let $G_k$ copy it for $n<\max(2049,k)$. Thereafter use
+\[
+ \begin{split}
+ M_n&=\sup\{|R(u)|: e^{-16(n+1)}\le u\le e^{-16n}\},\\
+ N_n&=\lfloor n(1+M_n)\rfloor+1 .
+ \end{split}
+\]
+Set $M_n=0$ on any unbounded early window. For each $b>0$, eventually $|R(u)|\le u^{-b}$ throughout the window. Thus $M_n\le e^{16b(n+1)}$ eventually. Taking $b$ arbitrarily small proves subexponential growth, as required on \pg{smooth}.
+
+For fixed $k$ and sufficiently small $\delta$, choose its window $n$. The lower bound gives
+\[
+       \frac{\Dips_{G_k}(\delta)}{1+|R(\delta)|}>
+                  \frac{n}{2048}\longrightarrow\infty .
+\]
+This is a limit throughout the positive allowances, even if $R$ is irregular. The choice of 2049 makes space for the two common bends used below. These are mathematical scales, far beyond surveying precision.
+
+\checked{\code{Schedule}, \code{DipSequence} and \code{DipPair}. In Lean the real supremum of an unbounded set is zero. Only bounded late windows enter the estimate.}
+
+\sectionpage{Who can finish on 400 metres?}{Hiding the climb}\label{billroute}
+\lead{We still owe the reader a specific walk and a proof that no infinitely long walk can evade the extra charge on the other hill.}
+
+\subhead{Walk the reference ridge}
+In the coordinates of (4) follow $(\ell(y),y)$ up to $y=0$ and $(c(y),y)$ from there to $y=1$ on the reference. Apply the coordinate exchange and inverse of (6) to put the path on the map. It is continuous, since near zero this particular centre is identically zero. Its height is the row maximum, decreasing from 800 to 400 and then increasing to 800. The bill is 400.
+
+On every $G_k$ the same path lies at the same heights except possibly in $0<y\le1/8192$. There it travels along $x=0$, which stays dry at 400 by \pg{billridge}. The path was chosen once for all rates $R$.
+
+\subhead{A generous distance bound}
+Without the oscillation both original coordinates are nondecreasing, with total change 4 km. Squared radius first decreases and then increases, so the angle in (6) has variation at most $8\pi$. A bound for distance after rotation is twice the original length plus eight times the angle variation. This follows by adding and subtracting the first rotated point at the second angle and bounding the changes in sine and cosine by the angle change. Thus $8+64\pi\le264$ suffices.
+
+The one active strip is untwisted. Its additional variation is at most $4\pi A\cdot3\le3$, since the three factors of $\psi$ in (5) each have magnitude and variation at most one on $[0,1]$. This proves the $267$ bound.
+
+\subhead{Why even continuity cannot save the bill}
+On a $G_k$ suppose a walk costs at most 400. At the last visit to $y=0$ all 400 m have been spent, so the height must be nondecreasing thereafter. In the original coordinates choose a short time interval after that visit in which $x$ stays within $1/4096$ of its initial value. It reaches some positive row. Inside this interval lie visits to two opposite extremes of a sufficiently late strip. The lateral range is below $2/4096$. The argument of \pg{billdrop} forces a further drop, a contradiction.
+
+\checked{\code{DipReference}, \code{DipFootpath}, \code{DipRuler}, \code{DipRunner} and \code{DipContinuous}. The final argument only invokes continuity, with no speed bound.}
+
+\sectionpage{Why two bends keep the table fixed}{Matching every dry distance}\label{turnbill}\cut
+\lead{The last task is the most delicate. We must match dry walks even if they can cut a corner away from the centre. Knowing that one route stays open is insufficient.}
+
+\subhead{The easy floors}
+Take the reference and any $G_k$. They share strip 32, including its two opposite extremes. Put
+\[
+ h=1/8192,\qquad m=79/65536,\qquad
+ K=\{(y,x):0\le y\le h,\ |x|\le3/16\}.
+\]
+All changes lie inside $K$, strictly below the row $h$, since the plans agree through strip 2048. In $K$ all heights are at least $400-\delta_0$, where $\delta_0=400S(h/2)>0$. The dry sets therefore agree for floors at or below $400-\delta_0$. Neither hill can be crossed above 400.
+
+\subhead{A shared passage through the changes}
+It remains to consider $400-\delta$ with $0\le\delta<\delta_0$. In $K$ every point with $|x|\le m$ stays at or above 400 on both hills. Indeed
+\[
+         A+m=\frac{4095}{65536},\qquad
+         1-256(A+m)^2\ge2h .
+\]
+Apply the step estimate on \pg{billridge}. In the entire core rectangle up to $y=1/128$, a dry point can slide along its row towards $x=0$ without getting wet. Both ends of the slide are dry, and the bump on each row has interval superlevel sets.
+
+\subhead{The bends force the walker into range}
+On each row $h\le y\le1/128$, the background alone is too low, so any dry visit must be in the core. At the two marked extremes of strip 32, $1/160\le y\le1/128$. A dry visit there needs
+\[
+                              |x-c(y)|<A+m .
+\]
+Otherwise the bump is at most $S(y/8)$ since $1-256(A+m)^2\le y/8$. Here $B\le400$, $S(y/8)\le S(y/2)/2$, and $\delta<\delta_0\le200S(y/2)$. These inequalities put the height strictly below the floor. Hence one shared bend forces $x>-m$, the other $x<m$. By continuity there is a visit with $|x|\le m$.
+
+\checked{\code{DipAnchors}, \code{DipStrip} and \code{DipClosest}. The two bounds on the same number $1-256(A+m)^2$ are used in different rows. The step bounds follow from the elementary exponentials on \pg{billridge}.}
+
+\sectionpage{Match an arbitrary walk, both ways}{Matching every dry distance}\label{reroute}\cut
+\illustration{passage}{A schematic map with distance along the rows shown vertically. The original crosses both narrow openings. The replacement uses its closest approach $z$ to the axis. The two end slides together cost no more than the original lateral travel.}
+
+\subhead{1\enspace Take a piece out}
+Let any trip on one hill meet the floor in question. For the row coordinate $Y$ use the first coordinate after applying (6). It runs from $-1$ to $1$, and is the first physical coordinate in the core. The trip must enter $K$, since a visit to $Y=h$ must be in the core. Take its first entry time $s$ and its last visit time $t$ to $Y=1/128$. Keep the parts before $s$ and after $t$. Their heights agree on both hills, including the endpoints by continuity. Between $s$ and $t$ both common bends must be visited.
+
+\subhead{2\enspace Replace it}
+Write $x_u$ for the second physical coordinate at time $u$. Choose $r\in[s,t]$ minimising $|x_u|$ and put $z=x_r$. We know $|z|\le m$. Moreover $z$ lies between zero and every $x_u$ in the interval, since a change of sign would force a zero.
+
+Slide from $x_s$ to $z$, go straight at $z$ to row $1/128$, and slide to $x_t$. Both end slides are dry by \pg{turnbill}. The straight part is dry up to $h$ by the shared passage. Above $h$ each row has a dry visit on the old trip, at a point unchanged on the second hill. Project that visit towards zero as far as $z$.
+
+\subhead{3\enspace Keep the same distance budget}
+Write $y_s,y_t$ for the physical first coordinates at the ends. By the two speed bounds split at $r$, the replacement costs
+\[
+               |x_s-z|+(y_t-y_s)+|z-x_t|\le t-s .
+\]
+Any saved time can be spent waiting. Interchange the hills to prove the converse. This proves the table equality on \pg{billmain}, even at the pass.
+
+\checked{\code{DipEnds}, \code{DipChannel}, \code{DipReroute} and \code{DipPair}. This is where the chosen map ruler matters. Here only the distances are matched. See \pg{shoulder} for the whole lower map.}
+
+\sectionpage{Can a survey spot the extra climb?}{Measuring every dip}\label{probebill}\cut
+\lead{Give the surveyor the complete table, plus the route $T$ and the assurance that it stays dry at 400 m. Ask whether any walk can keep the total descent to 400 m.}
+
+\subhead{What else can be identical?}
+Fix $R$ and use the very same sequence $G_k$ as on \pg{billgap}. Differences are confined, for $k\ge2049$, to physical first coordinates in $(0,1/(4k)]$. Every fixed north–south line eventually agrees exactly, with all derivatives. This includes the line at zero by continuity of each derivative from the left.
+
+There is more. Compare with the fixed smooth hill made using the new plan at \emph{every} strip. On the changed side, up to $1/(4k)$, $G_k$ equals that hill. On the other side it equals $f$. Derivatives agree at the join by continuity. Since the two fixed hills agree on the negative side, all their derivatives agree at zero. Uniform continuity on the square now gives
+\[
+ \max_{0\le j\le l}\ \sup_{p\in D}
+       \|\mathrm D^j G_k(p)-\mathrm D^j f(p)\|\longrightarrow0
+                    \quad\text{for each fixed finite }l .
+\]
+On the changed rows both profiles are between $F(y)$ and $F(y)+B(y)$, tending to 400. Hence for any $\eps>0$, eventually \emph{all} dry maps at levels $|a-400|\ge\eps$ agree exactly.
+
+\subhead{The same random choices}
+As on \pg{chance}, let a rule request whole lines with all derivatives and whole dry maps at heights other than 400, adaptively. The common table and route can be built into the rule. On each random tape on which it returns yes on $f$, it used finitely many readings. That tape gives the same answers on all sufficiently late $G_k$.
+
+If the rule succeeds on $f$ with probability greater than $1/2$, some common tail already has a set of such tapes of probability greater than $1/2$. On \emph{every} hill in that tail its success is then strictly less than $1/2$. A fair guess achieves $1/2$ throughout. Here the question is about paying for every dip. Both hills have a finite dry crossing.
+
+\checked{\code{DipClose}, \code{DipInstruments}, \code{same\_walks} and \code{bill\_test}. Assume measurable verdicts and count only correct finite returns. The Lean bound even allows outer measure for the reference event. The heights along the entire route are not supplied.}
+
+\sectionpage{Give the runner the whole dry map}{Every route through the pass}\label{shoulder}\cut
+\lead{Suppose you could trace any route you liked on one map, put the paper down on the other and walk exactly the same line. Could they still give you different bills?}
+
+\illustration{shoulder}{The same cut across the hill, with the height differences exaggerated. The blue line is the height clipped at 400 m, the bar the dry ground at that height. Sliding the top of the ridge alters the height of the black point and leaves both blue marks alone.}
+
+\subhead{G3\enspace The same routes at every floor}
+Yes. Choose any $R$ as on \pg{billmain}. There exist two smooth hills $f,g$ with only the two 800 m summits and pass 400 m, matching one another on every survey in \pg{survey}. For \emph{every point} of the map,
+\[
+             \boxed{\ \min\{f(p),400\}=\min\{g(p),400\}.\ }
+\]
+There is a fixed walk spending exactly 400 m of descent on $f$ that stays dry at 400 m on $g$. No continuous walk spends so little on $g$. Counting every dip, we have
+\[
+ \Dips_f(\delta)\le264,\qquad
+ \frac{\Dips_g(\delta)}{1+|R(\delta)|}\longrightarrow+\infty
+                       \qquad(\delta\downarrow0).
+\]
+The walk and its clock can be fixed before $R$. Here \emph{both hills} may depend on $R$. In G2 the reference hill itself was fixed in advance. Once chosen, the hills stay put as the allowance shrinks.
+
+\subhead{Take an ordinary ruler}
+Through 400 m the dry sets coincide. Higher up, neither hill admits a crossing. Thus the very same summit walks are available at every floor. Even their Euclidean lengths agree route by route. The bill discrepancy survives by the factor $\sqrt2$ on \pg{rules}.
+
+\checked{\code{all\_dry} proves the clipped identity, equal dry sets through 400 m, crossing table and bill conclusions. The Euclidean deduction above is a written corollary. Neither hill is a model of any particular fell.}
+
+\sectionpage{Slide the high part of the ridge}{Every route through the pass}\label{shouldermake}\cut
+\lead{Instead of moving a ridge over the valley floor, give it a broad flat shoulder just above the pass. There is room on top for a much narrower ridge to move.}
+
+Return to the coordinates of (4) on \pg{terrain}. The $x$ direction cuts across a row. Write $N_n$ for the plan on \pg{billgap}, now using its formula for \emph{every} $n$. Use $v$ from (5) on positive rows and zero elsewhere. The shoulder moves with
+\[
+                w=\tfrac{251}{4096}\,[1-S(256y-1)]\,v(y).
+\]
+Its top is flat across the row, although it rises as $y$ increases. Put
+\[
+ \begin{aligned}
+ B_0(y)&=[1-S(64y-1)]\,[400S(y/2)+100S(y)],\\
+ U_w(x)&=S\big(64(1-256(x-w)^2)\big).
+ \end{aligned}
+\]
+Give the narrower ridge its own centre $z$ and an adjustable width. For any smooth $\lambda$ with $0\le\lambda\le1$ let
+\[
+ \begin{aligned}
+ z &= S(2y-1)+\lambda(y)w,\\
+ K &=256+(3840+2^{34}w^2)[1-S(128y-1)],\\
+ V_z(x)&=S\big(1-K(x-z)^2\big).
+ \end{aligned}
+\]
+In (4) replace the single term $B(y)W(x-c(y))$ by
+\[
+                    B_0(y)U_w(x)+[B(y)-B_0(y)]V_z(x).
+\]
+Apply the same exchange of coordinates and twist (6). Only the choice of $\lambda$ varies within this family.
+
+\subhead{The two choices}
+For $f$ take $\lambda=0$. For the comparison $G_k$, $k=0,1,2,\ldots$, put
+\[
+             j=4k,\qquad \lambda(y)=S\big(1+2j(1-jy)\big).
+\]
+We may take $g$ to be \emph{any one} of the $G_k$. With $k=0$ the narrow crest follows the shoulder throughout the bends. With large $k$ it follows it only extremely close to the pass. This lets us match more survey readings as well.
+
+\checked{\code{BankShape} and \code{BankParts}. Outside $0<y<1/32$ the original quiet surface is unchanged. Within it $0\le B_0<B$. The shoulder centre vanishes for $y\ge1/128$.}
+
+\sectionpage{Why the lower map cannot change}{Every route through the pass}\label{shouldermap}\cut
+\lead{The width adjustment does one job. Even when the shoulder has swung furthest from the axis, the narrow ridge fits entirely on the flat part.}
+
+\subhead{1\enspace Check the fit}
+Only rows $0<y\le1/128$ can differ between two choices of $\lambda$. On these rows $z=\lambda w$ and $K=4096+2^{34}w^2$. If $V_z(x)>0$ then $|x-z|<1/\sqrt K$. Thus
+\[
+ \begin{array}{ll}
+ |w|\le 1/32 &\Longrightarrow\quad |x-w|<1/64+1/32,\\
+ |w|> 1/32 &\Longrightarrow\quad |x-w|<1/4096+251/4096.
+ \end{array}
+\]
+Indeed $|z-w|\le |w|$ and in the second case $2^{34}w^2>2^{24}$. In either case $|x-w|\le252/4096$. This puts $U_w(x)=1$ and the taper is one.
+
+\subhead{2\enspace Check the waterline}
+Where either narrow ridge is positive, both surfaces have the form
+\[
+                     400+100S(y)+300S(4y)V_z(x).
+\]
+They exceed 400 even if one of the $V_z$ values vanishes. Elsewhere the two heights are identical. This proves the clipped identity before and after the common coordinate change.
+
+\subhead{3\enspace Check the survey}
+Within each row the two narrow ridges are translates of the same function. The whole of each positive part sits on the same constant background $400+100S(y)$. For any measurable height range, remove the contribution of that background on the occupied interval and add back the elevated values. Both terms have the same integral in the two positions. This counts even the height of the flat part correctly.
+
+The change lies in $|x|\le3/16$, $0<y\le1/128$, with heights below 600. Exchanging the coordinates gives the column laws and integration gives the area law. The annulus of (6) lies outside the changes and the common high crest is untouched. So the same screen argument gives all the exterior silhouettes and the restricted first contacts of \pg{survey}.
+
+\checked{\code{BankLaw}, \code{BankMap} and \code{BankViews}. The equality concerns the distributions of heights along each north–south line. Their order along the line can change.}
+
+\sectionpage{A shoulder without extra summits}{Every route through the pass}\label{shouldertop}\cut
+\lead{A level shelf would give us infinitely many local maxima if it were flat in both directions. We need a way up from every point on it.}
+
+\subhead{Smoothness at the pass}
+The functions $B$ and $B_0$ each have $E(4y)$ as a factor with smooth quotient across zero. Indeed $E(y)=E(4y)^4$ and $E(y/2)=E(4y)^8$, and the denominator of $S$ stays positive. What remains is smooth as a function of $x,y$ and a separate variable $v\in[-1,1]$. Substituting (5) gives the same derivative bounds as on \pg{smooth}. The large constant in $K$ changes those bounds by fixed factors at each order. Subexponential growth of the plan is enough.
+
+\subhead{A way up from the shoulder}
+Only $0<y\le1/32$ needs a new argument. Where the added profile vanishes, decrease $y$ a little to increase $F$. The profile cannot become negative. Where it is positive the taper is one.
+
+\begin{itemize}\setlength\itemsep{3pt}\setlength\parskip{0pt}
+\item If $V_z>0$, move towards $z$. The narrow term grows strictly unless already centred. Throughout the move $U_w$ is one by \pg{shouldermap}, or for $y\ge1/128$ the two bumps are concentric and $U_w$ cannot decrease.
+\item If $V_z=0$ and $0<U_w<1$, move towards $w$. The broad term increases.
+\item If $V_z=0$ and $U_w=1$, then $y<1/64$. Otherwise $K=256$ and $w=z=0$, so $V_z$ would be positive. Move to slightly larger $y$ keeping $x-w$ fixed. The base of the crest $400+100S(y)$ grows strictly.
+\end{itemize}
+
+On the crest the height $F+B$ increases up to $y=1$. Follow it locally. The argument at zero from \pg{terrain} is unchanged. This leaves precisely the two marked maxima. The rim and positivity conditions follow as in (4).
+
+\subhead{One walk chosen in advance}
+Use $x=\ell(y)$ for $-1\le y\le0$ and $x=S(2y-1)$ for $0\le y\le1$. On $f$ this follows the maximum of each row, falling from 800 to 400 and rising to 800. Apply the exchange and inverse twist. The estimate of \pg{billroute} without the extra oscillation gives $8+64\pi\le264$. The clipped identity keeps this walk dry on every $G_k$. The bar at $y=0$ prevents a higher crossing.
+
+\checked{\code{BankSmooth}, \code{BankAlong}, \code{BankSteps}, \code{BankSummit}, \code{BankMaxima}, \code{BankPass} and \code{BankRunner}. The flat top of a single row introduces no extra summit in the plane.}
+
+\sectionpage{What forces a detour?}{Every route through the pass}\label{shouldercost}\cut
+\lead{A runner who cuts straight across the bends will keep dry. But each time the narrow ridge sweeps through that line, the runner gains height and promptly loses it again.}
+
+Fix $G_k$. In a strip $n\ge\max(256,4k)$, we have $\lambda=1$, $w=Av$ and $z=w$, with $A=251/4096$. Suppose the bill is at most $400+\delta$ with $0\le\delta\le e^{-16n}$. As on \pg{billdrop}, the background alone is too low. Every visit to such a row must have $|x-w|<1/16$. This follows from the broad support and the fit of the narrow ridge. Such points are in the untwisted core.
+
+\subhead{A single estimate for two sorts of walk}
+For any continuous walk on $[0,d]$ let $\tau>0$ be such that in less than $\tau$ units of time its second physical coordinate changes by at most $1/2048$. Uniform continuity supplies $\tau$. For a unit-speed trip we may take $\tau=1/2048$.
+
+Use the $N_n+1$ successive visits from \pg{billdrop}. If two consecutive visits occur less than $\tau$ apart, the opposite extremes force $|x|\le7/4096$ at both visits. Between them a row with $w=0$ is visited with $|x|\le9/4096$. Compare this middle height with the later extreme, writing $q=1/(4y)$ at each.
+
+\begin{itemize}\setlength\itemsep{3pt}\setlength\parskip{0pt}
+\item At the middle, $K=4096$ and $1-Kx^2\ge1/2$, so $V_z\ge1/2$. The height is at least $400+100e^{-q}$.
+\item At the later extreme $|x-w|\ge61/1024$, so $V_z=0$. The height is at most $400+100S(y)\le400+800e^{-6-q}$, since $S(y)\le e^{2-4q}$.
+\end{itemize}
+
+As on \pg{billgap}, the drop exceeds $\delta$ after 400 m have already been spent getting to the bar. Thus every interval takes at least $\tau$ and
+\[
+                                  d\ge N_n\tau .
+\]
+When $\delta=0$ one fixed $\tau$ must work for all late strips, impossible since $N_n>n$. For $\delta>0$ use the strip with $e^{-16(n+1)}\le\delta\le e^{-16n}$. As soon as $n$ is large enough,
+\[
+            \Dips_{G_k}(\delta) \ge N_n/2048
+                    > n(1+|R(\delta)|)/2048 .
+\]
+This proves G3. The threshold can depend on $k$.
+
+\checked{\code{BankLevels}, \code{BankWalk}, \code{BankTurns}, \code{BankCount} and \code{BankRate}. Positive allowances admit finite trips by \pg{account}.}
+
+\sectionpage{The surveyor may ask for 400 metres}{Every route through the pass}\label{shouldertest}\cut
+\lead{For the dry crossing, the exact 400 m map answers the question at once. For total descent, that same map can leave the question wide open.}
+
+\subhead{Free information}
+Fix $R$. Give the surveyor the clipped field, every survey on \pg{survey}, and the walk with its guarantee of dry feet. All these data agree on $f,G_0,G_1,\ldots$ of G3. We ask whether there is any continuous walk with a descent bill of at most 400 m.
+
+\subhead{What changes as $k$ increases?}
+For $k\ge1$ the formula on \pg{shouldermake} follows $G_0$ for $y\le1/(4k)$. Wherever $0<\lambda<1$ we have
+\[
+                         k-1/8<1/(4y)<k .
+\]
+Here the fractional part exceeds $7/8$, so (5) vanishes and $w=0$. Consequently $G_k$ equals $f$ beyond the join. These statements hold in the physical first coordinate as well, because all differences lie in the untwisted core.
+
+As on \pg{probebill}, the two fixed smooth functions agree on the negative half-plane, hence to every order at the join in the limit. Thus $G_k\to f$ uniformly through each finite derivative order on the square. Every fixed north–south line eventually agrees exactly, with all derivatives. Above $400+\eps$ all dry maps eventually agree for any $\eps>0$, since even the row maximum tends to 400.
+
+\subhead{Allow an adaptive choice of any heights}
+Let the rule ask for a north–south line with all derivatives, or for a whole dry map at \emph{any} one height, as often as it likes. On each tape on which it halts on $f$, the finitely many replies are eventually identical on the comparisons. In particular it may ask for 400 itself. The common answer there can be supplied directly.
+
+The argument of \pg{probebill} now gives the same sharp limit. If the chance of a correct answer on $f$ exceeds half, it is strictly below half on every sufficiently late $G_k$. Only a correct finite return counts. This is a worst-case statement. A single well-placed measurement can still distinguish a given known pair.
+
+\key{Why not give every map at once?} Above 400, all the maps together would determine every remaining height. Finitely many requests on an individual run are a different observation.
+
+\checked{\code{BankSplice}, \code{BankLimit}, \code{BankFull}, \code{BankMeter}, \code{all\_dry} and \code{all\_heights\_test}. Assume measurable verdicts for probabilities, as on \pg{probebill}.}
+
+\sectionpage{How far would you run to save a climb?}{Putting a price on ascent}\label{price}\cut
+\lead{You could spend the last 12 metres of climb, but are they worth it? Put a price on each metre and let the runner choose.}
+
+\illustration{charge}{The tracks on \pg{leg}, with the dip on the 6 km track. The heavy line marks the cheapest choice. All three pay for the first 400 m of climb, so the graph leaves that common charge out. The large prices make the switches visible.}
+
+Let $b$ be total ascent in metres and $d$ map distance in kilometres. Minimise
+\[
+                            d+\lambda b,\qquad \lambda>0,
+\]
+over all summit trips. Total descent gives the same answer since the two controls are level. If you charge 10 horizontal metres per metre of ascent then $\lambda=0.01$. The 4 km shortcut wins easily. At 400 horizontal metres per metre of ascent the three scores after removing $400\lambda$ are 14, 10.8 and 10 km. Move the dip and the 6 km track wins.
+
+\subhead{A price and a cap can select different routes}
+Consider three abstract choices $(d,b)=(1,12),(4,11),(5,10)$. An 11 m cap picks the middle one. No positive price picks it. Up to $\lambda=2$ the first beats it, and from $\lambda=2$ the last beats it. At 2 the first and last tie.
+
+\subhead{G4\enspace Which way do optimal routes move?}
+On our smooth hills a cheapest walk exists at each positive price. Raise the price from $\lambda$ to $\mu$. Choose \emph{any} minimiser $(d,b)$ at the first price and $(t,c)$ at the second. Then
+\[
+ d+\lambda b\le t+\lambda c,\quad
+ t+\mu c\le d+\mu b
+ \quad\Longrightarrow\quad c\le b,\quad d\le t.
+\]
+Indeed addition gives $(\mu-\lambda)(c-b)\le0$. Use the first inequality again. The next page asks how far $t$ can go.
+
+\checked{\code{priced\_walk}, \code{tradeoff} and \code{Price.three}. For weighted length and ascent on polyhedral terrain see S.-W. Cheng and J. Jin, \href{https://doi.org/10.1145/2591796.2591821}{\emph{Shortest paths on polyhedral surfaces and terrains}}, STOC 2014, 373–382. The exchange rates here are illustrative, with no claim to predict race times.}
+
+\sectionpage{Every cheapest route can get long}{Putting a price on ascent}\label{priceproof}\cut
+\lead{Even if you can choose freely at every tie, there are two hills with the same dry routes where your best distances grow further and further apart as climbing becomes dearer.}
+
+\subhead{Why a cheapest route exists}
+Start with any feasible pair with score $J$. It suffices to minimise on $[0,J]\times[0,J/\lambda]$. The feasible pairs here form a closed set. In the compactness argument of \pg{account}, keep the account in the fixed interval $[0,J/\lambda]$ and require every entry to be at most the variable $b$. Each of these extra inequalities is closed. Project the records onto $(d,b)$ and minimise the continuous score. A minimiser cannot have slack in either budget, since both coefficients are positive.
+
+\subhead{G5\enspace The exact comparison with a cap}
+Fix a smooth hill $f$, let $m=800-s_f$ and take any cheapest $(d,b)$. We have $b\ge m$. A walk with bill at most $m+1/\lambda$ gives
+\[
+      d\ \le\ d+\lambda(b-m)\ \le\ \Dips_f(1/\lambda)+1.
+\]
+By G1 on \pg{billmain}, the right side is $o(\lambda^p)$ as $\lambda\to\infty$ for every $p>0$. In particular it is eventually below $\sqrt{\lambda}$, so $b-m\le1/\sqrt{\lambda}$. Hence for all sufficiently large prices, simultaneously for \emph{every} minimiser,
+\[
+ \boxed{\quad \Dips_f(1/\sqrt{\lambda})\ \le\ d\ \le\ \Dips_f(1/\lambda)+1 .\quad}
+\]
+It is the distance and the score \emph{after} subtracting the unavoidable charge $\lambda m$ which grow slowly. The whole score includes that charge.
+
+\subhead{How far apart?}
+Name any real function $R(\lambda)=o(\lambda^p)$ for every $p>0$. Apply G3 on \pg{shoulder} with the benchmark $R(1/\delta^2)$. This is allowed since $\delta^p R(1/\delta^2)\to0$, using exponent $p/2$. On the first hill the walk spending 400 m gives $d\le264$ for every price. On the second, put $\delta=1/\sqrt\lambda$ in the lower bound above. Every cheapest distance on that hill satisfies
+\[
+                     \frac{d}{1+|R(\lambda)|}\longrightarrow+\infty .
+\]
+Both hills stay fixed as the price varies. At a particular finite price the result makes no prediction of a large detour.
+
+\checked{\code{PriceClosed}, \code{PriceChoice}, \code{PriceLimit}, \code{PriceRunners}, \code{price\_limit} and \code{priced\_pair}. The comparison uses exactly the clipped maps and common surveys of G3.}

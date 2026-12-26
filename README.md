@@ -4,6 +4,12 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [How fast can detours grow?](detours/)
+
+*Geometry and inverse problems* · **Working paper · Awaiting independent review** · How far would you go round a valley to save a climb? Two smooth hills can offer exactly the same summit routes at every water level. Counting every dip can make the shortest affordable walks arbitrarily far apart in length.
+
+[PDF](detours/paper.pdf) · [Markdown](detours/paper.md) · [Lean 4](detours/lean/) · [Verification](detours/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/detours/) · [Field notebook](https://science.experimentsin.ai/skyline/essai-06/)
+
 ## [Hamel bases and the axiom of choice](banach-bases/)
 
 *Functional analysis and set theory* · **Working paper · Awaiting independent review** · If every infinite-dimensional real Banach space has a basis for finite expansions, can we choose one member of each set in any family of nonempty sets? The proof uses three bases in succession. None needs an order.
