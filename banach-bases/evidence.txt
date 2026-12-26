@@ -1,0 +1,42 @@
+Hamel bases and the axiom of choice
+
+Selected output, 26 December 2026, Linux, Isabelle2025-2. Commands and scope in verification.md.
+
+1. Fresh ZF ancestors, full project proof terms, with the concrete real field
+Matched 44 IsarMathLib dependencies to model/sources.sha256
+Isabelle2025-2 strict
+Reconstructed the proof terms of 1097 static facts.
+Audit passed for 62 theories, 1097 static facts, 52 required theorems, 177 definitional equations. No new nondefinitional axioms over ZF. Both expanded claims match their frozen targets and use only ZF constants.
+Reconstructed the proof terms of 6 static facts.
+Concrete model passed: 3002 further static facts. Closed equivalence, no field premise, no oracles.
+Replay passed.
+
+2. Disposable altered proofs, first diagnostic line (some lines abbreviated by controls.py)
+REJECTED ImportChoice at Audit_Banach — *** Unexpected import ZF.AC, Check_ImportChoice.Explicit_Choice, Check_ImportChoice.Equivalence, Check_ImportC
+REJECTED ExtraAxiom at Audit_Banach — *** Definition check Abstract_Banach.real_field.banach_bases_def_raw, Abstract_Banach.real_field.banach_def_ra
+REJECTED ExtraPremise at Audit_Banach — *** The explicit theorem changed
+REJECTED Admission at Explicit_Choice — *** Cheating requires quick_and_dirty mode!
+REJECTED TrivialTarget at Audit_Banach — *** The explicit theorem changed
+REJECTED LostView at Equal_Slots — *** Failed to apply initial proof method (line 31 of "Equal_Slots.thy"):
+REJECTED OneSlot at Small_Views — *** Failed to apply initial proof method (line 48 of "Small_Views.thy"):
+REJECTED FirstColumn at Row_Files — *** Failed to finish proof (line 78 of "Row_Files.thy"):
+REJECTED OldNamesOnly at Row_Files — *** Failed to apply initial proof method (line 139 of "Row_Files.thy"):
+REJECTED AllowCollisions at Mask_Words — *** exception THM 0 raised (line 307 of "drule.ML"):
+REJECTED RepeatedBucket at Stage_Buckets — *** Failed to apply initial proof method (line 43 of "Stage_Buckets.thy"):
+REJECTED SuppressAll at Block_Readings — *** Failed to apply initial proof method (line 72 of "Block_Readings.thy"):
+REJECTED NoCommonWord at Block_Readings — *** Failed to apply initial proof method (line 153 of "Block_Readings.thy"):
+REJECTED ReverseSign at Block_Readings — *** Failed to apply initial proof method (line 209 of "Block_Readings.thy"):
+REJECTED EmptyRow at Tagged_Arrays — *** Failed to apply initial proof method (line 129 of "Tagged_Arrays.thy"):
+REJECTED SomeSuperset at Balanced_Kernel — *** Failed to finish proof (line 20 of "Balanced_Kernel.thy"):
+REJECTED OneVote at Consensus — *** Failed to apply initial proof method (line 103 of "Consensus.thy"):
+REJECTED DropSpanning at Finite_Spanning — *** Failed to apply proof method (line 24 of "Finite_Spanning.thy"):
+18/18 rejected at the intended checks.
+
+3. Finite examples, including the nine-entry bound
+Slots: 625 inputs, nonzero earlier correction, duplicate view ranks.
+Both sides: one input name for two edits, three names with output.
+Rows: 3240 word pairs, 12324 file moves, 1000 pairs with cancellation, three common outputs.
+Centres: 766 nonempty samples, every comparison word and radius.
+Blocks: 2976 marker pairs, 256 basis/block cases with a genuine difference off the block.
+Codes and costs: empty final row, three late swaps, three cancellations.
+Allowances: 4,095 nonempty subsets of the 3 by 4 grid, sharp bounds at four budgets, full nine-entry bound 13,122.
