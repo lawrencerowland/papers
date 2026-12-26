@@ -1,0 +1,4 @@
+session Six_Colours = Cubic_Samples +
+  options [document = false, quick_and_dirty = false]
+  theories
+    Check_Boards

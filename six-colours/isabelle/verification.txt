@@ -1,0 +1,36 @@
+Six colours on the cubic grid
+26 December 2026 · Isabelle2025-2 · Linux · HOL with HOL-Library
+
+Clean replay from these sources
+
+    isabelle build -c -v -j1 -o threads=2 -o parallel_proofs=0 -D .
+
+Cubic_Samples    PASS   66/66 local theory files complete
+Six_Colours      PASS   29/29 local theory files complete
+
+Check_Conclusions and Check_Boards ran in those sessions.
+Oracle dependencies and open hypothesis contexts were empty for all
+sixteen listed conclusions. Of these only higher_lattices has a premise,
+the bound on the number of coordinates in the finite index type.
+The two ML blocks check dependencies and premises, not the wording
+of the research questions. No new axioms or skipped proofs were used.
+
+Mutation controls
+
+    python3 controls.py
+
+The following output was reproduced on twelve separate altered copies.
+Failure at a proof step is the expected outcome of each trial.
+
+1  Prefix_Bound → Prefix_Bound line 48  rejected at by  | reverse the prefix allowance
+2  Reflection → Reflection line 98  rejected at by  | drop rejected probability
+3  Rail_Steps → Rail_Steps line 25  rejected at by  | suppress a backward step
+4  Ticket_Toggle → Rail_Permutations line 30  rejected at by  | make the sign switch ineffective
+5  Comb → Comb line 61  rejected at by  | use a constant wire colour
+6  Height_Tags → Height_Tags line 39  rejected at by  | merge the two tag offsets
+7  Cubic_Growth → Cubic_Growth line 43  rejected at by  | remove the translation generators
+8  Plain_Statement → Plain_Statement line 25  rejected at by  | omit the full-weight cone requirement
+9  Route_Copies → Route_Copies line 35  rejected at by  | superimpose the main and spare layers
+10  Code_Grid → Code_Grid line 44  rejected at by  | lose the reverse face step
+11  Code_Switch → Code_Switch line 74  rejected at by  | cancel the complementary flip
+12  Regular_Transport → Regular_Transport line 49  rejected at by  | drop the external reflection offset

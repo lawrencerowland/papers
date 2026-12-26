@@ -4,6 +4,12 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [Six colours on the cubic grid](six-colours/)
+
+*Group actions and probability* · **Working paper · Awaiting independent review** · You see every step one person takes. Can you tell which of two rules moves everybody together? Both give exactly the same simple random walk. Only one action is extensively amenable.
+
+[PDF](six-colours/paper.pdf) · [Markdown](six-colours/paper.md) · [Isabelle/HOL and verification](six-colours/isabelle/) · [Companion note on Digital Humanities](https://humanities.experimentsin.ai/papers/conversation-custody/)
+
 ## [Which hill are you on?](which-hill/)
 
 *Geometry and inverse problems* · **Working paper · Awaiting independent review** · Two 800 m summits. The same skyline from every side and the same acres above every height. You even know the pass is exactly 400 m high. With the water at 400 m, can you walk across?

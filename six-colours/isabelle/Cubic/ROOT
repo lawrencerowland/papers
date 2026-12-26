@@ -1,0 +1,5 @@
+session Cubic_Samples = HOL +
+  options [document = false, quick_and_dirty = false]
+  sessions "HOL-Library"
+  theories
+    Check_Conclusions
