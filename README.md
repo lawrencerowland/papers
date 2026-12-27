@@ -4,6 +4,12 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [The price of one more metre](climb-prices/)
+
+*Geometry and inverse problems* · **Working paper · Awaiting independent review** · Two smooth hills agree on every cheapest walk at every positive price for climbing. Give the walker a fixed allowance of 412 metres. The shortest qualifying distances can differ by any factor.
+
+[PDF](climb-prices/paper.pdf) · [Markdown](climb-prices/paper.md) · [Detailed proofs](climb-prices/Proof.md) · [Lean 4](climb-prices/lean/) · [Verification](climb-prices/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/climb-prices/)
+
 ## [How fast can detours grow?](detours/)
 
 *Geometry and inverse problems* · **Working paper · Awaiting independent review** · How far would you go round a valley to save a climb? Two smooth hills can offer exactly the same summit routes at every water level. Counting every dip can make the shortest affordable walks arbitrarily far apart in length.
@@ -140,6 +146,6 @@ Companion note on Science & Mathematics · [How much choice does an iteration ne
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *Hamel bases and the axiom of choice*, *Choice by rounding down*, *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *The price of one more metre*, *How fast can detours grow?*, *Hamel bases and the axiom of choice*, *Choice by rounding down*, *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
