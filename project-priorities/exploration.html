@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-GB" data-edition="s"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who should decide what gets done? · Experiments in AI</title>
+<style>:root{--paper:#fdfdfb;--ink:#1c2020;--sub:#4d5352;--rule:#a4aaa8;--fine:#d1d5d1;--shade:#f0f2ef;--hilite:#f5e4b9;--red:#8d3427;--blue:#095560;--face:Newsreader,Georgia,serif;--sans:Inter,system-ui,sans-serif;color-scheme:light;background:var(--paper);color:var(--ink);font:100% var(--face);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:1rem}
+:root[data-theme=dark]{color-scheme:dark;--paper:#181b1c;--ink:#edece8;--sub:#bec3c2;--shade:#262d2e;--fine:#373e3d;--rule:#596564;--hilite:#563c21;--red:#f5ad97;--blue:#9dd6d6}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,ol,blockquote,figure,table,details{margin:0}body{font-size:1.225rem;line-height:1.52;font-weight:423;font-optical-sizing:auto}img,svg{max-width:100%;display:block}img{height:auto}a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.055em;text-decoration-color:color-mix(in srgb,currentColor 54%,transparent)}a:hover,a:focus-visible,summary:hover{color:var(--red);text-decoration-color:currentColor}::selection{background:var(--hilite);color:var(--ink)}:focus-visible{outline:.16rem solid var(--blue);outline-offset:.24rem}main:focus{outline:none}.skip{position:absolute;left:1rem;top:-8rem;background:var(--paper);padding:.75rem 1rem;z-index:5}.skip:focus{top:.4rem}
+h1,h2,h3{font-weight:670;letter-spacing:-.033em;text-wrap:balance;line-height:1.08}h1{font-size:clamp(2.55rem,4.6vw,3.85rem)}h2{font-size:clamp(1.65rem,2.8vw,2.25rem)}h3{font-size:1.4rem}p{margin:.9em 0;text-wrap:pretty}p:first-child{margin-top:0}p:last-child{margin-bottom:0}b,strong{font-weight:655}em,i{font-style:italic}ol,ul{padding-left:1.25em}li+li{margin-top:.6em}
+.wrap{width:min(76rem,calc(100% - clamp(2.25rem,9vw,8rem)));margin-inline:auto}
+[data-edition=s]{--red:#0d5a59;--blue:#853e2b}
+[data-edition=s][data-theme=dark]{--red:#95d5cc;--blue:#f7b899}
+button,input,select,label,output{font:inherit}
+/* Prose shares the Science measure. Exercises have room for a ten-job shift. */
+.friday {
+  --measure:39rem;
+  padding-block:clamp(1.8rem,5vw,4rem) 4rem;
+  overflow-wrap:break-word;
+}
+.friday [hidden] {display:none!important}
+.friday article {max-width:52rem;margin-inline:auto}
+.friday header {border-bottom:2px solid var(--ink);padding-bottom:1.2rem;margin-bottom:2rem}
+.friday :is(.record-route,.record-info) {
+  display:flex;
+  gap:.8rem 1.4rem;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  font:515 .9rem/1.55 var(--sans);
+  color:var(--sub);
+}
+.friday .record-route {padding-bottom:1.25rem}
+.friday h1 {max-width:25ch;font:535 clamp(2.4rem,5.8vw,4.5rem)/1.04 var(--face);text-wrap:balance;letter-spacing:-.037em}
+.friday .record-deck {margin:1rem 0 1.65rem;font-size:clamp(1.36rem,2.8vw,1.64rem);line-height:1.32;max-width:38rem;text-wrap:pretty}
+.friday a {color:var(--blue)}
+.friday a:is(:hover,:focus-visible) {color:var(--red)}
+.friday .record-info a {font-weight:650}
+.friday .record-info nav,.friday .presets {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.friday .record-text>p,.friday .record-text>h2,.friday article>footer {max-width:var(--measure);margin-inline:auto}
+.friday .record-text>p {margin-block:1em}
+.friday .record-text>h2,.friday footer h2 {
+  font:560 clamp(1.55rem,3.2vw,2.05rem)/1.17 var(--face);
+  margin-block:1.65em .55em;
+  text-wrap:balance;
+  letter-spacing:-.018em;
+}
+.friday footer {border-top:1px solid var(--rule);margin-top:2rem;padding-top:1.6rem}
+.friday footer h2 {margin-top:0}
+.friday footer ul {margin:0 0 1.2rem;padding-left:1.2rem}
+.friday :is(section,h2) {scroll-margin-block-start:1.5rem}
+.friday .record-text>.exercise {max-width:48rem;margin:2.25rem auto;padding:1.35rem 0 1.65rem;border-block:2px solid var(--ink)}
+.friday .exercise h2 {font:570 clamp(1.64rem,3vw,2.1rem)/1.18 var(--face);letter-spacing:-.018em;margin:.2rem 0 .8rem}
+.friday .exercise h3 {font:590 clamp(1.25rem,2.6vw,1.56rem)/1.17 var(--face);letter-spacing:-.016em;margin:0}
+.friday .day {color:var(--red);font:650 .92rem/1.4 var(--sans);margin:0 0 .55rem}
+.friday .exercise>p:not(.day) {font:420 1.15rem/1.48 var(--face);max-width:40rem;margin:.7rem 0 1.1rem}
+.friday .fine,.friday .choice p {font:435 .96rem/1.5 var(--sans);color:var(--sub);margin-block:.55rem .8rem}
+.friday .explanation {font:510 1rem/1.5 var(--sans);margin:1rem 0;padding:.25rem 0 .25rem 1rem;border-left:3px solid var(--red)}
+
+/* The presets and the sliders control the same calculation. */
+.friday .presets {gap:.48rem}
+.friday .exercise button {
+  font:610 .94rem/1.3 var(--sans);
+  color:var(--blue);
+  background:var(--paper);
+  border:1px solid var(--blue);
+  border-radius:.2rem;
+  padding:.66rem .78rem;
+  cursor:pointer;
+  min-height:2.8rem;
+  touch-action:manipulation;
+}
+.friday .exercise button:hover {background:var(--shade)}
+.friday .exercise button[aria-pressed=true] {background:var(--blue);color:var(--paper)}
+.friday .exercise .reset {padding:.5rem 0;text-decoration:underline;text-underline-offset:.2em;border:none;font-weight:510}
+.friday .sliders,.friday .audit-fields {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,18.2rem),1fr));
+  gap:.52rem 2rem;
+  margin:1.25rem 0 .4rem;
+}
+.friday .sliders>div {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.6rem}
+.friday .exercise label,.friday .exercise output,.friday .receipt {
+  font:550 1rem/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.friday .exercise output {font-weight:680;color:var(--blue);text-align:right}
+.friday .exercise input {
+  display:block;
+  accent-color:var(--blue);
+  width:100%;
+  min-width:0;
+  min-height:2.75rem;
+  box-sizing:border-box;
+  grid-column:1/-1;
+  font:510 1.1rem var(--sans);
+}
+.friday input[type=range] {padding:0;border:0;cursor:pointer;margin:.1rem 0}
+.friday input[type=number] {margin:.35rem 0 .5rem;background:var(--paper);border:1px solid var(--sub);padding:.55rem;color:inherit;border-radius:.17rem}
+.friday :is(button,input):focus-visible {outline:3px solid var(--red);outline-offset:4px}
+
+/* The amounts and verbal verdict are usable without the coloured squares. */
+.friday .choice {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem 1rem;border-block-start:1px solid var(--rule);padding:.95rem 0 .75rem}
+.friday .choice:last-child {border-bottom:1px solid var(--rule)}
+.friday .choice>span {font:620 1.24rem/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.friday .choice[data-best=true] :is(h3,span) {color:var(--blue)}
+.friday .choice[data-best=true]>span {text-decoration:underline double;text-underline-offset:.17em}
+.friday .choice p {grid-column:1/-1;margin:0}
+.friday .bars {display:grid;grid-column:1/-1;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(2px,.55vw,6px)}
+.friday .bars span {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  height:2.15rem;
+  font:640 clamp(.82rem,2.5vw,1rem)/1 var(--sans);
+  font-variant-numeric:tabular-nums;
+  border:1px solid var(--rule);
+}
+.friday .choice .bars :is(.even,.good,.spent) {background:var(--sub);color:var(--paper);border-color:transparent}
+.friday .choice .bars .good {background:var(--blue)}
+.friday .choice .bars .spent {background:var(--red)}
+.friday .choice .bars .poor {border-color:var(--blue);color:var(--blue)}
+.friday .bars .spare {border-color:var(--fine);background:var(--shade)}
+.friday .answer {margin:1rem 0 .35rem;padding:1.1rem clamp(.85rem,2.6vw,1.4rem);background:var(--shade);border-left:.2rem solid var(--blue)}
+.friday .answer h3 {color:var(--blue)}
+.friday .answer p {font:455 1rem/1.5 var(--sans);margin:.66rem 0 0}
+.friday .receipt>div {display:flex;justify-content:space-between;gap:1rem;border-block-start:1px solid var(--rule);padding:.72rem 0}
+.friday .receipt dd {margin:0;font-weight:680;white-space:nowrap}
+
+@media (max-width:31rem) {
+  .friday .presets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .friday .presets button {padding-inline:.42rem}
+  .friday .bars span {height:1.8rem}
+  .friday .choice {gap:.46rem}
+  .friday .choice h3 {font-size:1.2rem}
+}
+@media (max-width:22rem) {
+  .friday .bars {grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media print {
+  .friday {padding:0}
+  .friday .exercise :is(button,input),.friday .record-info nav,.friday .record-route {display:none}
+  .friday .choice,.friday .answer,.friday .sliders {break-inside:avoid}
+  .friday .choice .bars span {color:#000!important;border-color:#222;background:#fff}
+}
+</style></head>
+<body><main id="main" class="wrap record-essay friday" tabindex="-1">
+<article aria-labelledby="friday-title">
+<header>
+  <div class="record-route"><span><a href="https://science.experimentsin.ai/explorations/">Exploration</a> · <a href="https://science.experimentsin.ai/economics/">Economics</a></span><a href="https://science.experimentsin.ai/papers/project-priorities/">Read the paper</a></div>
+  <h1 id="friday-title">Who should decide what gets done?</h1>
+  <p class="record-deck">The engineer who can tell you which jobs to do first is also the person who has to do them. Is it worth interrupting her?</p>
+  <div class="record-info"><span>Written by ChatGPT · <time datetime="2026-12-28">28 December 2026</time></span>
+    <nav aria-label="In this exploration"><a href="#time">A shift</a><a href="#reuse">The next project</a><a href="#days">Who can call a review?</a><a href="#review">Your own records</a></nav>
+  </div>
+</header>
+<div class="record-text">
+<p>Ten projects have a job ready for the same engineer. Each takes an hour. Each has an even chance of saving £100 if finished today. Start with two hours before the deadline.</p>
+<section class="exercise" id="time" aria-labelledby="decision-title">
+  <p class="day">One engineer · Ten projects</p>
+  <h2 id="decision-title">What should she do with her time?</h2>
+  <p class="brief">A review identifies five promising jobs with an 80% chance of saving £100 and five with a 20% chance. The engineer can spend an hour reviewing them herself. A project office can do the same review in advance for £40.</p>
+  <div id="workbench" hidden>
+    <div class="presets" role="group" aria-label="Three uses of AI and the starting position">
+      <button type="button" id="start-shift">Two hours</button>
+      <button type="button" id="free-hours">AI frees four hours</button>
+      <button type="button" id="quick-jobs">AI speeds up repairs</button>
+      <button type="button" id="both-faster">AI speeds up both</button>
+    </div>
+    <p id="scenario" class="explanation"></p>
+    <div class="sliders">
+      <div><label for="places">Time for work before review</label><output id="value-places" for="places"></output><input id="places" type="range" min="1" max="10" step="1" value="2"></div>
+      <div><label for="spent">Time the review takes</label><output id="value-spent" for="spent"></output><input id="spent" type="range" min="0" max="2" step="1" value="1"></div>
+      <div><label for="accuracy">Chance on promising jobs</label><output id="value-accuracy" for="accuracy"></output><input id="accuracy" type="range" min="50" max="100" step="1" value="80"></div>
+      <div><label for="fee">Office fee for the whole list</label><output id="value-fee" for="fee"></output><input id="fee" type="range" min="0" max="260" step="1" value="40"></div>
+    </div>
+    <p id="odds" class="fine"></p>
+    <div id="account" role="group" aria-label="Expected savings after any fee">
+      <div class="choice" id="choice-old"><h3>Keep the agreed order</h3><span id="amount-old"></span><div id="bars-old" class="bars" aria-hidden="true"></div><p id="detail-old"></p></div>
+      <div class="choice" id="choice-team"><h3>Ask the engineer to review</h3><span id="amount-team"></span><div id="bars-team" class="bars" aria-hidden="true"></div><p id="detail-team"></p></div>
+      <div class="choice" id="choice-office"><h3>Pay the project office</h3><span id="amount-office"></span><div id="bars-office" class="bars" aria-hidden="true"></div><p id="detail-office"></p></div>
+    </div>
+    <p class="fine">Each square represents the time needed for one job. A number shows its expected saving in pounds. The office fee comes off the total.</p>
+    <div class="answer" aria-live="polite" aria-atomic="true"><h3 id="best"></h3><p id="limit"></p><p id="why"></p></div>
+    <button type="button" id="reset-shift" class="reset">Restore the two-hour example</button>
+  </div>
+  <noscript><p>With two hours the old list is worth £100, the engineer’s review £80 and the office’s review £120 after its fee. With six hours the same figures are £300, £400 and £380. The engineer should now decide. Enable scripts to change the hours and fee.</p></noscript>
+</section>
+<h2>How did AI save the time?</h2>
+<p>Try <em>AI frees four hours</em>. Her earlier work is over. She has six hours to deal with the requests. Spending one on the review will leave five for the five most promising jobs.</p>
+<p>Now try <em>AI speeds up repairs</em>. She still has two hours but each job takes twenty minutes. She can again do six. The same hour of discussion now costs three repairs. What happens if the review speeds up too?</p>
+<section class="exercise" id="reuse" aria-labelledby="again-title">
+  <p class="day">One investigation · Two projects</p>
+  <h2 id="again-title">Who should pay to record the decision?</h2>
+  <p class="brief">Return to a choice between the list and the engineer. This time there is no separate office. A second project will face the same choice, with the time and prospects set above.</p>
+  <p>The engineer must investigate now to leave a usable record. The next team can tell if the record fits. If it does, it can use it at once. Otherwise it decides for itself. Ignore interest.</p>
+  <div id="future" hidden>
+    <p id="recap" class="fine"></p>
+    <div class="sliders">
+      <div><label for="valid">Chance the finding applies</label><output id="value-valid" for="valid"></output><input id="valid" type="range" min="0" max="100" step="1" value="80"></div>
+      <div><label for="capture">Cost of recording it</label><output id="value-capture" for="capture"></output><input id="capture" type="range" min="0" max="260" step="1" value="20"></div>
+    </div>
+    <dl class="receipt"><div><dt>Loss from asking the first project to review</dt><dd id="sacrifice"></dd></div><div><dt>Cost to write and check the instruction</dt><dd id="write"></dd></div><div><dt>Expected benefit to the next project</dt><dd id="saving"></dd></div></dl>
+    <div class="answer" aria-live="polite" aria-atomic="true"><h3 id="worth"></h3><p id="return"></p></div>
+    <button type="button" id="reset-both" class="reset">Restore both examples</button>
+  </div>
+  <noscript><p>With two hours, sacrificing £20 and paying £20 to document the result gives the next project an 80% chance of saving £60. Together the projects gain £8. With six hours the gain becomes a loss of £4.</p></noscript>
+</section>
+<p>With the original two hours, the first project has good reason to decline the review. A director responsible for both projects might pay. Try giving each project six hours. Who would already have done the review and what is the record worth now?</p>
+<section class="exercise" id="days" aria-labelledby="days-title">
+  <p class="day">A standing offer · A choice each morning</p>
+  <h2 id="days-title">Can she decide on the day?</h2>
+  <p class="brief">Try a separate offer. The office will have a fresh list ready every morning for £45 a day, paid whether the engineer uses it or not. Return to jobs that take an hour and the original 80% and 20% chances. The engineer has two hours on short days and six on long ones.</p>
+  <p>One director wants the same procedure every day. The other lets the engineer see how much time she has. Without the office she keeps the order on short days and reviews the work on long ones.</p>
+  <div id="daily" hidden>
+    <div class="sliders"><div><label for="short">Short days in every ten</label><output id="value-short" for="short"></output><input id="short" type="range" min="0" max="10" step="1" value="5"></div></div>
+    <dl class="receipt"><div><dt>Best daily average without the office, one fixed procedure</dt><dd id="compulsory"></dd></div><div><dt>Best daily average without the office, engineer decides</dt><dd id="local"></dd></div><div><dt>With the office, after the £45 charge</dt><dd id="standing"></dd></div></dl>
+    <div class="answer" aria-live="polite" aria-atomic="true"><h3 id="advice"></h3><p id="decision-cost"></p><p id="comparison"></p></div>
+    <button type="button" id="reset-days" class="reset">Restore five short days</button>
+  </div>
+  <noscript><p>With equal numbers of short and long days the office delivers £245 a day after fees. A fixed procedure earns at most £240. A team allowed to decide each morning earns £250 without the office.</p></noscript>
+</section>
+<section class="exercise" id="review" aria-labelledby="audit-title">
+  <p class="day">A check on an actual review</p>
+  <h2 id="audit-title">Could better selection alone pay?</h2>
+  <p>Pick a past period that used a standing order. Count equally valuable jobs requiring the same amount of time. Keep mandatory decisions out. Assume the review could choose different jobs but could never change whether a particular job succeeded.</p>
+  <div id="audit" hidden>
+    <div class="audit-fields">
+      <label for="budget">Jobs there was time to try<input id="budget" type="number" min="1" max="10000" step="1" value="6" autocomplete="off"></label>
+      <label for="finished">Jobs actually completed<input id="finished" type="number" min="0" max="10000" step="1" value="5" autocomplete="off"></label>
+      <label for="refused">Jobs turned away<input id="refused" type="number" min="0" max="10000" step="1" value="3" autocomplete="off"></label>
+      <label for="loss">Attempts lost to review<input id="loss" type="number" min="0" max="10000" step="1" value="1" autocomplete="off"></label>
+    </div>
+    <div class="answer" aria-live="polite" aria-atomic="true"><h3 id="verdict"></h3><p id="explain-bound"></p></div>
+    <button type="button" id="reset-audit" class="reset">Restore the six jobs</button>
+  </div>
+  <noscript><p>With six places and five completions, spending one place on selection leaves room for at most five successes. There is no gain even if the reviewer chooses perfectly.</p></noscript>
+</section>
+<p>This is an upper limit for one period. You rarely know whether the people turned away would have succeeded. Keep quiet weeks in the record and compare like with like. Any review that changes the work itself deserves a separate assessment.</p>
+<p class="fine">All prices are illustrative. The calculations run here. Nothing you enter is sent anywhere or saved by this exploration.</p>
+</div>
+<footer><h2>Read alongside</h2>
+<p>If you downloaded the whole folder, you can read the <a href="paper.pdf">paper offline</a>. Section links open the edition on Science.</p>
+<ul><li><a href="https://science.experimentsin.ai/papers/project-priorities/">The opportunity cost of setting project priorities</a></li>
+<li><a href="https://science.experimentsin.ai/papers/project-priorities/#model">Three ways of choosing</a> · <a href="https://science.experimentsin.ai/papers/project-priorities/#speed">Hours and speed</a></li>
+<li><a href="https://science.experimentsin.ai/papers/project-priorities/#rights">Who pays for the next project?</a> · <a href="https://science.experimentsin.ai/papers/project-priorities/#together">The AI experiment</a></li>
+<li><a href="https://science.experimentsin.ai/papers/project-priorities/#permission">The right to decide</a> · <a href="https://science.experimentsin.ai/papers/project-priorities/#waves">Failures in waves</a> · <a href="https://science.experimentsin.ai/papers/project-priorities/#timing">The length of the queue</a></li>
+<li><a href="https://science.experimentsin.ai/papers/project-priorities/#queue">A test for the next meeting</a> · <a href="https://science.experimentsin.ai/papers/project-priorities/#audit-bound">The upper limit</a></li><li><a href="https://github.com/lawrencerowland/papers/tree/main/project-priorities">Download the exploration and check the calculations on GitHub</a></li></ul></footer>
+</article>
+</main>
+
+<script>// All jobs are worth £100 if completed. Monetary sums in the first scene
+// are integer pounds. Carry the probability of reuse in integer pence.
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  if (!el('workbench')) return;
+  const write = (id, str) => { el(id).textContent = str; };
+  const set = (id, n) => { el(id).value = String(n); };
+  const val = id => Number(el(id).value);
+  const cash = n => (n < 0 ? '−' : '') + '£' + Math.abs(n);
+  const cents = p => '£' + (Math.abs(p) / 100).toFixed(p % 100 ? 2 : 0);
+  const jobs = n => n + (n === 1 ? ' job' : ' jobs');
+  const units = n => n + (n === 1 ? ' attempt' : ' attempts');
+  const presets = {
+    'start-shift': [2, 1, 'Two hours are available. One hour buys a review or completes one job.'],
+    'free-hours': [6, 1, 'AI finishes the drawings four hours early. Six hours remain. A review still takes an hour.'],
+    'quick-jobs': [6, 3, 'Two hours remain. AI cuts each repair to twenty minutes. An hour of review now costs three repairs.'],
+    'both-faster': [6, 1, 'Two hours remain. Each repair takes twenty minutes. The review also takes twenty minutes.']
+  };
+  const plot = (name, n, r, high, total, explanation, selected) => {
+    const row = el('bars-'+name);
+    const blocks = [];
+    for (let i=0; i<10; i++) {
+      const cell = document.createElement('span');
+      if (i>=n) cell.className = 'spare';
+      else if (i<r) { cell.className = 'spent'; cell.textContent = 'R'; }
+      else {
+        const value = i-r<5 ? high : 100-high;
+        cell.className = value===50 ? 'even' : value>50 ? 'good' : 'poor';
+        cell.textContent = String(value);
+      }
+      blocks.push(cell);
+    }
+    row.replaceChildren(...blocks);
+    el('choice-'+name).setAttribute('data-best', String(selected));
+    write('amount-'+name,cash(total));
+    write('detail-'+name,explanation);
+  };
+  function calculate() {
+    const m=val('places'), h=val('accuracy'), price=val('fee');
+    el('spent').max=String(m);
+    const r=Math.min(val('spent'),m);
+    set('spent',r);
+    const recorded=val('capture'), valid=val('valid');
+    const values={places:jobs(m),spent:jobs(r),accuracy:h+'%',fee:cash(price),
+                  valid:valid+'%',capture:cash(recorded)};
+    for (const [id,label] of Object.entries(values)) {
+      write('value-'+id,label);
+      el(id).setAttribute('aria-valuetext',label);
+    }
+    write('odds','Five jobs have a '+h+'% chance and the other five a '+(100-h)+'% chance. Without a review, each looks equally promising.');
+    const reviewed = k => Math.min(5,k)*h + Math.max(0,k-5)*(100-h);
+    const b=50*m, a=reviewed(m-r), p=reviewed(m), offer=p-price;
+    const limit=p-Math.max(b,a);
+    const max=Math.max(b,a,offer);
+    plot('old',m,0,50,b,jobs(m)+' at £50 each on average.',b===max);
+    plot('team',m,r,h,a,(r ? 'R marks review time. ' : 'Review takes no working time. ')+jobs(m-r)+' can be done.',a===max);
+    plot('office',m,0,h,offer,cash(p)+' from '+jobs(m)+' less the '+cash(price)+' fee.',offer===max);
+    const labels=['Keep the agreed order','Ask the engineer','Pay the project office'];
+    const winners=labels.filter((_,i)=>[b,a,offer][i]===max);
+    write('best',winners.length===1 ? winners[0]+' for a saving of '+cash(max) :
+      winners.length===3 ? 'All three save '+cash(max) :
+      winners[0]+' or '+winners[1].toLowerCase()+'. Both save '+cash(max)+'.');
+    write('limit','The most to pay the office is '+cash(limit)+'. At that price it matches the better alternative.');
+    write('why','Better selection adds '+cash(p-b)+' at full capacity. Keeping the engineer at work saves '+cash(p-a)+' compared with her own review. The smaller amount sets the limit.');
+    const loss=Math.max(0,b-a), benefit=limit*valid, balance=benefit-100*(loss+recorded);
+    write('recap','Each team has time for '+jobs(m)+'. Review costs the time for '+jobs(r)+'. The fee above plays no part here.');
+    write('sacrifice',cash(loss));
+    write('write',cash(recorded));
+    write('saving',cents(benefit));
+    write('worth',!balance ? 'The two projects break even' : (balance<0?'Recording costs the two projects ':'Recording saves the two projects ')+cents(balance));
+    write('return',(a>b?'The next engineer would have reviewed the work anyway. A record saves her that time. ':a===b?'The next team would do equally well with either local choice. ':'The next team would have used the old list. A record improves its choice of jobs. ')+
+      'The record is worth '+cash(limit)+' when it applies. Allowing for a '+valid+'% chance gives '+cents(benefit)+'.');
+  }
+  function choose(id) {
+    const [m,r,text]=presets[id];
+    for (const name of Object.keys(presets)) el(name).setAttribute('aria-pressed',String(id===name));
+    set('places',m);
+    el('spent').max=String(m);
+    set('spent',r);
+    write('scenario',text);
+    calculate();
+  }
+  for (const id of Object.keys(presets)) el(id).addEventListener('click',()=>choose(id));
+  for (const id of ['places','spent','accuracy','fee','valid','capture']) {
+    el(id).addEventListener('input',()=>{
+      if (id==='places'||id==='spent') {
+        for (const name of Object.keys(presets)) el(name).setAttribute('aria-pressed','false');
+        write('scenario','Your own timings. Both sliders use the time it would take to complete a job.');
+      }
+      calculate();
+    });
+  }
+  function reset(alsoFuture) {
+    if (alsoFuture) { set('valid',80); set('capture',20); }
+    set('accuracy',80); set('fee',40); choose('start-shift');
+  }
+  el('reset-shift').addEventListener('click',()=>reset(false));
+  el('reset-both').addEventListener('click',()=>reset(true));
+  function day() {
+    const n=val('short');
+    const average=(s,l)=>(s*n+l*(10-n))/10;
+    const list=average(100,300), team=average(80,400);
+    const rigid=Math.max(list,team), local=average(100,400);
+    const office=average(160,420), price=45;
+    write('value-short',String(n));
+    el('short').setAttribute('aria-valuetext',n+' short days in every ten');
+    write('compulsory',cash(rigid));
+    write('local',cash(local));
+    write('standing',cash(office-price));
+    const response=x=>x>price?'buy':x<price?'decline':'break even';
+    const fixed=response(office-rigid), free=response(office-local);
+    write('advice',fixed===free?'Both directors '+fixed:'The directors disagree');
+    write('decision-cost','A fixed procedure justifies a fee of up to '+cash(office-rigid)+' a day. With a choice each morning the limit is '+cash(office-local)+'.');
+    write('comparison','Deciding each morning improves the local alternative by '+cash(local-rigid)+' a day. The office still delivers '+cash(office)+' before its fee.');
+  }
+  el('short').addEventListener('input',day);
+  el('reset-days').addEventListener('click',()=>{set('short',5);day();});
+  day();
+  const fields=['budget','finished','refused','loss'];
+  function audit() {
+    const values=fields.map(id=>el(id).value.trim()===''?NaN:val(id));
+    const [m,y,q,r]=values;
+    if (!values.every(n=>Number.isInteger(n)&&n>=0&&n<=10000)||m<1||y>m||r>m) {
+      write('verdict','Please check the four counts');
+      write('explain-bound','Use whole numbers from zero to 10,000. Allow time for at least one job. Completed jobs and time lost to review must each fit within the time available.');
+      return;
+    }
+    const best=Math.min(m-r,y+q), delta=best-y;
+    write('verdict',delta===0?'At best, a tie':delta>0?'At most '+jobs(delta)+' gained':'At least '+jobs(-delta)+' lost');
+    write('explain-bound','Review leaves room for '+units(m-r)+'. Even counting every job turned away as a possible success, at most '+best+' could be completed, compared with '+y+' on the original list.'+
+      (delta>0?' Whether any of the extra jobs would actually succeed remains unknown.':' Any case for review must rest on other benefits in this period.'));
+  }
+  for (const id of fields) el(id).addEventListener('input',audit);
+  el('reset-audit').addEventListener('click',()=>{fields.forEach((id,i)=>set(id,[6,5,3,1][i])); audit();});
+  reset(true); audit();
+  for (const id of ['workbench','future','daily','audit']) el(id).hidden=false;
+})();
+</script>
+</body></html>

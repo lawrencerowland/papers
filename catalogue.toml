@@ -45,6 +45,7 @@ whose-necessity = { summary = "Under Scott’s clause, a profile can recur in ev
 who-is-speaking = { summary = "Two claims can always agree on whether someone can say them truthfully and still have no possible speaker in common.", evidence = "[Lean](lean/who-is-speaking/) · [Finite checks](who-is-speaking/finite_checks.py)" }
 
 ["Project management and economics"]
+project-priorities = { summary = "When should an engineer stop work to set priorities? A project office has to beat the better of two local options.", evidence = "[Calculation](project-priorities/review.py) · [Exploration](https://science.experimentsin.ai/project-priorities/)" }
 empire-state-forecast = { summary = "The 9.54% comparison uses a later building cost. Restoring the 1929 estimate gives 7.90% with charges fixed.", evidence = "[Forecast](empire-state-forecast/forecast.py)" }
 empire-state-paced-work = { summary = "Two reconstructions fit the same twelve bars. After a delay, one keeps the finish in 24 of 48 trials, the other in just two.", evidence = "[Schedules](empire-state-paced-work/sequences.py)" }
 cost-of-stability = { title = "Why subsidise a project that already saves money?", summary = "Four hypothetical councils save £1 million together, yet need a £2 million subsidy to make even the best fixed split stable.", evidence = "[Calculation](cost-of-stability/verify.py)" }
