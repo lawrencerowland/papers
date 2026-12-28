@@ -1,0 +1,162 @@
+"""Clean build, axiom inventory, kernel replay, and statement-change controls.
+Requires Python >=3.10 and Mathlib v4.8.0 in Lean's search path. No downloads.
+"""
+from __future__ import annotations
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+ORDER = ["FamiliesOfSets","Interior","FamilyConclusion","NaturalTime","Blocks","Greedy","Growth","History","LimitsOfBlocks","Dynamics","InBothDirections","Idempotence","LongIntervals"]
+CHANGES = {
+  "idempotence": [
+    "⊆",
+    "⊇"
+  ],
+  "shifts": [
+    "n+t",
+    "n+t+1"
+  ],
+  "preserve": [
+    "⊆",
+    "⊇"
+  ],
+  "characterize": [
+    "dcS =",
+    "dcT ="
+  ],
+  "dual": [
+    "dual dcS",
+    "dual dcPS"
+  ],
+  "cross": [
+    "crossed dcS",
+    "crossed dcT"
+  ],
+  "realisation": [
+    "R ∈ dcS",
+    "Rᶜ ∈ dcS"
+  ],
+  "dynamics": [
+    "Minimal",
+    "¬ Minimal"
+  ],
+  "frequent": [
+    "∈ language",
+    "∉ language"
+  ],
+  "origin": [
+    "= true",
+    "= false"
+  ],
+  "allowed": [
+    "i ∈ R",
+    "i ∉ R"
+  ],
+  "growth": [
+    "n <",
+    "n ≥"
+  ],
+  "fill": [
+    "allowed R",
+    "allowed Rᶜ"
+  ],
+  "general": [
+    "⊆",
+    "⊇"
+  ],
+  "stretches": [
+    "piecewise A",
+    "piecewise Aᶜ"
+  ],
+  "witness": [
+    "∉ dcS",
+    "∈ dcS"
+  ]
+}
+
+
+def need(ok, detail):
+    if not ok:
+        raise RuntimeError(detail)
+
+
+def run(d, *args, fail=False):
+    env = os.environ.copy()
+    extra = os.pathsep.join(str(Path(p).resolve()) for p in env.get('LEAN_PATH','').split(os.pathsep) if p)
+    env['LEAN_PATH'] = str(d) + os.pathsep + extra
+    p = subprocess.run(args, cwd=d, env=env, text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    need((p.returncode == 1 if fail else p.returncode == 0), (args,p.returncode,p.stdout))
+    return p.stdout
+
+
+def build(d, source, own):
+    text = source.read_text(encoding='utf-8')
+    wanted = re.findall(r'^#print axioms\s+(\S+)',text,re.M)
+    if own:
+        declared = re.findall(r'^theorem\s+(\S+)',text,re.M)
+        need(len(wanted)==len(set(wanted))==len(declared)>0 and
+             all(a==b or a.endswith('.'+b) for a,b in zip(wanted,declared)),source)
+        need(not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|partial)\b',re.sub(r'/-.*?-/','',text,flags=re.S)),source)
+    shutil.copyfile(source,d/source.name)
+    out = run(d,'lean','-o',source.stem+'.olean',source.name)
+    need('warning:' not in out and 'error:' not in out, out)
+    found = []
+    for line in out.splitlines():
+        m = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])",line)
+        need(m is not None, (source,line))
+        deps = set(m.group(2).split(', ')) if m.group(2) else set()
+        need(deps <= {'propext','Classical.choice','Quot.sound'},line)
+        found.append(m.group(1))
+    need(wanted==found,(source,wanted,found))
+    print(f"  {source.stem:<19} {len(found):3} declarations audited",flush=True)
+    return len(found)
+
+
+def control(d, name):
+    lines = (ROOT/name).read_text(encoding='utf-8').splitlines()
+    (d/name).write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    need(not run(d,'lean',name).strip(), name)
+    regions = []
+    for idx,line in enumerate(lines):
+        if '-- TEST ' not in line:
+            continue
+        label = line.split('-- TEST ')[1]
+        old,new = CHANGES[label]
+        need(line.count(old)==1,line)
+        lines[idx]=line.replace(old,new)
+        nextblank=lines.index('',idx+1)
+        regions.append((idx+1,nextblank,label))
+    wrong='Altered'+name
+    (d/wrong).write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    out=run(d,'lean',wrong,fail=True)
+    errors = [int(n) for n in re.findall(r'^'+re.escape(wrong)+
+                    r':(\d+):\d+: error: (?:application )?type mismatch', out,re.M)]
+    need(len(errors)==len(regions)==out.count('error:') and
+         all(lo <= n <= hi for (lo,hi,_),n in zip(regions,errors)),out)
+    print(f"{name}: {len(errors)} correct statements accepted, {len(errors)} altered versions rejected",
+          flush=True)
+    return {label for _,_,label in regions}
+
+
+def main():
+    with tempfile.TemporaryDirectory(prefix='feedback-') as path:
+        d=Path(path).resolve()
+        version=run(d,'lean','--version').strip()
+        print(version,flush=True)
+        need('version 4.8.0,' in version,'Use Lean 4.8.0 with Mathlib v4.8.0')
+        need(set(ORDER)=={s.stem for s in (ROOT/'src').glob("*.lean")},ORDER)
+        n=sum(build(d,ROOT/'src'/(stem+'.lean'),True) for stem in ORDER)
+        print('Named theorems audited:',n,flush=True)
+        print(run(d,'lean','--run',str(ROOT/'Replay.lean'),*ORDER).strip(),flush=True)
+        tested=control(d,'Claims.lean')
+        need(tested==set(CHANGES),tested)
+        print('All requested checks passed.')
+
+
+if __name__=='__main__':
+    main()

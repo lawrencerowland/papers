@@ -1,0 +1,55 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  IVBase               13 declarations audited
+  Scott                19 declarations audited
+  Qualities            25 declarations audited
+  Calibration          15 declarations audited
+  Stranger             18 declarations audited
+  Indicators           24 declarations audited
+  Closure              23 declarations audited
+  Assembly             18 declarations audited
+  Bench                27 declarations audited
+  Minimal              10 declarations audited
+  Range                15 declarations audited
+  NoFavour             14 declarations audited
+  Decisions             8 declarations audited
+  Instrument           22 declarations audited
+  Isolation            16 declarations audited
+  Parity               12 declarations audited
+  Instruments          12 declarations audited
+  Rotors               13 declarations audited
+  Dial                  7 declarations audited
+  Slices               18 declarations audited
+  Palette              10 declarations audited
+  Donors               18 declarations audited
+  Legs                 11 declarations audited
+  Rigidity             10 declarations audited
+  Three                11 declarations audited
+  Minimum               5 declarations audited
+  Steps                 9 declarations audited
+  Worlds                8 declarations audited
+  Solo                  4 declarations audited
+  Costs                11 declarations audited
+  Square                7 declarations audited
+  Attain               16 declarations audited
+  Tally                 8 declarations audited
+  Bins                 13 declarations audited
+  Mass                  8 declarations audited
+  Merge                 9 declarations audited
+  TwoBins               8 declarations audited
+  Shift                13 declarations audited
+  Ranks                 9 declarations audited
+  FiniteReaders        11 declarations audited
+  Button                5 declarations audited
+  Finitary              7 declarations audited
+  Comparison            8 declarations audited
+  Tape                 21 declarations audited
+  AdaDisplay            8 declarations audited
+  Weight                9 declarations audited
+  MenuPrice             2 declarations audited
+  Faces                10 declarations audited
+  Contacts              6 declarations audited
+New named theorems, trays and lamps respectively: 318 35
+kernel replay successful (49 modules, 1681 constants, 670 unsafe or partial skipped, 613 theorem constants checked)
+Claims.lean: 14 correct statements accepted, 14 altered versions rejected
+InstallationClaims.lean: 9 correct statements accepted, 9 altered versions rejected
+All requested checks passed.

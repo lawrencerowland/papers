@@ -1,0 +1,7 @@
+Signed offsets and a common origin: 2286 lists of four samples, 220 with separate successes but no perfect common phase.
+Projection from independent choices: 4368 arrays, 3864 strict inclusions. Bad substitution accepts 4 where 6 is required.
+Repeated zero offset: 1/2 for the indicator and 1/4 after projection and repetition.
+Uniform row choice on finite cycles: 46912 arrays. Short-rank controls failed as required.
+Open half-turn bound: 133818 rational trials. A closed endpoint admits the repeated pair (1,1).
+Torus shear: 64 exact integrals. One shift gives 1/64 and opposite shifts together give 1/128.
+Finite checks completed.

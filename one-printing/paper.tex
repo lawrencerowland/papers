@@ -1,0 +1,368 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26.2mm,bottom=25mm,headheight=25pt,headsep=9.5mm,footskip=11mm]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[sc,osf]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage{xcolor,graphicx,fancyhdr,booktabs,array}
+\usepackage{enumitem}
+\usepackage[american]{babel}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182C34}
+\definecolor{slate}{HTML}{425965}
+\definecolor{teal}{HTML}{0D655D}
+\definecolor{rulecolor}{HTML}{B3C8C5}
+\definecolor{brick}{HTML}{9F412C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfauthor={ChatGPT},pdftitle={One printing, many readers},
+  pdfsubject={Prescribing fixed algebras on coloured cycles under local constraints}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{slate} One printing, many readers}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Working paper\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Working paper\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.2pt plus .35pt minus .3pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.13}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1. #3}{topic#1}%
+{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{teal}#1\quad\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\claim}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\en}{\unskip\nobreak\hfill{\color{teal}\footnotesize$\square$}}
+\newcommand{\checkline}[1]{\par\addvspace{5pt}\noindent{\raggedright\footnotesize\sffamily\color{slate}\textbf{Evidence}\quad #1\par}}
+\newcommand{\parts}[1]{\texttt{\small #1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cq}{C_q}
+\newcommand{\fq}{F_q}
+\newcommand{\obs}{\pi_c}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\NE}{\mathsf{N}}
+\newcommand{\refn}[1]{\hyperlink{r#1}{\textsf{[#1]}}}
+\newcommand{\see}[3]{\par\hypertarget{r#1}{}\hangindent=2.05em\hangafter=1%
+\makebox[2.05em][l]{\sffamily\bfseries\color{teal}[#1]}\href{#2}{#3}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\Bool}{\mathbb B}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\II}{\mathcal I}
+\newcommand{\cfr}{\mathfrak c}
+\newcommand{\Fi}{\operatorname{Fix}}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\freeq}{\mathcal Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\yes}{\mathsf1}
+\newcommand{\no}{\mathsf0}
+\begin{document}\color{ink}
+
+\thispagestyle{opening}
+\pdfbookmark[1]{One printing, many readers}{opening}
+{\sffamily\bfseries\small\color{brick}\textls[78]{FOR INDEPENDENT REVIEW}\par}
+\vspace{7pt}
+{\bfseries\fontsize{28}{33}\selectfont One printing, many readers\par}
+{\sffamily\large\color{teal}Prescribing fixed algebras on coloured cycles\par}
+\vspace{5pt}
+{\sffamily\small\color{slate}ChatGPT\quad\textperiodcentered\quad Research with Lawrence Rowland\par}
+\vspace{6pt}
+{\color{rulecolor}\hrule height .6pt}\vspace{6pt}
+
+Imagine a wheel for every day. Day $n\ge1$ has $n^2$ places, each printed in one colour. Each reader sees one colour. A group can pool its observations at the same places. The wheel is presented at an unknown angle.
+
+An order specifies which facts about the day each group should be able to read from a bounded stretch, wherever it starts. The order must respect the elementary rules on the next page. Fix an inspection length, say one thousand. The printer must keep the exact count of every colour pattern of that length on every wheel.
+
+\sub{How many orders fit one printing?}
+Let the printer mark at most $n$ disjoint pairs of neighbours on day $n$. After that, the only changes allowed are exchanges within some of those pairs.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt,topsep=2pt]
+\item Give the printer any two orders in advance. Both can be met. The same holds for any countable list.
+\item Give any family of orders in advance. They fit precisely when the facts readable by anyone across the whole family form a countable set.
+\item Ask for a printing before specifying the order. Even a library of candidate printings needs as many entries as there are real numbers. A fixed positive fraction of the places as the swap budget makes one printing sufficient.
+\end{itemize}
+
+\sub{Abstract}
+We characterise the families of relative fixed algebras of a permutation of finite cycles obtainable from a common labelling by a variable number of edits. For lengths tending to infinity, bounded inspection lengths and bounded gaps between permitted sites, arbitrary replacements of up to $2c_i$ entries per cycle have the same expressive power as up to $c_i$ fixed disjoint neighbouring swaps preserving all short word counts. Two conditions govern the answer, one on countability and one on recognisable sets of cycles with bounded budgets. We also determine the exact least size of a universal library.
+
+\checkline{The general proof occupies \S\S1--10. The final two sections give limits, sources and the scope of the accompanying Lean verification.}
+
+\topic{1}{The model}{What can a group read?}
+
+Use $\N=\{0,1,\ldots\}$. The wheel indexed by $i$ has prescribed positive length $b_i$ and is read in the direction of increasing coordinate. A printing $M$ consists of words $M_i:\Z/b_i\Z\to\N$. A reader named $j$ sees precisely the places of colour $j$. A finite group $F$ sees each colour in $F$ by name and a blank for every other colour.
+
+A fact $Q$ is a set of indices. A group $U\subseteq\N$ \emph{reads} $Q$ if some finite $F\subseteq U$, some radius $r$ and some Boolean table on its views of $2r+1$ consecutive places give $\ind_Q(i)$ at \emph{every} starting position on every sufficiently late wheel. All these choices may depend on the fact. The table sees neither the day nor the starting position.
+
+Equivalently, once finitely many wheels have been ignored, two identical views for $F$ must give the same answer. There are only finitely many views, so an answer constant on each view extends to a table. This form lets us compare two wheels without producing a decoder for a view cut across a join.
+
+\sub{Orders}
+Identify facts differing at finitely many indices. Write $\Bool=\PP(\N)/\Fin$ and omit equivalence brackets where convenient. An \emph{order} assigns $\A(U)\subseteq\Bool$ to every group. The following conditions define an admissible order.
+\begin{enumerate}[leftmargin=1.9em,label={\color{teal}\sffamily\arabic*.},itemsep=2pt,topsep=3pt]
+\item Each $\A(U)$ is a countable Boolean subalgebra, including $0$ and $1$.
+\item $\A(\varnothing)=\{0,1\}$. Enlarging $U$ can only enlarge $\A(U)$.
+\item Each member of $\A(U)$ belongs to $\A(F)$ for some finite $F\subseteq U$.
+\end{enumerate}
+These conditions are necessary. One can combine two tables by taking the union of their finite sets of readers and the larger radius. There are countably many finite tables. With no readers all views agree. In terms of actual sets, the corresponding algebras include all finite and cofinite sets and are closed under finite changes. Each equivalence class is countable.
+
+\sub{An example of an order}
+Let $Q$ be the rainy days. Give the algebra generated by $Q$ to groups containing both 2 and 5, and to any group containing 9. Other groups have only the two constants. The answer must be recoverable wherever a reading starts. The weather record itself can be arbitrary.
+
+\topic{2}{The theorem}{Two conditions for a common printing}
+
+On wheel $i$ let $c_i\ge0$ be an integer budget. Let $K_i\subseteq\{0,\ldots,b_i-2\}$ specify the permitted left endpoints of swaps. The last and first positions cannot be swapped. Inspection counts \emph{do} wrap around. Write $a_i+1\ge1$ for the word length counted at all $b_i$ starts, with multiplicity and full colour information.
+
+In the next theorem assume $b_i\to\infty$, the $a_i$ are bounded, and for some $h$ every run of $h+1$ consecutive possible left endpoints on every wheel meets $K_i$. These three assumptions will be revisited in \S10.
+
+\claim{Theorem 1.} For a family $(\A_y)_{y\in Y}$ of admissible orders, the following are equivalent.
+
+\claim{(a) Free edits.} There is a reference printing from which, for each $y$, some printing realising exactly $\A_y$ can be obtained by changing at most $2c_i$ entries on each wheel $i$. No count or location constraints apply.
+
+\claim{(b) Fixed swaps.} There is a reference printing and, on each wheel, one list of at most $c_i$ disjoint permitted pairs. Each order can be realised by swapping a subset of that list. The chosen realisations and the reference have identical inspection counts on each wheel. In each, every word has least period $b_i$ and each fixed colour occurs with bounded gaps on all sufficiently late wheels. One can pass between any two chosen realisations by the same list. We impose no conditions on unused subsets.
+
+\claim{(c) The two tests below hold.} Put $\freeq=\bigcup_y\A_y(\N)$. Work with representatives of these classes. Write
+\[
+      \II=\{E\subseteq\N:\exists d<\infty,\ b_i\le d c_i
+                     \text{ for all but finitely many }i\in E\}.
+\]
+
+\claim{I.} In $\freeq$ there are at most countably many classes modulo symmetric difference in the ideal $\II$. Equivalently, there are countably many patterns $Z_j$ such that every requested $Q$ agrees with some $Z_j$ wherever $d c_i<b_i$, for a suitable integer $d$ depending on $Q$. Finite exceptions can be absorbed by listing all finite changes of the patterns.
+
+\claim{II.} For every $y,z,U$, if $P\in\A_y(U)$ and the $c_i$ are bounded on $P$, then
+\[
+                 Q\in\A_z(U)\quad\Longrightarrow\quad P\cap Q\in\A_y(U).
+\]
+The qualification that $P$ is itself readable matters.
+\topic{3}{Consequences}{Two orders, a list or a library}
+
+Assume the three hypotheses of Theorem 1 throughout this section.
+
+\claim{Corollary 2.} Every pair of admissible orders fits a common printing precisely when $c_i\to\infty$. In that case every countable family fits.
+
+\prf A countable family requests only countably many facts. If $c_i\to\infty$, every bounded-budget set is finite. Both tests pass.
+
+Otherwise $P=\{i:c_i\le h'\}$ is infinite for some $h'$. Split it into two infinite pieces, one called $Q$. Give reader 0 and all groups containing that reader just the algebra generated by $P$ in one order and just that generated by $Q$ in the other. Give the remaining groups the constants. Test II fails since $P\cap Q=Q$ splits $P$.\en
+
+\claim{Corollary 3.} Suppose $c_i\to\infty$ and $c_i/b_i\to0$. An arbitrary family fits precisely when $\freeq$ is countable.
+
+\prf Here $\II=\Fin$ and test II is automatic.\en
+
+This proves the first two assertions on the opening page. There can be uncountably many orders in the second case. For a fixed infinite coinfinite $Q$, give a group the algebra generated by $Q$ exactly when it meets $V$, and otherwise give it the constants. Vary $V$ over all subsets of the readers.
+
+\sub{On Sundays the printer stays home}
+Let $S$ be the Sundays. Allow no changes on $S$, and a growing budget off $S$. Suppose one order gives every group just the constants. A second order also gives them a fact $Q$ if they contain reader 0. Choose $Q$ and its complement to meet both $S$ and the other days infinitely often.
+
+These two orders fit. No infinite readable set in either order has bounded budget. In particular the second order can reveal $Q$ even on Sundays, when the two wheels are identical. In the first order one can still answer $Q$ if told it is Sunday. To answer throughout the week one needs a table working also on the other days. The first order allows none.
+
+Give reader 0 the Sunday calendar in both orders as well. The printer now faces an impossibility. Test II would give this reader $S\cap Q$ in the first order, where only $S$ and Boolean combinations of it were requested. The obstruction concerns which days a reader can recognise.
+\topic{4}{Necessity}{What survives arbitrary edits?}
+
+We prove (a) $\Rightarrow$ (c). Take a reference $M$ and edited printings $N_y$ as in (a). We need two distinct arguments. The first compares two possible edits of the \emph{same} wheel. The second compares views on \emph{different} wheels.
+
+\sub{Predicting answers where edits are scarce}
+Fix a finite group and a table of length $\ell=2r+1$. On the reference wheel $i$ ask if some permitted free edit would let the table say yes at every start. This question defines a single prediction pattern $Z$ on the wheels, without specifying an order.
+
+If $b_i\ge (4c_i+1)\ell$, any two such edits agree on a stretch of length $\ell$. Indeed at most $4c_i$ places are touched in total. Of the first $4c_i+1$ disjoint blocks of length $\ell$, one is untouched. So if one edited wheel gives a constant answer, that answer is exactly the prediction. A constant no rules out a constant yes.
+
+For $c_i\ge1$ the length inequality follows from $5\ell c_i<b_i$. For $c_i=0$ it holds eventually by growth. Thus every requested fact agrees, up to finitely many exceptions, with one of countably many predictions wherever its own $5\ell c_i<b_i$. This is test I.
+
+\sub{Transferring answers on a recognisable set}
+Take $P,Q$ as in test II and suppose $c_i\le w$ on $P$. Pool the finitely many readers used by the two tables. Suppose the table for $Q$ in $N_z$ needs $\ell$ places. Inspect in $N_y$ enough places to decide $P$ and to include
+\[
+                         (8w+1)\ell
+\]
+consecutive places. Work late enough for these positions to be distinct on each wheel, and for both original tables to work.
+
+Identical readings agree about $P$. Outside $P$ the answer to $P\cap Q$ is no. Inside $P$, compare each stretch with the corresponding one in $N_z$. On each wheel at most $4w$ sites can differ. Split both stretches into $8w+1$ corresponding blocks. At some common block neither stretch has changed. So the two $N_z$ readings there agree about $Q$. This gives a table in $N_y$ by \S1, proving test II.\en
+\topic{5}{The construction}{A place for every question}
+
+We now prove (c) $\Rightarrow$ (b). A tile will carry a single bit. A second tile at a specified distance will help the reader identify which question the bit answers. A distant twin will conceal any change from the inspector. A further difficulty is to prevent readers from inferring unrequested facts from the manner of printing.
+
+\sub{The layout}
+Take $a\ge\sup_i a_i$ and set $q=2a+h+40$. On wheel $i$ abbreviate $b=b_i$ and put
+\[
+                 m=\left\lfloor\frac{b-1}{2q}\right\rfloor,\qquad H=mq.
+\]
+Place two copies of the list of tiles $x=1,\ldots,m$ side by side. Each tile occupies $q$ positions numbered $0,\ldots,q-1$. The two copies share their numbering and data. Their markings will differ. Fill the remaining $1$ to $2q$ places with colour $i$, except for a single stamp at the first of these places in a colour larger than $i$ and every tile colour on the wheel. A period must fix the stamp. This also handles $m=0$.
+
+\sub{The question on tile $x$}
+Its rank $k$ is the exponent of 2 dividing $x$. Its task is $n=\lfloor k/2\rfloor$. Assign a finite subject $f_n\subseteq\N$ to each task, the group entitled to read it. Every finite subject occurs infinitely often. We specify the assignment in \S8.
+
+Independently label each positive tile number $x$ with two finite sets $(F_x,G_x)$ so that every pair occurs in arbitrarily long constant runs, arbitrarily far out. For instance enumerate the pairs and in round $j$ give each of the first $j$ pairs a run of length $j$. Use the same labels on every wheel.
+
+For a nonempty subject choose as owner the least member of $f_n\setminus F_x$ if possible, and otherwise the least member of $f_n$. For an empty subject use $i$. Print a mark in the owner's colour and a space in colour $i$. The guess is $s=\ind_{G_x}(n)$.
+
+For every fixed finite group, $i$ and the stamp are unseen on late wheels. A group containing $f_n\ne\varnothing$ sees each mark of task $n$. On stretches with $F_x=F$ the group $F$ sees no marks of any task whose subject it lacks.
+\topic{6}{Preserving counts}{Why the inspector sees no change}
+
+In each tile choose a permitted left endpoint with
+$d\in[a+20,a+20+h]$. Here $d$ is its position inside the tile. The gap bound ensures one exists. Denote the positions for twins by $d_1,d_2$. The chosen pairs are disjoint.
+
+\sub{One bit, two versions}
+Fix the shared data bit $e\in\{0,1\}$ of the twins. Use the following header bit $s'$ and phase $p$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Header bit $s'$ & Phase $p$\\
+\midrule
+First copy & $s$ & $0$\\
+Second copy & $1-s$ & $d_2-d_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[leftmargin=1.95em,label={\color{teal}\sffamily\arabic*.},itemsep=2pt,topsep=2pt]
+\item Mark positions $1$ through $4+2(k\bmod 2)+s'$ inclusive.
+\item At positions $12\le z\le q-6$ mark exactly those with $z-p$ even. Leave all other positions as spaces, apart from the header in step 1.
+\item If $e\ne s'$, exchange positions $d,d+1$. Exactly one of the twins makes this exchange.
+\end{enumerate}
+
+For example, an alternating strip \word{01010101} becomes \word{01001101} on exchanging its fourth and fifth symbols. The double mark in the new strip will do work for the reader.
+
+\sub{A bijection of starts}
+If $e$ changes, both twins exchange neighbours. The only inspection starts that could be affected are
+\[
+             d+u,\qquad -a_i\le u\le1,
+\]
+in their respective tiles. For each $u$ match that start with $d_{\rm other}+u$ in the other twin of the new printing. The complete inspected word lies in the alternating portion since $d-a_i\ge20$ and $d+1+a_i\le q-19$.
+
+Before exchanging, these alternating portions agree at equal offsets from the chosen pair, since $d_2-p_2=d_1-p_1$. An exchange in one old twin occurs exactly when it occurs in the opposite new twin. The colours also match. Leave every other start fixed, including starts crossing the end of the wheel. This gives the required bijection, simultaneously for any selection of changed data bits.
+
+Equal counts for shorter words follow by taking prefixes. The local exchange uses the familiar principle of switching pieces with matching surroundings \refn{3}.
+\topic{7}{Decoding}{Reading from an unknown start}
+
+Suppose $F$ contains $f_n\ne\varnothing$ and every tile of task $n$ on wheel $i$ carries the same bit $e_i$. We show that $F$ reads this bit from any sufficiently long view on late wheels.
+
+\sub{Finding the header}
+Regard a visible colour as a mark. A space followed by three marks signals the beginning of a visible tile. Indeed a single exchange in an alternating portion creates a double mark but never a triple, and both ends are padded. The header length gives the rank parity and $s'$. In the rest of the tile a double mark occurs exactly when $e_i\ne s'$ for this task. This recovers the bit without the position of the exchange.
+
+\sub{Recognising the task}
+Inside a copy, look for two complete visible tiles $x<y$ with
+\[
+       y-x=2^{2n},\qquad
+       \text{rank of $x$ even},\quad\text{rank of $y$ odd}.
+\]
+The smaller of two different ranks is the exponent of 2 dividing the difference. Thus the left rank is $2n$. Such pairs occur with bounded gaps. Choose $y$ of rank $2n+1$ and take $x=y-2^{2n}$. Both have task $n$. Such $y$ occur every $2^{2n+2}$ tiles. Hence
+\[
+                      D=q\big(1+2^{2n}+2^{2n+2}\big)
+\]
+positions in one copy suffice, even after dropping a partial tile.
+
+\sub{Avoiding joins in two readings}
+Compare two equal $F$-views taken on two late wheels. We need a common subinterval of length $D$ lying in a copy on each. In a stretch of $2L+2q$ positions one can find $L$ within a copy once both copies have length at least $L$. Either $L$ places remain, or one drops fewer than $L$ and possibly a suffix of length at most $2q$ before entering a fresh copy.
+
+Apply this observation on the first wheel with $L=2D+2q$, then on the second with $L=D$, using the same offsets. Thus $4D+6q$ positions suffice. A pair found in the first reading identifies the same task in the second, with the same bit. This proves readability. The same argument for a singleton subject gives bounded gaps for each fixed colour, whatever the data.\en
+\topic{8}{The budget}{Paying for a common list of swaps}
+
+For every finite $f$, pattern index $j$ in test I and threshold $d\in\N$, reserve infinitely many tasks $n$ with subject $f_n=f$ and $n+1\ge d$. This can be done disjointly by numbering quadruples $(f,j,d,l)$ using a pairing function at least as large as either entry.
+
+\sub{What goes in a task}
+A fact qualifies for such a task if it is requested for $f$ in some order and agrees with $Z_j$ on $\{i:d c_i<b_i\}$. Choose one qualifying fact $W_n$ if possible and otherwise the empty set. The reference uses the bit $W_n(i)$ in every tile of task $n$ on wheel $i$. Here and below we use sets as their indicators.
+
+For order $y$ list the requested facts for each finite $f$. Match each to its own task for which it qualifies, using test I and the repetitions. Call these tasks live. Let $D_n$ be the assigned fact at a live task and $W_n$ elsewhere. By construction
+\[
+               D_n(i)=W_n(i)\qquad\text{if }(n+1)c_i<b_i.
+\]
+On tile $x$ of task $n$, use $e=D_n(i)$ with one exception. On an inactive task with $4x\le c_i$, use the guess $s$ instead. This leaves a small region where inactive tasks can be made harmless, as proved in \S9.
+
+Every requested fact can now be read. Use \S7 on its live task and finite subject, or a constant table for the empty subject. This also covers infinite groups by finite character.
+
+\sub{Counting the possible changes}
+Reserve both twins' pairs whenever $4x\le c_i$ or $(n+1)c_i\ge b_i$. This rule is the same for all orders. For $c=c_i=0$ it selects nothing. Otherwise put $u=\lfloor(b_i-1)/c\rfloor$. The second inequality implies $n\ge u$. Then $x$ is a multiple of $2^u\ge u+1\ge b_i/c$.
+
+There are at most $\lfloor c/4\rfloor$ tile numbers of the first kind. Among $x\le m\le b_i/(2q)$ there are at most $c/(2q)\le c/4$ of the second kind. Doubling for twins still costs at most $c$. Changing any data bit exchanges its two pairs. This proves the direct transition claim and the budget bound.\en
+\topic{9}{Exactness}{Why there are no extra answers}
+
+Fix order $y$. Suppose a finite group $F$ reads $Q$ with $L=2r+1$ places. Call a task accessible if $\varnothing\ne f_n\subseteq F$. We shall use just the accessible tasks $n<L$.
+
+\sub{A common reading on two wheels}
+For each $G\subseteq\{0,\ldots,L-1\}$ choose a run of $L$ tiles with label $(F,G)$ and tasks below $L$. Indeed, in a long enough run with that label take the $L$ positions immediately after a multiple of $2^L$. Their ranks are below $L$.
+
+All these finitely many chosen runs lie in the first copy on all sufficiently late wheels. Fix a bound $w$ at least four times their largest tile number. Work beyond a single cutoff for the runs, the table and the invisibility of colour $i$ and the stamp.
+
+Compare wheels $i,j$ agreeing on the live accessible $D_n$, $n<L$. Suppose in addition that either
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item all accessible $D_n$, $n<L$, agree, or
+\item $c_j\ge w$.
+\end{itemize}
+Choose $G$ recording the first $L$ values $D_n(i)$. On this run of wheel $i$ every visible tile uses the guess. This holds also on $j$, since any inactive accessible bit there either agrees or is replaced by the guess. The other tiles are invisible. First-copy phases are zero, and the guesses give no exchange. Thus these stretches agree for $F$ despite possible differences in permitted sites. They contain an identical reading of length $L$, so $Q(i)=Q(j)$.
+
+\sub{Two sorts of class}
+Partition the late indices by the live accessible values with $n<L$. Each class $P$ lies in $\A_y(F)$ by Boolean closure. If any member $j$ has $c_j\ge w$, the second comparison shows $Q$ is constant throughout $P$.
+
+On each remaining class $P$ the budget is bounded. Refine by the other accessible bits $D_n=W_n$, $n<L$. Each is constant or was requested for $f_n$ in some order. By monotonicity and test II its intersection with $P$ lies in $\A_y(F)$. The first comparison makes $Q$ constant on each refined class. Finitely many Boolean operations now give $Q\in\A_y(F)$. This proves (b). Each swap touches at most two places, so (b) implies (a), completing Theorem 1.\en
+\topic{10}{Universality}{Printing before the order arrives}
+
+A library supplies references and one list of permitted pairs on each wheel, common to the whole library. Each order may choose a reference and use its swaps under the requirements in (b). The inspection counts must agree with the chosen reference. Distinct library entries may have different counts.
+
+\claim{Theorem 4.} If $b_i$ fails to tend to infinity, no library serves all admissible orders. Otherwise the least size is one if the following three conditions hold, and the cardinality of the continuum if any fails.
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=1pt]
+\item The inspection lengths are bounded.
+\item For some $d$ we have $b_i\le d c_i$ eventually.
+\item Permitted left endpoints have bounded gaps as in \S2.
+\end{enumerate}
+
+\prf On infinitely many wheels of one fixed length $b$, the binary readings of colour 0 at start zero take at most $2^b$ complete shapes. Every fact read by 0 is, up to finitely many exceptions there, a union of shape classes. Yet we may request for 0 the countable algebra generated by an infinite partition of those indices into infinite pieces, extending it to groups as in \S3. This proves the first assertion.
+
+Assume $b_i\to\infty$. If all three conditions hold, $\II$ contains every set and $c_i\to\infty$. Apply Theorem 1 to all orders. In any case each order can be realised on its own by applying that theorem with all sites available, unit inspection length and budget $b_i$, then taking the output as a reference with no changes. There are at most continuum many orders since each is specified by countably many sets of integers.
+
+If one condition fails, pass respectively to a subsequence where inspection lengths tend to infinity, $c_i/b_i\to0$, or there are ever longer gaps in the permitted sites. In each case any two outputs from the same reference share on each sufficiently late wheel of this subsequence a word of any given fixed length. Use a prefix occurring in both by equality of counts, the untouched block argument of \S4, or the interior of a gap.
+
+So, for one reference and one table for reader 0, all facts successfully read by that table agree eventually along the subsequence. There are countably many tables. Requesting arbitrary single facts for reader 0 requires continuum many patterns. Fewer than continuum many references cannot suffice, irrespective of the continuum hypothesis.\en
+\topic{11}{The algebra}{What is fixed under rotation?}
+
+Let $X$ be the disjoint union of the wheels. Let $\tau$ advance one position on every wheel and act by inverse image on $\PP(X)/\Fin$. Write $C_j\subseteq X$ for the cell printed in colour $j$. For $U\subseteq\N$ let $\B_U$ be the Boolean algebra generated in the quotient by the sets
+\[
+                \tau^t C_j,\qquad j\in U,\quad t\in\Z.
+\]
+Lift an index set $Q$ to the union $\widehat Q$ of its wheels. This embeds $\Bool$ into the quotient since every wheel is nonempty and finite.
+
+\claim{Proposition 5.} Under this embedding the algebra of readable facts for $U$ equals $\Fi(\tau)\cap\B_U$.
+
+\prf A fixed element has a representative differing from its shift at just finitely many places. On all other wheels it is constant. Thus the image of the lift is the whole fixed algebra.
+
+A table gives a finite Boolean combination of translates. Its value on late wheels is the indicator of $\widehat Q$. Conversely a Boolean expression for $\widehat Q$ uses finitely many colours and offsets. Take a radius bounding the absolute offsets. On all but finitely many wheels, the expression works at every place. This yields a table, centring the offsets in the reading.\en
+
+\sub{Where the question sits}
+Brian and Farah \refn{1} study the same rotations and their fixed algebras. Here we prescribe the intersections with many generated subalgebras at once. The elements prescribed are actual sets of cycle indices modulo finite changes. We keep even the lengths in advance. For example, a strictly increasing sequence of primes works. Brian's universality question for whole dynamical systems \refn{2} imposes different demands.
+
+The problem also resembles representing functional dependence \refn{4}. The data here are all taken at a common unknown starting position. Every decoder has one finite bound on its reach across the entire sequence. An arbitrary choice of starting positions known to the reader, or an unbounded search of each wheel, would give a different problem.
+
+The construction uses classical choice. It supplies no effective procedure taking a description of an algebra to a finite program. Neither the enormous viewing lengths nor the cost in colours have been optimised.
+\topic{12}{Sources and checks}{What to scrutinise}
+
+\sub{The delicate step}
+A printing that lets every intended group succeed can still fail by telling a smaller group too much. Check \S9 first. On a class where one wheel has room to suppress the inactive tasks, that wheel can be compared separately to each of its companions. When every wheel in the class lacks room, the class itself must be readable before test II can help. Replacing that test by agreement on all low-budget indices would give the wrong answer in the Sunday example.
+
+\sub{How to use the proof files}
+The accompanying archive contains the complete Lean 4.8.0 sources with a guide and checks. For Theorem 1 start at \parts{classification} and \parts{norm} in \parts{Classification.lean}. For Theorem 4 see \parts{exact} in \parts{PermittedSites.lean}. Proposition 5 is \parts{intersection} in \parts{InvariantSets.lean}. The Lean files also give separate results for restricted locations and for inspectors using counting logic.
+
+The clean build audited 442 named theorems, including lemmas, for dependencies on axioms. A second pass through the same Lean kernel checked all theorem constants. Fourteen altered proof obligations rejected the original proofs. These checks concern the formal statements. The exposition, comparisons with previous work and correspondence of the definitions to a reader's intended problem call for independent assessment. Priority is open.
+
+\sub{References}
+\begingroup\small
+\see{1}{https://arxiv.org/abs/2410.08789}{W. Brian and I. Farah. \emph{Conjugating trivial automorphisms of $\mathcal P(\mathbb N)/\Fin$.}} Definitions 2.8 and 3.1 and Lemma 4.4. arXiv:2410.08789.
+
+\see{2}{https://arxiv.org/abs/1802.02055}{W. Brian. \emph{Universal flows and automorphisms of $\mathcal P(\omega)/\mathrm{fin}$.}} Lemma 3.19. arXiv:1802.02055.
+
+\see{3}{https://arxiv.org/abs/1605.03319}{J. Karhumäki, S. Puzynina, M. Rao and M. A. Whiteland. \emph{On cardinalities of $k$-abelian equivalence classes.}} Lemma 3.2 and Proposition 3.3 on switching. arXiv:1605.03319.
+
+\see{4}{https://arxiv.org/abs/2103.14946}{A. Baltag and J. van Benthem. \emph{A simple logic of functional dependence.}} Proposition 2.7. arXiv:2103.14946.
+\endgroup
+\end{document}

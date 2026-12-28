@@ -1,0 +1,5 @@
+16384 support masks, 114688 buffered placements and windows checked
+64 periodic supports, 497152 long windows in nested words checked
+shortest-first fails on [3,15) with the same endpoints
+  shortest 10111111111111111111101
+  longest  10110110110110110111101

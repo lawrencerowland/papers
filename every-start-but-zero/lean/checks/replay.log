@@ -1,0 +1,15 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  Marks                13 declarations audited
+  Ranges               13 declarations audited
+  SmallBlocks           9 declarations audited
+  Copying               8 declarations audited
+  Origin                6 declarations audited
+  Uniform               7 declarations audited
+  Witness               7 declarations audited
+  Returning             6 declarations audited
+  Boundary              3 declarations audited
+  ShiftProblem          9 declarations audited
+Named theorems audited: 81
+kernel replay successful (10 modules, 261 constants, 87 unsafe or partial skipped, 101 theorem constants checked)
+Claims.lean: 14 correct statements accepted, 14 altered versions rejected
+All requested checks passed.

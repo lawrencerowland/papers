@@ -1,0 +1,9 @@
+Nine places: equal counts through length 5, different at length 6
+1664 local tile checks
+2400 local pair comparisons
+793 places: 128 payloads with the same length-6 counts, 8128 pairwise transitions
+Identical header guesses in paired tiles: failed as expected
+Omitting phase correction: the stated matching fails
+10051 length and budget combinations
+First seven addresses recovered from pairs of header parities
+Finite consistency checks passed. General statements require the proofs.

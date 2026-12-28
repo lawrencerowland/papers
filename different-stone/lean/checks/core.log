@@ -1,0 +1,29 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  Isolation            16 declarations audited
+  Parity               12 declarations audited
+  Slices               18 declarations audited
+  Palette              10 declarations audited
+  Donors               18 declarations audited
+  Legs                 11 declarations audited
+  Rigidity             10 declarations audited
+  Three                11 declarations audited
+  Minimum               5 declarations audited
+  Steps                 9 declarations audited
+  Solo                  4 declarations audited
+  Costs                11 declarations audited
+  Square                7 declarations audited
+  Attain               16 declarations audited
+  Tally                 8 declarations audited
+  Bins                 13 declarations audited
+  Mass                  8 declarations audited
+  Merge                 9 declarations audited
+  TwoBins               8 declarations audited
+  Shift                13 declarations audited
+  Ranks                 9 declarations audited
+  Finitary              7 declarations audited
+  Weight                9 declarations audited
+  Faces                10 declarations audited
+New named theorems, trays and lamps respectively: 233 19
+kernel replay successful (24 modules, 891 constants, 441 unsafe or partial skipped, 309 theorem constants checked)
+Claims.lean: 14 correct statements accepted, 14 altered versions rejected
+All requested checks passed.

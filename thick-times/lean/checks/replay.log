@@ -1,0 +1,11 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  Words                33 declarations audited
+  TimeSet              14 declarations audited
+  Delays                6 declarations audited
+  DynamicalSystems     18 declarations audited
+  Counterexample       20 declarations audited
+  Statement            12 declarations audited
+Named theorems audited: 103
+kernel replay successful (6 modules, 267 constants, 72 unsafe or partial skipped, 124 theorem constants checked)
+Claims.lean: 10 correct statements accepted, 10 altered versions rejected
+All requested checks passed.

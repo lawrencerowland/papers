@@ -1,0 +1,19 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+Required Thick-times sources and replay code verified.
+  Words                33 declarations audited
+  TimeSet              14 declarations audited
+  Delays                6 declarations audited
+  DynamicalSystems     18 declarations audited
+  Counterexample       20 declarations audited
+  Statement            12 declarations audited
+Base theorems audited: 103
+  Shorten               8 declarations audited
+  OneCompact            4 declarations audited
+  SigmaAndCompact       3 declarations audited
+  Deadlines             5 declarations audited
+  Windows               8 declarations audited
+  StrongPartition       5 declarations audited
+Named theorems audited: 33
+kernel replay successful (12 modules, 334 constants, 79 unsafe or partial skipped, 162 theorem constants checked)
+Claims.lean: 8 correct statements accepted, 8 altered versions rejected
+All requested checks passed.

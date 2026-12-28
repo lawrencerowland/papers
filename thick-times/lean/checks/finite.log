@@ -1,0 +1,8 @@
+Block lengths: [1, 14, 1652, 21842744]
+length 1: checked 1 pairs, delay 3; reversed offsets failed 0 times
+length 14: checked 196 pairs, delay 406; reversed offsets failed 91 times
+length 1652: checked 2729104 pairs, delay 5459860; reversed offsets failed 1364538 times
+length 1: 1 join starts, 20 distinct windows, both signs, every residue
+length 14: 14 join starts, 20 distinct windows, both signs, every residue
+Sliding windows in W3: 43678882 signed cases, all 14 residues
+Finite checks passed. These are sanity tests, not a proof of the infinite claims.

@@ -1,0 +1,18 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  FamiliesOfSets        7 declarations audited
+  Interior              7 declarations audited
+  FamilyConclusion      3 declarations audited
+  NaturalTime           5 declarations audited
+  Blocks                7 declarations audited
+  Greedy                4 declarations audited
+  Growth                2 declarations audited
+  History               7 declarations audited
+  LimitsOfBlocks        5 declarations audited
+  Dynamics              6 declarations audited
+  InBothDirections      4 declarations audited
+  Idempotence           5 declarations audited
+  LongIntervals         3 declarations audited
+Named theorems audited: 65
+kernel replay successful (13 modules, 205 constants, 34 unsafe or partial skipped, 94 theorem constants checked)
+Claims.lean: 16 correct statements accepted, 16 altered versions rejected
+All requested checks passed.

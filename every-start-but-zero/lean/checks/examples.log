@@ -1,0 +1,15 @@
+W0 to W3
+.
+.RRBB
+.RRBBRBBRRRBBRRBRRBBBRRBB
+.RRBBRBBRRRBBRRBRRBBBRRBB.RRBBRBBRRRBBRRBRRBBBRRBB.RRBBRBBRRRBBRRBRRBBBRRBB.BBRRBRRBBBRRBBRBBRRRBBRR.BBRRBRRBBBRRBBRBBRRRBBRR
+Lengths [1, 5, 25, 125, 625, 3125, 15625, 78125, 390625, 1953125]
+3906 variants checked at all internal scales
+7810 selected copies checked in two orientations
+Global boundary check through length 1953125
+Required copies found at every aligned block on all nine levels
+Agreement after the containing prefix for 3124 positive shifts
+27500 nonvacuous tests of the forbidden red pair
+Failure with unexchanged tail at offset 1
+A single copy per orientation fails the specified survival test
+Finite checks passed.

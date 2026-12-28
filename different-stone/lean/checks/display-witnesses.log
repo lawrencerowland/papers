@@ -1,0 +1,16 @@
+6 21 menu both blue-blue 0 1 watch (0, 3) same present 49
+6 22 counts both blue-blue 0 1 watch (0, 3) same present 49
+6 40 balanced both blue-blue 0 1 watch (0, 3) same present 49
+7 14 menu both blue-blue 0 1 watch (0, 4) same present 19
+7 18 counts both blue-blue 0 1 watch (0, 5) same present 27
+7 24 balanced both blue-blue 0 1 watch (0, 6) same present 19
+8 10 menu both blue-blue 0 1 watch (1, 7) same present 153
+8 12 counts both blue-blue 0 1 watch (1, 7) same present 153
+8 16 balanced both blue-blue 0 1 watch (1, 7) same present 89
+Distinct settings
+7 15 menu both blue-blue 0 1 watch (3, 6) same present 46
+7 20 counts both blue-blue 0 1 watch (1, 5) same present 102
+7 32 balanced both blue-blue 0 1 watch (0, 4) same present 25
+8 10 menu both blue-blue 0 1 watch (1, 7) same present 153
+8 12 counts both blue-blue 1 2 watch (1, 7) same present 153
+8 16 balanced both blue-blue 0 1 watch (1, 7) same present 89

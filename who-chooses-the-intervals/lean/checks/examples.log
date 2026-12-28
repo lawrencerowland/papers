@@ -1,0 +1,9 @@
+Complementary bit counts checked: 131070
+Short obstruction cases: 525344
+m=1, r=2, 17 terms, pinned=False, tested sums: 153
+m=1, r=2, 17 terms, pinned=True, tested sums: 153
+m=3, r=8, 17 terms, pinned=False, tested sums: 65535
+m=3, r=8, 17 terms, pinned=True, tested sums: 65535
+m=5, r=32, 17 terms, pinned=False, tested sums: 131071
+m=5, r=32, 17 terms, pinned=True, tested sums: 131071
+All finite checks passed.

@@ -1,0 +1,22 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  Schedules            36 declarations audited
+  Readings             26 declarations audited
+  CircularWords        23 declarations audited
+  Decoding             26 declarations audited
+  Limits               27 declarations audited
+  Rotations            11 declarations audited
+  InvariantSets        31 declarations audited
+  Counting             31 declarations audited
+  Variables            33 declarations audited
+  Adjacency            14 declarations audited
+  LibrarySize          22 declarations audited
+  Stability            19 declarations audited
+  TwoHalves            47 declarations audited
+  Deciphering          23 declarations audited
+  PermittedSites       29 declarations audited
+  Families             16 declarations audited
+  Classification       28 declarations audited
+Named theorems audited: 442
+kernel replay successful (17 modules, 1430 constants, 430 unsafe or partial skipped, 614 theorem constants checked)
+Claims.lean: 14 correct statements accepted, 14 altered versions rejected
+All requested checks passed.

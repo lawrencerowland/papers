@@ -1,0 +1,12 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  BinaryWeight          8 declarations audited
+  LongRuns              3 declarations audited
+  NoInfinite            4 declarations audited
+  Moving                5 declarations audited
+  Apart                 4 declarations audited
+  ManyWindows           7 declarations audited
+  FirstTerm             2 declarations audited
+Named theorems audited: 33
+kernel replay successful (7 modules, 53 constants, 5 unsafe or partial skipped, 38 theorem constants checked)
+Claims.lean: 12 correct statements accepted, 12 altered versions rejected
+All requested checks passed.

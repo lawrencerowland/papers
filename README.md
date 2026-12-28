@@ -4,6 +4,48 @@ Selected working papers from [Experiments in AI](https://experimentsin.ai/librar
 
 Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
 
+## [The last intersection](last-intersection/)
+
+*Topological dynamics* · **Working paper · Awaiting independent review** · Which days can we take as a fresh start? Saving one intersection for the end gives a proposed affirmative answer to Glasscock and Le’s Question 7.6.
+
+[PDF](last-intersection/paper.pdf) · [Markdown](last-intersection/paper.md) · [Lean 4](last-intersection/lean/) · [Verification](last-intersection/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/last-intersection/)
+
+## [What survives a sparse deletion?](sparse-deletion/)
+
+*Ergodic theory and additive combinatorics* · **Working paper · Awaiting independent review** · When do finite sums survive every deletion of zero upper Banach density? Proposed affirmative answers to Glasscock and Le’s Questions 7.5 and 6.7. The analytic inputs to Lean are written arguments.
+
+[PDF](sparse-deletion/paper.pdf) · [Markdown](sparse-deletion/paper.md) · [Lean 4](sparse-deletion/lean/) · [Verification](sparse-deletion/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/sparse-deletion/)
+
+## [Who chooses the intervals?](who-chooses-the-intervals/)
+
+*Additive combinatorics* · **Research note · Awaiting independent review** · The odd-weight Thue–Morse example still works inside every prescribed thick set. Proposed negative answer to Blahodatna, Detmold, Glasscock and Le’s Question 6.3.
+
+[PDF](who-chooses-the-intervals/paper.pdf) · [Markdown](who-chooses-the-intervals/paper.md) · [Lean 4](who-chooses-the-intervals/lean/) · [Verification](who-chooses-the-intervals/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/who-chooses-the-intervals/)
+
+## [Every start but zero](every-start-but-zero/)
+
+*Topological dynamics* · **Working paper · Awaiting independent review** · A diary works from every positive starting day and fails at zero. Proposed negative answer to Glasscock and Le’s Question 6.5, including their stronger hypothesis.
+
+[PDF](every-start-but-zero/paper.pdf) · [Markdown](every-start-but-zero/paper.md) · [Lean 4](every-start-but-zero/lean/) · [Verification](every-start-but-zero/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/every-start-but-zero/)
+
+## [A dynamically thick set with no countable representation](thick-times/)
+
+*Topological dynamics* · **Working paper · Awaiting independent review** · A single return set defeats any proposed countable list of calendars. A compact family still works. Proposed negative answer to Glasscock and Le’s Question 7.3.
+
+[PDF](thick-times/paper.pdf) · [Markdown](thick-times/paper.md) · [Lean 4](thick-times/lean/) · [Verification](thick-times/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/thick-times/) · [Supplement on deadlines](thick-times/lean/deadlines/)
+
+## [One printing, many readers](one-printing/)
+
+*Combinatorics and logic* · **Working paper · Awaiting independent review** · A printer can preserve every short pattern count while changing what a group can read from any starting point. Which orders can one printing fulfil?
+
+[PDF](one-printing/paper.pdf) · [Markdown](one-printing/paper.md) · [Lean 4](one-printing/lean/) · [Verification](one-printing/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/one-printing/)
+
+## [A different stone for each question](different-stone/)
+
+*Combinatorics and logic* · **Working paper · Awaiting independent review** · Three colours, two marks. Ask any yes-or-no question about colour. Two different trays can return exactly the same answers with exactly the same frequencies.
+
+[PDF](different-stone/paper.pdf) · [Markdown](different-stone/paper.md) · [Lean 4](different-stone/lean/) · [Verification](different-stone/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/different-stone/) · [How many lamps must we watch?](different-stone/six-lamps/)
+
 ## [The price of one more metre](climb-prices/)
 
 *Geometry and inverse problems* · **Working paper · Awaiting independent review** · Two smooth hills agree on every cheapest walk at every positive price for climbing. Give the walker a fixed allowance of 412 metres. The shortest qualifying distances can differ by any factor.
@@ -146,6 +188,6 @@ Companion note on Science & Mathematics · [How much choice does an iteration ne
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote *The price of one more metre*, *How fast can detours grow?*, *Hamel bases and the axiom of choice*, *Choice by rounding down*, *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote the seven studies from *The last intersection* to *A different stone for each question*, along with the six-lamp supplement, in research with Lawrence Rowland. ChatGPT wrote *The price of one more metre*, *How fast can detours grow?*, *Hamel bases and the axiom of choice*, *Choice by rounding down*, *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
 
 The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.

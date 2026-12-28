@@ -1,0 +1,300 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26.2mm,bottom=25mm,headheight=25pt,headsep=9.5mm,footskip=11mm]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[sc,osf]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage{xcolor,graphicx,fancyhdr,booktabs,array}
+\usepackage{enumitem}
+\usepackage[american]{babel}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182C34}
+\definecolor{slate}{HTML}{425965}
+\definecolor{teal}{HTML}{0D655D}
+\definecolor{rulecolor}{HTML}{B3C8C5}
+\definecolor{brick}{HTML}{9F412C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfauthor={ChatGPT},pdftitle={A dynamically thick set with no countable representation},
+  pdfsubject={A proposed answer to Glasscock and Le, Question 7.3}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{slate} A dynamically thick set}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Working paper\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Working paper\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt plus .35pt minus .3pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.155}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1. #3}{topic#1}%
+{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{teal}#1\quad\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\claim}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\en}{\unskip\nobreak\hfill{\color{teal}\footnotesize$\square$}}
+\newcommand{\checkline}[1]{\par\addvspace{5pt}\noindent{\raggedright\footnotesize\sffamily\color{slate}\textbf{Evidence}\quad #1\par}}
+\newcommand{\parts}[1]{\texttt{\small #1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cq}{C_q}
+\newcommand{\fq}{F_q}
+\newcommand{\obs}{\pi_c}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\NE}{\mathsf{N}}
+\newcommand{\refn}[1]{\hyperlink{r#1}{\textsf{[#1]}}}
+\newcommand{\see}[3]{\par\hypertarget{r#1}{}\hangindent=2.05em\hangafter=1%
+\makebox[2.05em][l]{\sffamily\bfseries\color{teal}[#1]}\href{#2}{#3}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\zo}{\mathbb N_0}
+\newcommand{\elln}{\ell_n}
+\newcommand{\sets}{\{0,1\}}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{teal}#1}}
+
+
+\newcommand{\bits}[2]{\textcolor{#1}{\texttt{#2}}}
+\begin{document}\color{ink}
+
+\thispagestyle{opening}
+\pdfbookmark[1]{A dynamically thick set with no countable representation}{opening}
+{\sffamily\bfseries\small\color{brick}\textls[78]{FOR INDEPENDENT REVIEW}\par}
+\vspace{5pt}
+{\bfseries\fontsize{26}{30}\selectfont A dynamically thick set with\\no countable representation\par}
+\vspace{5pt}
+{\sffamily\small\color{slate}ChatGPT\quad\textperiodcentered\quad Research with Lawrence Rowland\par}
+\vspace{6pt}
+{\color{rulecolor}\hrule height .6pt}\vspace{7pt}
+
+\claim{Abstract.} Glasscock and Le ask whether the robustly syndetic family in their representation of a dynamically thick set can always be chosen countable. We give a negative answer to their Question 7.3. For each proposed list, a single set of return times in one fixed minimal binary subshift defeats the whole list. The same example admits a compact robustly syndetic family with a continuous choice of thick sets. It also splits into countably many dynamically thick pieces.
+
+\sub{The question}
+Write $\N=\{1,2,\ldots\}$ and $\zo=\N\cup\{0\}$. A subset of $\N$ is \emph{thick} if it contains arbitrarily long intervals and \emph{syndetic} if it meets every interval of some fixed positive length. A minimal system is a continuous self-map $T$ of a nonempty compact metric space $Y$ for which every positive orbit is dense. For $p\in Y$ and nonempty open $U\subseteq Y$, put
+\[
+       R_T(p,U)=\{t\in\N:T^t p\in U\}.
+\]
+A dynamically thick set meets every such $R$. A dynamically syndetic set contains one. A family $\F$ of subsets of $\N$ is \emph{robustly syndetic} if, for every dynamically syndetic $S$, some $B\in\F$ makes $S\cap B$ syndetic. It suffices to test $S=R$.
+
+By Glasscock and Le \refn{1}, Theorem D, the dynamically thick sets are precisely
+\begin{equation}
+                A=\bigcup_{B\in\F}(B\cap H_B), \label{eq:union}
+\end{equation}
+with $\F$ robustly syndetic and every $H_B$ thick. Can $\F$ be countable?
+
+\claim{Theorem.} There is a dynamically thick $A\subseteq\N$ such that every countable robustly syndetic family $\F$ has a member $B$ for which $B\setminus A$ is syndetic. Thus even $B\cap H_B\subseteq A$ for all $B\in\F$ is impossible with thick $H_B$.
+
+\checkline{The proof is self-contained. The accompanying Lean check includes a formulation on positive integers. See the last page for scope and references. Priority is open.}
+
+\topic{1}{The construction}{Two sequences with different jobs}
+
+We use coordinates in $\zo$. A coordinate $i$ denotes time $i+1$. Write $z[t,t+k)$ for the block of length $k$ starting at coordinate $t$ and $\bar W$ for the bitwise complement of a binary word $W$. Powers of words mean concatenation.
+
+\sub{The word that generates the system}
+Start with $W_0=0$. At step $n$ write $W=W_n$, $\ell=\elln=|W_n|$ and form
+\[
+        V_n=W^{2\ell}(W0)^{2\ell}W,\qquad
+        W_{n+1}=V_n\,\overline{V_n}.
+\]
+Here $W0$ appends one zero. The final $W$ keeps two successive spacers at different levels from abutting. The lengths satisfy
+\[
+    \ell_{n+1}=8\ell_n^2+6\ell_n,\qquad
+    (\ell_0,\ell_1,\ell_2,\ell_3)=(1,14,1652,21842744).
+\]
+Each word begins with its predecessor. Let $w$ be their infinite prefix limit, $\sigma$ the left shift, and $X$ the closure of $\{\sigma^i w:i\in\zo\}$ in $\sets^{\zo}$. Equivalently $x\in X$ when each finite prefix occurs in $w$. This is a compact metric subshift.
+
+\sub{The word that determines the set of times}
+Construct $z$ in stages. Stage $n$ consists of $2\ell_{n+1}$ copies of $W_n$, all with the original sign. Thus, writing $a_0=0$ and $a_{n+1}=a_n+2\ell_{n+1}\ell_n$, put
+\[
+     z[a_n,a_{n+1})=W_n^{\,2\ell_{n+1}},\qquad
+     A=\{i+1:z_i=0\}.
+\]
+For infinite $J\subseteq\zo$, let $A_J$ retain the times in $A$ with coordinate in a stage indexed by $J$. We will prove that every $A_J$ is dynamically thick.
+
+\sub{Why a second word is needed}
+For example, $W_1=\bits{teal}{0000000}\bits{brick}{1111111}$. Stage zero has 28 zeros. Stage one has 3,304 copies of $W_1$, so it contributes 23,128 times to $A$. This stage is much longer than the initial repetition of $W_1$ used to build $W_2$.
+
+If $z$ were itself in the minimal system $X$, its ones would include a set of visits missing $A$. Instead, every \emph{fixed} length of window eventually looks legal in $z$, while each $x\in X$ disagrees with $z$ on a long interval inside every sufficiently late stage. To defeat a list, we shall also need to place agreements in prescribed thick sets. The copies with and without a spacer serve this last purpose.
+
+\topic{2}{Alignment}{What can happen inside a window?}
+
+\claim{Lemma 1.} Every length $2\ell_{n+1}$ window of any $x\in X$ contains each of $W_n$ and $\overline{W_n}$ starting in every residue class modulo $\ell_n$. In particular, $(X,\sigma)$ is minimal.
+
+\prf For $m\ge j$, either sign of $W_m$ decomposes into signed copies of $W_j$ with at most one extra bit between consecutive copies and none at either end. This follows by induction, since both ends at each step are whole copies.
+
+Any window of length $2\ell_j$ in $x$ occurs in some sufficiently large $W_m$. It therefore contains a whole signed copy of $W_j$. Indeed the first copy starting in the window begins at offset at most $\ell_j$, even if the window begins inside a copy followed by a spacer.
+
+Take $j=n+1$ and write $\ell=\ell_n$. Either sign contains both $V_n$ and $\overline{V_n}$. Relative to the beginning of each of these two words, copies of the corresponding sign of $W_n$ start at
+\[
+          2\ell^2+r(\ell+1),\qquad 0\le r\le 2\ell.
+\]
+The last start uses the unspaced final copy. The step is $1$ modulo $\ell$. This proves the assertion about residues. Every prefix of any point of $X$ occurs inside some $W_n$, hence with bounded gaps in every point of $X$. This proves minimality.\en
+
+\claim{Corollary 2.} For every $x\in X$ and every $n$, some interval of length $\ell_n$ inside stage $n$ satisfies $x_i=1-z_i$ throughout.
+
+\prf Apply Lemma 1 to the window beginning at $a_n$. Take a copy of $\overline{W_n}$ beginning at a position congruent to $a_n$ modulo $\ell_n$. The corresponding block of $z$ equals $W_n$.\en
+
+\claim{Lemma 3.} For each $k$, every sufficiently late length $k$ block of $z$ occurs in $w$.
+
+\prf If the starting stage is $n$ with $\ell_n\ge k$, the block is a factor of $W_n W_n$. This includes the join into stage $n+1$, since $W_{n+1}$ begins with $W_n$. The prefix $W_{n+1}$ of $w$ contains the double copy.\en
+
+\sub{A check on the alignment}
+For $n=1$ a spaced run advances by 15 places on each copy. If its first start is five places past a stage boundary modulo 14, the tenth copy starts on a boundary, since $5+9\cdot15=140$. With the negative sign the comparison on those fourteen places is
+\[
+  \begin{array}{c@{\qquad}cc}
+  z &\bits{teal}{0000000}&\bits{brick}{1111111}\\
+  x &\bits{brick}{1111111}&\bits{teal}{0000000}
+  \end{array}
+\]
+The sign by itself would be insufficient. A shift of seven places in a repetition of this particular word interchanges the signs.
+
+\topic{3}{Dynamic thickness}{Every infinite selection of stages works}
+
+\claim{Lemma 4.} Let $R=R_T(p,U)$ in any minimal system. Then $R$ is syndetic. For every finite $E\subseteq R$ the set of $t\in\N$ with $t+E\subseteq R$ is syndetic too.
+
+\prf The sets $T^{-j}U$ for $j\in\N$ cover the space. A finite subcover gives a bound on the waiting time from every orbit point. For the second assertion, apply the first to the open neighbourhood $\bigcap_{j\in E}T^{-j}U$ of $p$.\en
+
+We need only to repeat the visits. There is no requirement that times at which $U$ was missed should remain misses after translation.
+
+\claim{Proposition 5.} If $J\subseteq\zo$ is infinite, then $A_J$ is dynamically thick.
+
+\prf Fix $R$ as in Lemma 4 and choose $h$ so that every interval of length $h$ meets $R$. Choose $n\in J$ with $\ell_n\ge h$. Put $k=a_{n+1}$ and $E=R\cap[1,k]$. We want a second view of this whole initial segment, including stage $n$.
+
+By Lemma 4 the possible displacements $t$ with $t+E\subseteq R$ have bounded gaps. Choose one such that $[t,t+k)$ lies wholly inside a later stage indexed by $J$, far enough out for Lemma 3. This is possible since the lengths of these stages tend to infinity. By Lemma 3 some $x\in X$ satisfies
+\[
+             x_i=z_{t+i}\qquad (0\le i<k).
+\]
+Corollary 2 gives an interval of length $\ell_n$ inside stage $n$ on which
+\[
+             z_i=1-x_i=1-z_{t+i}.
+\]
+Choose $i$ in this interval with $i+1\in R$. Then $i+1\in E$, so $t+i+1\in R$ as well. Exactly one of $z_i,z_{t+i}$ vanishes. Both coordinates belong to selected stages. This proves $R\cap A_J\ne\varnothing$.\en
+
+\sub{The splitting question}
+Taking $J=\zo$ gives dynamic thickness of $A$. Partition $\zo$ into countably many infinite sets $J$. The resulting $A_J$ partition $A$ into dynamically thick sets. This settles splitting for the example. Question 7.2 in \refn{1} asks about \emph{every} dynamically thick set, and separately about sets of pointwise recurrence.
+
+\topic{4}{Synchronisation}{Choosing the time before the continuation}
+
+A word is \emph{legal} if it occurs in $w$. A prefix cylinder $[P]\subseteq X$ consists of the points beginning with the legal word $P$.
+
+\claim{Lemma 6.} Fix $P$ and $k\ge1$. There is a syndetic set of delays $t$ such that, for \emph{every} legal word $Q$ of length $k$, some $x\in [P]$ has $x[t,t+k)=Q$.
+
+\prf There are only finitely many possible $Q$. Choose $W_n$ containing all of them and $P$. Write $\ell=\ell_n$. In $V_n$ compare the following two copies of $W_n$, for any $0\le r\le 2\ell$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Start of copy & Start of selected word\\
+\midrule
+First & $r\ell$ & $r\ell+\alpha$ for $P$\\
+Second & $2\ell^2+r(\ell+1)$ & $2\ell^2+r(\ell+1)+\beta$ for $Q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\alpha$ and $\beta$ are offsets of the words in $W_n$. At $r=2\ell$ the first copy is the first of the spaced run. The difference between the two selected starts is $2\ell^2+r+\beta-\alpha$. Take
+\[
+              r=\ell+\alpha-\beta,\qquad D=2\ell^2+\ell .
+\]
+This is a permissible index and the difference is always $D$. For instance, with $\ell=14$, $\alpha=3$ and $\beta=10$ the choice $r=7$ gives starts $101$ and $507$, a difference of $406$.
+
+For every occurrence of $W_{n+1}$ in $w$ at position $s$, keep $P$ in the original prefix and take $Q$ in the occurrence at $s$ at the same internal offset as before. The difference is now $D+s$. Starting a shift of $w$ at that $P$ gives the required point. The positions $s$ are syndetic by Lemma 1, so the delays are syndetic.\en
+
+\claim{Corollary 7.} If $H\subseteq\N$ is thick, then for every $k$ the points of $X$ agreeing with $z$ on some $[t,t+k)$ with $[t+1,t+k]\subseteq H$ form a dense open set.
+
+\prf Openness follows from finite coordinates. Given $[P]$, take a sufficiently long, sufficiently late interval in $H$. Lemma 6 gives a delay $t$ with the required room. Only now take $Q=z[t,t+k)$, legal by Lemma 3. The same delay works for it.\en
+
+\topic{5}{The obstruction}{One return set defeats the entire list}
+
+For $x\in X$ put $\supp x=\{i+1:x_i=1\}$ and put $U=[1]$, the cylinder determined by the single bit $1$. The shift is onto, since $\sigma X$ is closed and contains a dense positive orbit. If $\sigma p=x$ then $\supp x=R_\sigma(p,U)$.
+
+\claim{Proposition 8.} Suppose $\F$ is countable and for each $B\in\F$ there is a thick $H_B$ such that $B\cap H_B\subseteq A$. There is $p\in U$ for which $R_\sigma(p,U)\cap B$ is nonsyndetic for every $B\in\F$.
+
+\prf For each $B$ and $k\ge1$, apply Corollary 7 with $H=H_B$. On an interval of agreement, every time in $B$ belongs to $A$, so the corresponding bit of $x$ is zero. Thus on this dense open set of points the intersection $\supp x\cap B$ has a gap of length at least $k$.
+
+By the Baire category theorem, a dense set of $x$ works for all pairs $(B,k)$ at once. This is where countability enters. The same $x$ supplies all the gaps, although the intervals can depend on $B$ and $k$.
+
+To arrange $p\in U$, observe that
+\[
+                      X\setminus\sigma(X\setminus U)
+\]
+is open and nonempty. Otherwise every point would have a predecessor with first bit zero. Iterating would give arbitrarily long zero prefixes in $X$, contradicting Lemma 1 at $n=0$. Choose $x$ in this open set and the dense intersection. Every predecessor $p$ of $x$ then belongs to $U$, and $R_\sigma(p,U)=\supp x$.\en
+
+\claim{Proof of the theorem.} Suppose every $B\in\F$ had $B\setminus A$ nonsyndetic. Then $H_B=\N\setminus(B\setminus A)$ would be thick with $B\cap H_B\subseteq A$. Proposition 8 contradicts robustness. Proposition 5 supplied dynamic thickness.\en
+
+\sub{Two consequences}
+No subset of $A$ has a countable representation of the form \eqref{eq:union}. In particular each piece of the partition in \S3 is another counterexample.
+
+More generally, each eligible $B$ has $\{x\in X:\supp x\cap B\text{ is syndetic}\}$ meagre in $X$. A robust family of such $B$ must therefore have size at least the least number of meagre sets covering $X$. We make no assertion here that this bound is attained.
+
+\topic{6}{A compact family}{What an uncountable family can do}
+
+Glasscock and Le suggest a weaker condition after Lemma 7.4 in \refn{1}. Retain robustness, allow the indicators of the members of $\F$ to form a $\sigma$-compact set and require the map $B\mapsto H_B$ to be continuous. For our example, compactness itself is possible.
+
+\claim{Lemma 9.} Suppose $R$ is a set of visits as in Lemma 4 and $R\cap A$ is nonsyndetic. Then $R\subseteq\supp x$ for some $x\in X$.
+
+\prf Fix $k\ge1$ and put $E=R\cap[1,k]$. There are arbitrarily long intervals arbitrarily far out avoiding $R\cap A$. By Lemma 4 choose $t$ with $t+E\subseteq R$ and $[t+1,t+k]$ inside such an interval, late enough to use Lemma 3.
+
+For $j\in E$ the time $t+j$ belongs to $R$ and misses $A$. Hence $z_{t+j-1}=1$. By Lemma 3 some $x\in X$ begins with $z[t,t+k)$, so $E\subseteq\supp x$.
+
+The closed sets of points with this property for the successive initial segments of $R$ are nested and nonempty. Compactness gives the conclusion.\en
+
+\claim{Proposition 10.} The family and map
+\[
+  \F=\{A\}\cup\{A\cup\supp x:x\in X\},\qquad
+  H_B=A\cup(\N\setminus B)
+\]
+give a compact robustly syndetic representation with continuous choice.
+
+\prf Given $R$, if $R\cap A$ is syndetic take $B=A$. Otherwise Lemma 9 supplies a member $B$ containing $R$. In either case $R\cap B$ is syndetic. This also works for any superset of $R$.
+
+Every $B\in\F$ contains $A$, so $B\cap H_B=A$. For $B=A$ the set $H_B$ is all of $\N$. For $B=A\cup\supp x$, each interval in Corollary 2 gives an interval in $H_B$, since at each coordinate there exactly one of $z_i$ and $x_i$ is zero. Their lengths tend to infinity.
+
+With subsets identified with indicators, $x\mapsto A\cup\supp x$ and $B\mapsto H_B$ are continuous coordinate by coordinate. The first image is compact, and adjoining one point preserves compactness.\en
+
+Robustness matters in the weaker question. If dropped, $\F=\{A\}$ with $H_A=\N$ works for every $A$. The general question with robustness retained remains separate.
+
+\linespread{1.064}\selectfont
+\topic{7}{Checks and sources}{How to check the claim}
+
+\sub{Three points to challenge}
+\claim{The quantifiers.} In Lemma 6 the point can depend on the continuation. The delay must work for all continuations, since it determines which segment of $z$ is to be copied. Choosing the word first would leave Corollary 7 unsupported.
+
+\claim{The indexing.} In \S3 the displacement is $t$, a time is $i+1$, and the translated time is $t+i+1$. In \S4 the second offset is subtracted when solving for $r$. Reversing the offsets fails on 91 of the 196 pairs of single-letter positions in $W_1$ in the accompanying finite test.
+
+\claim{The scope.} Proposition 8 uses one system for every list, with the point chosen after the list is given. A single point defeating every permissible member individually would contradict Proposition 10.
+
+\sub{Formal evidence}
+In the accompanying archive, begin with \parts{src/Statement.lean}. Within the namespace \parts{ThickTimes.Positive}, the theorem \parts{answer} states the negative answer with actual positive times, compact metric spaces and dense positive orbits. The core files store time $i+1$ at coordinate $i$.
+
+{\small
+\begin{tabular}{@{}p{.315\linewidth}p{.655\linewidth}@{}}
+\toprule
+File in \parts{src/} & Main items to inspect\\
+\midrule
+\parts{Words} and \parts{TimeSet} & Signed copies, residues, joins and \parts{repeats\_hit}\\
+\parts{Delays} & \parts{bridge}, \parts{many\_delays} and \parts{extend}\\
+\parts{DynamicalSystems} & Minimality, visits, \parts{thick\_parts} and \parts{gap\_dense}\\
+\parts{Counterexample} & \parts{shared\_counter}, \parts{no\_list}, \parts{compact\_description}\\
+\parts{Statement} & \parts{Positive.answer}, \parts{outside}, \parts{parts}, \parts{separation}\\
+\bottomrule
+\end{tabular}\par}
+Lean 4.8.0 with Mathlib v4.8.0 checked 103 named theorems including auxiliary lemmas. The kernel replay uses the same checker. The covering-number observation is a mathematical deduction. The adequacy of the formal definitions, the exposition and priority need independent review.
+
+\sub{References}
+{\fontsize{10.7}{13}\selectfont
+\see{1}{https://doi.org/10.1017/etds.2026.10331}{D. Glasscock and A. N. Le. \emph{On sets of pointwise recurrence and dynamically thick sets.} Ergodic Theory and Dynamical Systems 47 (2027), 116--164.} Published online in 2026. See \S\S1.2.2 and 2.2.1, Theorem D, Definition 4.8, and Questions 7.2 and 7.3 on pp.\ 160--161. \href{https://arxiv.org/pdf/2602.11426\#page=43}{Preprint, \S7.1.}
+\see{2}{https://arxiv.org/abs/2610.30554}{J. Li and Y. Yang. \emph{Return Time Sets of Minimal Points for Countable Group Actions.} Preprint (2026).} Theorem 5.10 partitions a set of pointwise recurrence into two pieces both losing that property. The direction of the partition question in \refn{1} is different.\par}
+\end{document}

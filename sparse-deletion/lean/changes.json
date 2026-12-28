@@ -1,0 +1,58 @@
+{
+  "discard": [
+    "¬Q x",
+    "Q x"
+  ],
+  "boxes": [
+    "large U",
+    "large (fun w => ¬U w)"
+  ],
+  "array": [
+    "(I:=I) P",
+    "(I:=I) Q"
+  ],
+  "scalar": [
+    "abundant A",
+    "abundant B"
+  ],
+  "origin": [
+    "p 0 = 0",
+    "p 0 = 1"
+  ],
+  "signs": [
+    "+ u i",
+    "- u i"
+  ],
+  "copy": [
+    "δ ≤ mean",
+    "δ ≥ mean"
+  ],
+  "extend": [
+    "extendBy P A",
+    "extendBy P B"
+  ],
+  "estimate": [
+    "extendBy P A",
+    "extendBy Q A"
+  ],
+  "next": [
+    "k+1",
+    "k+2"
+  ],
+  "pick": [
+    "allIn D",
+    "allIn C"
+  ],
+  "target": [
+    "P A f",
+    "P B f"
+  ],
+  "closure": [
+    "P A f",
+    "Q A f"
+  ],
+  "twoSets": [
+    "v.1 ∈ B",
+    "v.1 ∈ A"
+  ]
+}

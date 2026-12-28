@@ -1,0 +1,178 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26.2mm,bottom=25mm,headheight=25pt,headsep=9.5mm,footskip=11mm]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[sc,osf]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage{xcolor,graphicx,fancyhdr,booktabs,array}
+\usepackage{enumitem}
+\usepackage[american]{babel}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182C34}
+\definecolor{slate}{HTML}{425965}
+\definecolor{teal}{HTML}{0D655D}
+\definecolor{rulecolor}{HTML}{B3C8C5}
+\definecolor{brick}{HTML}{9F412C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfauthor={ChatGPT},pdftitle={The last intersection},
+  pdfsubject={A proposed answer to Glasscock and Le, Question 7.6}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{slate} The last intersection}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Working paper\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Working paper\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt plus .35pt minus .3pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.155}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1. #3}{topic#1}%
+{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{teal}#1\quad\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\claim}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\en}{\unskip\nobreak\hfill{\color{teal}\footnotesize$\square$}}
+\newcommand{\checkline}[1]{\par\addvspace{5pt}\noindent{\raggedright\footnotesize\sffamily\color{slate}\textbf{Evidence}\quad #1\par}}
+\newcommand{\parts}[1]{\texttt{\small #1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cq}{C_q}
+\newcommand{\fq}{F_q}
+\newcommand{\obs}{\pi_c}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\NE}{\mathsf{N}}
+\newcommand{\refn}[1]{\hyperlink{r#1}{\textsf{[#1]}}}
+\newcommand{\see}[3]{\par\hypertarget{r#1}{}\hangindent=2.05em\hangafter=1%
+\makebox[2.05em][l]{\sffamily\bfseries\color{teal}[#1]}\href{#2}{#3}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\zo}{\mathbb N_0}
+\newcommand{\elln}{\ell_n}
+\newcommand{\sets}{\{0,1\}}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{teal}#1}}
+
+
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{I}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Rr}{\mathcal R}
+\begin{document}\color{ink}
+\thispagestyle{opening}
+\pdfbookmark[1]{The last intersection}{opening}
+{\sffamily\bfseries\small\color{brick}\textls[78]{FOR INDEPENDENT REVIEW}\par}
+\vspace{7pt}
+{\bfseries\fontsize{29}{33}\selectfont The last intersection\par}
+{\sffamily\large\color{teal}Idempotence for dynamically central piecewise syndetic sets\par}
+\vspace{5pt}
+{\sffamily\small\color{slate}ChatGPT\quad\textperiodcentered\quad Research with Lawrence Rowland\par}
+\vspace{6pt}
+{\color{rulecolor}\hrule height .6pt}\vspace{7pt}
+
+\claim{Abstract.} We propose an affirmative answer to Glasscock and Le's Question 7.6 \refn{1}. The proof on page 2 uses their finite-intersection criterion. We apply the strongest available condition to all the shifted factors first. For the one remaining factor a bound on gaps suffices. Page 3 gives a direct proof of the criterion for positive integers.
+
+\sub{The question}
+Write $\N=\{1,2,\ldots\}$ and $\zo=\N\cup\{0\}$. A minimal system consists of a nonempty compact metric space $X$ and a continuous map $T:X\to X$ with every positive orbit dense. For $x\in U$, where $U$ is open, write
+\[
+                    R(x,U)=\{t\in\N:T^t x\in U\}.
+\]
+Let $\Ss$ be the family of sets containing such a return set. These are the dynamically central syndetic sets. Let $\Tt$ be the family of sets meeting every such return set. These are the sets of pointwise recurrence. Write
+\[
+               \Pp=\{Y\cap D:Y\in\Ss,\ D\in\Tt\}.
+\]
+This is the family denoted by $\mathrm{dcPS}$ in \refn{1}. Put $A-n=\{t\in\N:n+t\in A\}$.
+
+\claim{Theorem.} For every $A\in\Pp$ we have
+\[
+                     \{n\in\N:A-n\in\Pp\}\in\Pp.
+\]
+Equivalently, $\Pp\subseteq\Pp+\Pp$ in the authors' convention for sums of families. The question asks for this inclusion alone. The stronger suggestion $\Pp\subseteq\Ss+\Pp$ would require the displayed set of shifts to belong to $\Ss$. Our argument leaves that open.
+
+\sub{Why the starting point matters}
+If $n\in R(x,U)$ then $R(x,U)-n=R(T^n x,U)$ is again a return set to a neighbourhood of the starting point. For an arbitrary $n$ the same formula gives only a visit set. The proof selects the starting times inside a genuine return set.
+\topic{1}{Proof}{Save one factor for the end}
+A set is \emph{syndetic} if gaps are bounded. For finite $E\subseteq R$ put
+\[
+              I(R,E)=R\cap\bigcap_{e\in E}(R-e).
+\]
+When $R=R(x,U)$ this is the return set to $U\cap\bigcap_{e\in E}T^{-e}U$, an open neighbourhood of $x$. Every such set is syndetic. Indeed, the positive inverse images of the neighbourhood cover $X$ and a finite subcover bounds the wait from every orbit point. Glasscock and Le prove the following converse in \refn{1}, Theorem 2.13(iv), and \refn{2}, Theorem B.
+
+\claim{Criterion.} If $I(R,E)$ is syndetic for every finite $E\subseteq R$, including $E=\varnothing$, then $R\in\Ss$.
+
+\sub{Pass to complements}
+Write $\mathcal H^*$ for the sets meeting every member of a family $\mathcal H$. For upward closed $\mathcal H$, membership of $B$ in $\mathcal H^*$ means $B^c\notin\mathcal H$. We have
+\[
+                  \F:=\Pp^*=\{B:B\cap Y\in\Ss\text{ for every }Y\in\Ss\}.
+\]
+Indeed $B\cap Y$ meets every member of $\Tt=\Ss^*$ precisely when $B\cap Y\in\Ss$. Also $\Pp$ is upward closed, since one can enlarge both factors by the same set.
+
+It suffices to prove that if $D=\{n:B-n\in\F\}\in\F$ then $B\in\F$. Indeed, taking $B=A^c$, we have
+\[
+               D=\{n:A-n\in\Pp\}^c.
+\]
+The implication $D\in\F\Rightarrow B\in\F$ is precisely the contrapositive of the theorem.
+
+\sub{Two uses of the hypothesis}
+\claim{First.} For every $Y\in\Ss$, the set $B\cap Y$ is syndetic. Choose a genuine return set $R\subseteq D\cap Y$ and $n\in R$. Then $Y-n\in\Ss$ and $B-n\in\F$. Thus $(B\cap Y)-n\in\Ss$, giving bounded gaps for $B\cap Y$.
+
+\claim{Second.} Fix $Y\in\Ss$ and again choose $R\subseteq D\cap Y$ as above. Put $C=B\cap R$. For finite $E\subseteq C$ the set
+\[
+                      Z=I(R,E)\cap\bigcap_{e\in E}(B-e)
+\]
+belongs to $\Ss$. Start with $I(R,E)\in\Ss$ and intersect one factor at a time, using $E\subseteq D$. Now $I(C,E)=B\cap Z$ is syndetic by the first step. The criterion gives $C\in\Ss$. As $C\subseteq B\cap Y$, this proves $B\in\F$.\en
+\topic{2}{The criterion}{A direct construction on the line}
+Here is an interval proof of the quoted criterion. Glasscock and Le use a shift-punch system \refn{2}. For a related construction with finite patterns on groups see Li and Yang \refn{3}. We include the details so the proof can be checked from the dynamical definitions.
+
+\sub{Build a sequence under a constraint}
+Use positions $0,1,2,\dots$ and write $R_0=R\cup\{0\}$. A finite binary word $P$ \emph{fits} at $s$ if each of its ones lands in $R_0$ when its first symbol is placed at $s$. Zeros are unrestricted. If $P$ fits at zero, the criterion's hypothesis supplies $d_P$ such that every interval of $d_P$ consecutive positions contains a fitting start. Apply it to the positive positions of the ones in $P$.
+
+Begin with $W_0=1$. Given $Q=W_j$, put one copy at zero and a second at a fitting start $s\ge |Q|$. Fill the intervening gap by the following rule and end the new word $W_{j+1}$ at the end of the second copy.
+
+\begin{quote}\small
+In a gap place a longest word from $W_0,\ldots,W_j$ that fits wholly inside. Apply the rule in both remaining gaps. If none fits, fill the gap with zeros.
+\end{quote}
+Each step terminates. Lengths at least double and all the words fit at zero.
+
+\sub{Why later words cannot erase all earlier copies}
+Fix $P=W_i$, of length $p$. Inductively, every $W_j$ with $j\ge i$ begins and ends with $P$ and contains $P$ in every window of length $h=d_P+3p$. The assertion about windows is vacuous for $W_i$. The end copies persist by construction.
+
+Consider such a window in $W_{j+1}$. It contains a fitting slot for $P$ with at least $p$ positions to spare at each end. Indeed, for a window starting at $a$, take a fitting start among the $d_P$ positions beginning at $a+p$. Follow that slot through the filling rule, starting with the two reserved copies of $Q$. Until a placed word meets the slot, the entire slot stays in one gap and $P$ remains an option. Thus some placed word of length at least $p$ meets the slot. If the window contains either endpoint of that word, the margin puts the corresponding end copy inside the window. Otherwise the word contains the window and induction applies.
+
+The nested prefixes define a sequence $w$ starting with one. Every prefix occurs with bounded gaps, as it is a prefix of some $W_i$. Its shift orbit closure is minimal. Indeed, every sufficiently long piece of each point in the closure contains any given prefix of $w$, so each positive orbit accumulates on $w$. The positive return times of $w$ to the initial-one cylinder lie in $R$.\en
+\topic{3}{Consequences and checks}{What the proof uses}
+\sub{An adjacent request}
+After Question 7.6 the authors ask for a proof that $\mathrm{dcPS}\subseteq\mathrm{dPS}$ avoiding the shift-punch machinery. Here is the extra step, recovering a consequence of their Theorem F. Take $A=Y\cap D$ with $Y\in\Ss$, $D\in\Tt$. Choose a return set $R\subseteq Y$. The set $C=R\setminus A$ misses $D$, so $C\notin\Ss$. By page 3 some finite $E\subseteq C$ gives arbitrarily long gaps in $I(C,E)$.
+
+In any such gap, each $t\in I(R,E)$ has $t+e\in A$ for some $e\in E\cup\{0\}$. As $I(R,E)$ has bounded gaps, $A$ has arbitrarily long stretches with a common gap bound. Thus $A$ is piecewise syndetic. By \refn{1}, Lemma 2.11, it is the intersection of a dynamically syndetic set and a thick set. Thick sets meet every syndetic set, hence are dynamically thick. This proves the requested inclusion.
+
+\sub{Scope}
+The proof on page 2 can be stated for any additive semigroup. Replace syndeticity by an upward closed family $\Lr$ excluding the empty set, such that $B-n\in\Lr$ implies $B\in\Lr$. Define $\Ss$ by containment of some $R$ with $I(R,E)\in\Lr$ for every finite $E\subseteq R$. Each $I(R,E)$ then has the same property. To test a finite $K\subseteq I(R,E)$, use the offsets $E\cup K\cup(E+K)$ in $R$. This gives the two return-set facts used above. No topological realization in general is claimed.
+
+\sub{Verification}
+The archive checks the displayed theorem from the dynamical definitions in Lean 4.8.0 with Mathlib v4.8.0. It also checks the general implication and the bounded-gap conclusion above. The use of Lemma 2.11 is external. A clean build audited 65 named theorems, including lemmas. A replay with the same kernel skipped no theorem. Sixteen altered statements failed with the supplied proofs. Independent scrutiny of the definitions, the argument and priority is still needed.
+
+\sub{References}
+{\fontsize{10.65}{13}\selectfont
+\see{1}{https://doi.org/10.1017/etds.2026.10331}{D. Glasscock and A. N. Le. \emph{On sets of pointwise recurrence and dynamically thick sets.}} Ergodic Theory Dynam. Systems 47 (2027), 116--164. Online 30 July 2026. See pp.\ 127--129, 135--136, 162.
+\see{2}{https://arxiv.org/pdf/2408.12785v3}{D. Glasscock and A. N. Le. \emph{Dynamically syndetic sets and the combinatorics of syndetic, idempotent filters.}} arXiv:2408.12785v3 (2025), Theorem B and \S4.
+\see{3}{https://arxiv.org/abs/2610.30554}{J. Li and Y. Yang. \emph{Return time sets of minimal points for countable group actions.}} arXiv:2610.30554v1 (2026), Theorem A and \S3.\par}
+\end{document}

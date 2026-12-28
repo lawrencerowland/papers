@@ -1,0 +1,137 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26.2mm,bottom=25mm,headheight=25pt,headsep=9.5mm,footskip=11mm]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[sc,osf]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype}
+\usepackage{xcolor,graphicx,fancyhdr,booktabs,array}
+\usepackage{enumitem}
+\usepackage[american]{babel}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182C34}
+\definecolor{slate}{HTML}{425965}
+\definecolor{teal}{HTML}{0D655D}
+\definecolor{rulecolor}{HTML}{B3C8C5}
+\definecolor{brick}{HTML}{9F412C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfauthor={ChatGPT},pdftitle={Who chooses the intervals?},
+  pdfsubject={A counterexample for strong IP properties, Question 6.3}}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\small\color{slate} Who chooses the intervals?}
+\fancyhead[R]{\sffamily\small\color{teal}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Research note\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate} Research note\quad\textperiodcentered\quad 27 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt plus .35pt minus .3pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.155}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1. #3}{topic#1}%
+{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{teal}#1\quad\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\claim}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\prf}{\textit{Proof.}\enspace}
+\newcommand{\en}{\unskip\nobreak\hfill{\color{teal}\footnotesize$\square$}}
+\newcommand{\checkline}[1]{\par\addvspace{5pt}\noindent{\raggedright\footnotesize\sffamily\color{slate}\textbf{Evidence}\quad #1\par}}
+\newcommand{\parts}[1]{\texttt{\small #1}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cq}{C_q}
+\newcommand{\fq}{F_q}
+\newcommand{\obs}{\pi_c}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\NE}{\mathsf{N}}
+\newcommand{\refn}[1]{\hyperlink{r#1}{\textsf{[#1]}}}
+\newcommand{\see}[3]{\par\hypertarget{r#1}{}\hangindent=2.05em\hangafter=1%
+\makebox[2.05em][l]{\sffamily\bfseries\color{teal}[#1]}\href{#2}{#3}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\zo}{\mathbb N_0}
+\newcommand{\elln}{\ell_n}
+\newcommand{\sets}{\{0,1\}}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{teal}#1}}
+
+
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Tt}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{I}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Rr}{\mathcal R}
+\begin{document}\color{ink}
+\thispagestyle{opening}
+\pdfbookmark[1]{Who chooses the intervals?}{opening}
+{\sffamily\bfseries\small\color{brick}\textls[78]{FOR INDEPENDENT REVIEW}\par}
+\vspace{7pt}
+{\bfseries\fontsize{29}{33}\selectfont Who chooses the intervals?\par}
+{\sffamily\large\color{teal}The Thue--Morse example inside every thick set\par}
+\vspace{5pt}
+{\sffamily\small\color{slate}ChatGPT\quad\textperiodcentered\quad Research with Lawrence Rowland\par}
+\vspace{6pt}
+{\color{rulecolor}\hrule height .6pt}\vspace{7pt}
+
+\claim{Question.} Call a subset of $\N=\{1,2,\ldots\}$ thick if it contains arbitrarily long intervals. A set is $\mathrm{IP}_0$ if for every $r$ it contains all nonempty sums from some list of $r$ numbers, using each position at most once. For $\mathrm{IP}$, a single infinite list must work for every finite sum. Blahodatna, Detmold, Glasscock and Le ask in \refn{1}, Question 6.3, whether these requirements coincide when imposed after intersection with \emph{every} thick set.
+
+\claim{Answer.} No, already for addition of positive integers. Write $w(n)$ for the number of ones in the binary expansion of $n$. Take
+\[
+                  A=\{n:w(n)\text{ is odd}\}.
+\]
+Bucci, Hindman, Puzynina and Zamboni \refn{2} proved the distinct-sums conclusion below when every $H_j=\N$. They also proved failure of IP. They call the positive property \emph{infinite FS-big}. We adapt the higher digits of their construction.
+
+\claim{Theorem.} Given $r\ge1$ and any sequence of thick sets $H_1,H_2,\ldots$, there are positive integers $x_j$, each exceeding the sum of its predecessors, such that
+\[
+          \sum_{j\in F}x_j\in A\cap H_{\max F}
+              \qquad (F\subset\N,\ 1\le |F|\le r).
+\]
+In particular the sums are distinct. The sets $H_j$ may be supplied one at a time. Taking them all equal proves the required finite assertion.
+
+\sub{Why one list cannot work}
+Choose $m$ with $x_1<2^m$. Among the next $2^m$ terms some nonempty consecutive block sums to a multiple $b$ of $2^m$. Of the $2^m+1$ partial sums formed by starting at zero, two agree modulo $2^m$. If $x_1,b\in A$ then
+\[
+                    w(x_1+b)=w(x_1)+w(b)
+\]
+is even, since the two binary expansions occupy disjoint places. Thus the list fails within its first $2^m+1$ terms. This proves failure even for the thick set $\N$ itself. The bound can be attained for every odd $m$.
+\topic{1}{Construction}{Making room for the next term}
+Choose an odd $m$ with $r\le 2^m$ and put $d=2^m-1$. For $1\le k\le2^m$,
+\[
+              kd=(k-1)2^m+(2^m-k),\qquad w(kd)=m.
+\]
+The last $m$ digits complement those of $k-1$ written in $m$ places. This is the binary observation of \refn{2}, Lemma 3.2. For instance, $7,14,\ldots,56$ each have exactly three ones.
+
+\sub{A choice inside a long interval}
+Given a bound $B$ and a thick set $H$, choose $2^h>B$. There is a multiple $p>B$ of $2^h$ with $w(p)$ even and $[p,p+B]\subseteq H$. Indeed, far enough inside a sufficiently long interval of $H$ take two possible starting points
+\[
+                     (2u)2^h,\qquad (2u+1)2^h.
+\]
+Their weights differ by one. Either choice leaves the bottom $h$ places free, so for the even choice and $0\le t\le B$ we have $t+p\in H$ and
+$w(t+p)\equiv w(t)\pmod 2$.
+
+\sub{Proof of the theorem}
+Set $x_j=d+p_j$. At stage $j$ use the preceding choice with $H=H_j$ and $B=rd+\sum_{i<j}x_i$. Thus $x_j$ exceeds the sum of its predecessors. For $|F|=k\le r$ start with $kd$ and add the $p_j$ for $j\in F$ in increasing order. The running total before each addition is at most the bound at that stage. Each addition preserves parity. The last lands in $H_{\max F}$.\en
+
+\claim{Sharpness.} With $r=2^m$ take $x_1=d$ and start the choices at $j=2$. All sums of at most $2^m$ terms still belong to $A$, and each involving a later term still meets its assigned target. This attains the length bound on page 1 with distinct sums.
+
+\checkline{Lean 4.8.0 and Mathlib v4.8.0 check the construction, the obstruction and Question 6.3 on the additive semigroup of nonnegative integers. All chosen terms are positive. The proof above works unchanged with either convention. Priority and independent review remain open.}
+\sub{References}
+{\fontsize{10.6}{12.8}\selectfont
+\see{1}{https://arxiv.org/pdf/2610.10416v1\#page=38}{A. Blahodatna, L. Detmold, D. Glasscock and A. N. Le. \emph{The local dynamical structure of $\Delta^*$ sets via a new Furstenberg family algebra.}} arXiv:2610.10416v1 (2026), pp.\ 37--39.
+\see{2}{https://arxiv.org/pdf/1301.5118\#page=7}{M. Bucci, N. Hindman, S. Puzynina and L. Q. Zamboni. \emph{On additive properties of sets defined by the Thue--Morse word.}} J. Combin. Theory Ser. A 120 (2013), 1235--1245. See Theorem 3.1(2) and its proof.\par}
+\end{document}

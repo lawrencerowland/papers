@@ -1,0 +1,101 @@
+13 shared sources from The last intersection verified.
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+  FamiliesOfSets        7 declarations audited
+  Interior              7 declarations audited
+  FamilyConclusion      3 declarations audited
+  NaturalTime           5 declarations audited
+  Blocks                7 declarations audited
+  Greedy                4 declarations audited
+  Growth                2 declarations audited
+  History               7 declarations audited
+  LimitsOfBlocks        5 declarations audited
+  Dynamics              6 declarations audited
+  InBothDirections      4 declarations audited
+  Idempotence           5 declarations audited
+  LongIntervals         3 declarations audited
+src 65 named theorems
+  Means                15 declarations audited
+  Coordinates          11 declarations audited
+  BoxDensities         12 declarations audited
+  Projection            5 declarations audited
+  Avoiding              7 declarations audited
+  Observables          13 declarations audited
+  Cauchy                6 declarations audited
+  Corners               6 declarations audited
+  Windows               3 declarations audited
+  Sliding               3 declarations audited
+  BoxStep               3 declarations audited
+  Seminorm              2 declarations audited
+  Control               2 declarations audited
+  Telescope             6 declarations audited
+  CommonDay             6 declarations audited
+  Level                 5 declarations audited
+  Gate                  4 declarations audited
+  FiniteFactor          3 declarations audited
+  Grow                  4 declarations audited
+  Seed                  6 declarations audited
+  AllOrders             9 declarations audited
+  Smallest              3 declarations audited
+  Fibre                 4 declarations audited
+  Continue              3 declarations audited
+  Together              5 declarations audited
+  Applications          7 declarations audited
+  Differences           6 declarations audited
+  HalfTurn              6 declarations audited
+  Robust                3 declarations audited
+src 168 named theorems
+kernel replay successful (42 modules, 640 constants, 126 unsafe or partial skipped, 312 theorem constants checked)
+Claims.lean: 21 correct statements accepted, 21 altered versions rejected
+  Samples               7 declarations audited
+  Translate             2 declarations audited
+  Arrays                5 declarations audited
+  Grids                 8 declarations audited
+grid 22 named theorems
+kernel replay successful (46 modules, 669 constants, 126 unsafe or partial skipped, 337 theorem constants checked)
+  Offsets               7 declarations audited
+  SameOrigin            4 declarations audited
+  Extension             3 declarations audited
+  PolynomialInput       2 declarations audited
+  LastBlock             7 declarations audited
+  ChooseRows            3 declarations audited
+  Closure               4 declarations audited
+closure 30 named theorems
+kernel replay successful (53 modules, 806 constants, 164 unsafe or partial skipped, 382 theorem constants checked)
+   rejected Claims.lean rank at 11
+   rejected Claims.lean containment at 15
+   rejected Claims.lean injective at 19
+   rejected Claims.lean orders at 22
+   rejected Claims.lean deletion at 25
+   rejected Claims.lean dual at 29
+   rejected Claims.lean q75 at 33
+   rejected Claims.lean q67 at 37
+   rejected Claims.lean almost at 41
+   rejected Claims.lean deletion2 at 46
+   rejected Claims.lean dense at 49
+   rejected Claims.lean discard at 52
+   rejected Claims.lean induction at 56
+   rejected Claims.lean origin at 61
+   rejected Claims.lean characteristic at 68
+   rejected Claims.lean factor at 74
+   rejected Claims.lean single at 81
+   rejected Claims.lean pieces at 84
+   rejected Claims.lean compact at 88
+   rejected Claims.lean lower at 93
+   rejected Claims.lean depth at 97
+Claims.lean 21 accepted and 21 isolated changes rejected.
+   rejected Additional.lean discard at 12
+   rejected Additional.lean boxes at 15
+   rejected Additional.lean array at 19
+   rejected Additional.lean scalar at 22
+   rejected Additional.lean origin at 25
+   rejected Additional.lean signs at 29
+   rejected Additional.lean copy at 35
+   rejected Additional.lean extend at 40
+   rejected Additional.lean estimate at 45
+   rejected Additional.lean next at 49
+   rejected Additional.lean pick at 54
+   rejected Additional.lean target at 59
+   rejected Additional.lean closure at 64
+   rejected Additional.lean twoSets at 69
+Additional.lean 14 accepted and 14 isolated changes rejected.
+Clean checks completed.
