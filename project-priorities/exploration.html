@@ -298,7 +298,7 @@ button,input,select,label,output{font:inherit}
       write('value-'+id,label);
       el(id).setAttribute('aria-valuetext',label);
     }
-    write('odds','Five jobs have a '+h+'% chance and the other five a '+(100-h)+'% chance. Without a review, each looks equally promising.');
+    write('odds','The chance of saving £100 is '+h+'% for five jobs and '+(100-h)+'% for the other five. Without a review, each looks equally promising.');
     const reviewed = k => Math.min(5,k)*h + Math.max(0,k-5)*(100-h);
     const b=50*m, a=reviewed(m-r), p=reviewed(m), offer=p-price;
     const limit=p-Math.max(b,a);
@@ -320,7 +320,7 @@ button,input,select,label,output{font:inherit}
     write('saving',cents(benefit));
     write('worth',!balance ? 'The two projects break even' : (balance<0?'Recording costs the two projects ':'Recording saves the two projects ')+cents(balance));
     write('return',(a>b?'The next engineer would have reviewed the work anyway. A record saves her that time. ':a===b?'The next team would do equally well with either local choice. ':'The next team would have used the old list. A record improves its choice of jobs. ')+
-      'The record is worth '+cash(limit)+' when it applies. Allowing for a '+valid+'% chance gives '+cents(benefit)+'.');
+      'The record is worth '+cash(limit)+' when it applies. It applies '+valid+'% of the time, so its expected value is '+cents(benefit)+'.');
   }
   function choose(id) {
     const [m,r,text]=presets[id];
