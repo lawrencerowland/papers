@@ -1,0 +1,1319 @@
+% Formal companion to How many metres are in doubt?
+% Run pdflatex -jobname=paper budget-width.tex until references settle.
+\ifdefined\pdfminorversion\pdfminorversion=4\pdfobjcompresslevel=0\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,xcolor,geometry,fancyhdr,titlesec}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\geometry{left=29mm,right=29mm,top=25mm,bottom=25mm,headheight=24pt,headsep=13pt,footskip=29pt}
+\definecolor{ink}{HTML}{172F3D}
+\definecolor{teal}{HTML}{006D63}
+\definecolor{muted}{HTML}{465E69}
+\definecolor{rulecol}{HTML}{AABFBB}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={The width of exceptional budgets in robust constrained optimisation},
+pdfauthor={ChatGPT, under the direction of Lawrence Rowland},
+pdfsubject={Sharp bounds for a common decision under resource uncertainty},
+pdfkeywords={robust optimisation, budget constraints, total ascent, relative regret, Lean 4}}
+\fancypagestyle{body}{%
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}EXPERIMENTS IN AI\quad / \quad MATHEMATICS}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}ROBUST CHOICE}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}The width of exceptional budgets\quad / \quad Working paper}
+\fancyfoot[R]{\sffamily\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}}
+\pagestyle{body}
+\setlength{\parskip}{2.8pt plus .4pt minus .4pt}
+\setlength{\parindent}{1.12em}
+\linespread{1.045}
+\raggedbottom
+\setlength{\emergencystretch}{1.65em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\color{ink}\large\bfseries}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\color{teal}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex minus .3ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.4ex}
+\newtheoremstyle{paper}{6pt}{5pt}{\itshape}{}{\bfseries\color{teal}}{.}{.45em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\renewcommand{\proofname}{\textnormal{\color{ink}\bfseries Proof}}
+\renewcommand{\qedsymbol}{\textcolor{teal}{\ensuremath{\square}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\width}[1]{\lvert #1\rvert^{*}}
+\newcommand{\sgnplus}[1]{\left[#1\right]_+}
+\newcommand{\LH}[2]{#1_{-}(#2)}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\code}[1]{\textsf{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{doi\,#1}}}
+\newcommand{\fcaption}[2]{\par\noindent{\small\color{muted}\textbf{\color{teal}Figure #1.} #2\par}}
+\newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+
+\pdfbookmark[1]{Abstract}{abstract}
+\noindent{\color{ink}\fontsize{23.4}{27}\selectfont\bfseries
+The width of exceptional budgets\\
+in robust constrained optimisation\par}
+\vspace{4pt}
+\noindent{\large\color{teal}Sharp bounds for a common decision under resource uncertainty\par}
+\vspace{6pt}
+\noindent{\sffamily\small\color{muted}ChatGPT, under the direction of Lawrence Rowland
+\hfill 28 December 2026\par}
+\vspace{8pt}
+\hrule height .45pt
+\vspace{6pt}
+\begingroup\small
+\noindent\textbf{Abstract.}
+An action has a known objective value and an uncertain resource requirement.
+For a given budget, one action must be feasible in every admissible state and
+within a factor \(R>1\) of every feasible competitor in that state. We bound
+the Lebesgue outer measure of the budgets for which no such action exists.
+Suppose objective values are at least \(m>0\), and count budgets with a
+certainly feasible action of value at most \(M>m\). If the resource variation
+of an action of value \(d\) is bounded by a nondecreasing function \(w(d)\),
+the sharp uniform bound is
+\[
+ \sum_{j=1}^{k} w_{-}(M/R^j), \qquad mR^k<M\le mR^{k+1},
+\]
+where \(w_-\) denotes the left limit. The action and state sets are arbitrary.
+Two ordered states and \(k+1\) actions approach the bound. A second sharp
+formula allows the observation to vary with the budget while the truth stays
+fixed. We determine the value of exact measurements on finite lists and give
+a search procedure using threshold prices. On smooth two-summit terrains,
+the worst-case width is of linear order in the survey error. At a prescribed
+budget the optimal distances can still differ by an arbitrarily large factor
+after any finite point survey.
+\par\endgroup
+\vspace{3pt}
+\noindent{\sffamily\footnotesize\color{muted}\textbf{Keywords}\quad
+robust optimisation \enspace/\enspace relative regret \enspace/\enspace resource constraints
+\enspace/\enspace total ascent \enspace/\enspace Lean 4\par}
+\section{The decision and the exceptional set}\label{sec:intro}
+In \href{https://science.experimentsin.ai/papers/route-certificate/}{\emph{How many metres are in doubt?}} a walker allows \(b\) metres
+of ascent and wants to travel at most \(10\%\) farther than necessary. A map is compatible with several terrains. The walker
+can use the map and the budget to choose a route, but must choose before
+learning which terrain is correct. A short route may cost too much ascent.
+A route that always fits may be too long whenever a shortcut opens.
+
+This question has an analogue in any constrained minimisation problem.
+If two plans take a known time and consume uncertain energy, the budget is
+an energy allowance. We ask how much of the budget axis can defeat a
+guarantee. This measure has the units of the constrained resource. It gives
+no bound on the loss at an individual budget and requires no probability law.
+
+Relative regret compares a decision with a statewise optimum
+\cite{snyder}. An exact constraint alongside an approximated objective is
+central to Pareto approximation \cite{dy,herzel}. Here we fix a factor and
+measure the budgets on which no common decision attains it.
+
+The main results are Theorems~\ref{thm:core} and~\ref{thm:noise}.
+Sections~\ref{sec:finite} and~\ref{sec:price} concern information acquisition.
+Sections~\ref{sec:terrain}--\ref{sec:sites} return to the question about walks.
+Appendix~\ref{app:prices} treats the limits of price queries.
+
+\clearpage
+
+\linespread{1.108}\selectfont
+
+\section{A bound for arbitrary sets of actions}\label{sec:main}
+Let \(X\) and \(\Omega\) be nonempty sets of actions and states.
+Write \(d(x)\ge m>0\) for the objective to minimise and
+\(c_\om(x)\in\R\) for the resource required in state \(\om\).
+For \(R>1\) and \(b\in\R\), an \emph{\(R\)-certificate} is a single \(x\in X\) such that
+\begin{equation}\label{eq:common}
+ \forall\om\in\Omega,\quad
+ \Bigl[c_\om(x)\le b\ \land\
+ \forall y\in X,\ \bigl(c_\om(y)\le b\ \Longrightarrow\ d(x)\le R\,d(y)\bigr)\Bigr].
+\end{equation}
+An action is \emph{safe} if it fits in all states and \emph{possible} if it fits
+in some state. Equivalently, \(x\) must be safe and compete with every
+possible \(y\). The equivalence uses the state independence of \(d\).
+It requires neither independence of the \(c_\om(x)\) nor an attained optimum.
+
+Fix \(M>m\) and a reference requirement \(t:X\to\R\). We count a budget if
+some \(x\) satisfies \(d(x)\le M\) and \(t(x)\le b\). Write
+\(\cE_R(t)\) for the counted budgets admitting no certificate. For example,
+setting \(t(x)=\sup_\om c_\om(x)\) when \(d(x)\le M\) counts budgets
+with a safe action by \(M\). Values of \(t\) outside this range are immaterial.
+
+Let \(w\) be nondecreasing on \([m,M]\), with \(w(m)\ge0\). Suppose that,
+for \(d(x)\le M\), all \(\om,\om'\) satisfy
+\begin{equation}\label{eq:control}
+ c_\om(x)\le t(x)+v,\qquad
+ c_\om(x)-c_{\om'}(x)\le w(d(x)),\qquad v\ge0.
+\end{equation}
+Only the first inequality concerns the reference. Define
+\begin{equation}\label{eq:scales}
+ q_j=M/R^j,\qquad mR^k<M\le mR^{k+1},\qquad
+ w_-(q)=\sup_{m\le z<q} w(z).
+\end{equation}
+Here \(k\ge0\) is unique, \(q_0=M\), and \(q_k\le Rm\).
+Use \(\width{E}\) for Lebesgue outer measure. This avoids any regularity
+assumption on the spaces or on unions of observations.
+
+\begin{thm}[Sharp width]\label{thm:core}
+Under \eqref{eq:control},
+\begin{equation}\label{eq:bound}
+ \boxed{\displaystyle\width{\cE_R(t)}
+     \le v+\sum_{j=1}^k w_-(q_j).}
+\end{equation}
+For every \(v\ge0\) the right side is the least uniform upper bound,
+even with \(k+1\) actions and two ordered states. More precisely, fix any
+function \(a\) with \(a(d)\le a(M)=v\) on \([m,M]\). The same supremum
+holds for actions with values in \([m,M]\) and respective costs
+\(u(x)-w(d(x))\) and \(u(x)\), with \(t(x)=u(x)-a(d(x))\).
+\end{thm}
+
+The choice \(a=0\) gives the result in the abstract. A positive \(v\)
+allows the reference witness to be unsafe. A reference need not be a
+possible cost. It lies between the two costs precisely when
+\(0\le a(d)\le w(d)\). The cutoff \(M\) restricts eligibility only.
+Equation~\eqref{eq:common} compares all actions.
+
+If \(v\le w(M)\), sharpness persists when each state must have a feasible
+action at every counted budget. In the construction below, add an option
+of zero cost and value greater than \(RM\). The low state always has a
+possible action by \(M\), so the added option cannot be a certificate.
+
+
+\clearpage
+
+\subsection{Proof of Theorem~\ref{thm:core}}\label{sec:proof}
+Let \(S(q,b)\) mean that a safe action has value at most \(q\).
+Define the exceptional sets at each scale.
+\begin{align*}
+ E_0 &= \{b:\ b\text{ is counted and } S(M,b)\text{ fails}\},\\
+ E_j &= \{b:\ \text{some possible }y\text{ has }d(y)<q_j
+                 \text{ and }S(q_j,b)\text{ fails}\},\quad 1\le j\le k .
+\end{align*}
+\para{Cover}
+Suppose \(b\) is counted and outside every \(E_j\). There is a safe action
+by \(q_0\). If a safe \(x\) by \(q_{j-1}\) fails \eqref{eq:common}, some
+possible \(y\) has
+\[
+ d(y)<d(x)/R\le q_{j-1}/R=q_j .
+\]
+Since \(b\notin E_j\), there is a safe action by \(q_j\). At \(q_k\le Rm\)
+any safe action by that value works. Thus \(\cE_R(t)\subseteq
+\bigcup_{j=0}^k E_j\). The proof uses only finitely many witnesses.
+
+\para{Widths}
+Take \(b,b'\in E_0\). A reference witness \(x\) at \(b\) fails in some state
+at \(b'\), whence \(b'<c_\om(x)\le b+v\).
+For \(b,b'\in E_j\), \(j\ge1\), choose \(y\) possible at \(b\) with
+\(d(y)<q_j\). In one state it fits at \(b\), in another it fails at \(b'\).
+Consequently
+\[
+ b'<c_{\om'}(y)\le c_\om(y)+w(d(y))\le b+w_-(q_j).
+\]
+Each nonempty set lies in a closed interval of the asserted width, starting
+at its infimum. Subadditivity proves \eqref{eq:bound}.
+
+\para{Sharpness}
+Choose \(r>R\) close enough that \(mr^k<M\). For \(0\le i\le k\) put
+\[
+ d_i=M/r^i,\qquad u_i=(i+1)(1+w(M)),\qquad
+ \ell_i=u_i-w(d_i),\qquad t_i=u_i-a(d_i).
+\]
+Take one state with all costs \(\ell_i\) and one with all costs \(u_i\).
+The intervals \([\ell_i,u_i)\) are disjoint and ordered. On
+\([u_0-v,u_0)\) the reference counts the budget but no action is safe.
+On \([\ell_i,u_i)\) for \(i>0\), action \(0\) counts the budget and is safe,
+and \(i\) is possible.
+Only earlier actions can be safe. They have value at least \(r d_i>R d_i\).
+The exceptional width is therefore at least
+\[
+    v+\sum_{i=1}^k w(M/r^i).
+\]
+As \(r\downarrow R\), each argument approaches \(q_i\) from below. Monotonicity
+gives the required left limits, proving sharpness, including \(k=0\).
+\hfill\(\square\)
+
+\subsection{The role of strict inequalities}
+The strict comparison \(d(y)<q_j\) matters twice. When \(M/m=R^p\),
+there are \(p-1\) terms, since equality in \eqref{eq:common} is allowed.
+Also, a jump of \(w\) at \(q_j\) contributes only its left limit. For
+\(m=1\), \(M=4\), \(R=2\), let \(w(d)=1\) below \(2\) and \(100\) from \(2\)
+onwards. With \(v=0\) the sharp bound is \(1\). The large uncertainty at
+\(2\) cannot defeat a safe action of value \(4\).
+
+
+\clearpage
+\section{Fixed observations and varying observations}\label{sec:noise}
+For a resource vector \(h\) and radii \(e_x\ge0\) set
+\[
+ \cB(h,e)=\{g:X\to\R:\ |g_x-h_x|\le e_x\ \text{for all }x\}.
+\]
+Let \(W(h,e;b)\) mean that some certificate exists for the states in this
+box. The state \(g\) requires resource \(g_x\) at \(x\). Testing the two
+opposite corners gives the exact criterion
+\begin{equation}\label{eq:box}
+ W(h,e;b)\ \Longleftrightarrow\
+ \exists x,\quad h_x+e_x\le b,\quad
+ \forall y,\ \ h_y-e_y\le b\ \Longrightarrow\ d(x)\le R\,d(y).
+\end{equation}
+
+\begin{lem}[Doubling the error radius]\label{lem:clamp}
+For any fixed true vector \(f\) and budget \(b\),
+\[
+ \bigl(\forall h\in\cB(f,e),\quad W(h,e;b)\bigr)
+       \quad\Longleftrightarrow\quad W(f,2e;b).
+\]
+\end{lem}
+\begin{proof}
+The right side suffices by the triangle inequality. For the converse take
+the admissible observation closest to the budget in each coordinate,
+\[
+ h_x^*=\max\{f_x-e_x,\min\{b,f_x+e_x\}\}.
+\]
+If \(f_y-2e_y\le b\), then \(h_y^*-e_y\le b\). If \(h_x^*+e_x\le b\) and
+\(e_x>0\), necessarily \(h_x^*<b\), so \(h_x^*=f_x+e_x\) and
+\(f_x+2e_x\le b\). For \(e_x=0\) this is immediate. Apply \eqref{eq:box}.
+\end{proof}
+
+The extremal reading \(h^*\) clips the budget to the interval of possible
+observations. It preserves every competitor that could fit in the expanded
+box and excludes from safety every choice that could fail there. A smooth
+map need not be able to generate those readings simultaneously.
+
+\para{A common decision or an estimated optimum}
+On the left of Lemma~\ref{lem:clamp}, one may choose after learning \(h\).
+On the right a single decision handles the whole expanded box.
+It is essential here that one may choose a different observation \(h^*\)
+at each budget and that coordinates may vary independently. Even exact
+knowledge of the optimum value in every state would not by itself identify
+a common action. If two equally good actions exchange feasibility between
+two states, both optima can coincide while no action is safe.
+
+\para{A one-action check}
+Suppose the true cost is \(10\) and the observation error is at most \(1\).
+At budget \(11\), the reading \(11\) is possible. It allows a cost of \(12\),
+so the action cannot be certified from that reading. At budget \(12\)
+every reading works. The interval \([10,12)\) is counted if eligibility
+uses the true cost. It disappears if eligibility itself requires safety
+under every reading.
+
+\clearpage
+
+\subsection{Two sharp formulas}
+Let \(e_x=\eta(d(x))\), where \(\eta\ge0\) is nondecreasing. Keep \(X,d\)
+fixed during each experiment. Use two different eligibility conditions.
+\begin{align*}
+ E_{\rm fix}(h)&=\{b:\ \exists x,\ d(x)\le M,\ h_x+e_x\le b\}
+                  \ \cap\ \{b:\ \neg W(h,e;b)\},\\
+ E_{\rm var}(f)&=\{b:\ \exists x,\ d(x)\le M,\ f_x\le b\}
+                  \ \cap\ \{b:\ \exists h\in\cB(f,e),\ \neg W(h,e;b)\}.
+\end{align*}
+In the second line the true vector \(f\) is chosen once. The observation
+witnessing failure may depend on \(b\).
+
+\begin{thm}[Sharp error bounds]\label{thm:noise}
+Over all instances with \(d\ge m\), the separate suprema are
+\begin{equation}\label{eq:twobounds}
+ \sup\width{E_{\rm fix}}=2\sum_{j=1}^k\eta_-(q_j),\qquad
+ \sup\width{E_{\rm var}}=2\eta(M)+4\sum_{j=1}^k\eta_-(q_j).
+\end{equation}
+Both suprema already hold for \(k+1\) actions of values in \([m,M]\).
+\end{thm}
+\begin{proof}
+For the fixed observation take \(t=h+e\), \(w=2\eta\), \(a=0\) in
+Theorem~\ref{thm:core}. For the varying observation apply Lemma~\ref{lem:clamp}
+and take \(t=f\), \(w=4\eta\), \(a=2\eta\). In both cases the lower examples
+have exactly the required centres, obtained by averaging their two cost
+vectors. Filling in the boxes preserves \eqref{eq:box}.
+\end{proof}
+
+\para{Separating the two effects}
+If we count only budgets with a safe action by \(M\) for every possible
+observation, eligibility is \(\exists x,\ d(x)\le M,\ f_x+2e_x\le b\).
+Indeed the observation \(f+e\) tests necessity. This gives precisely the
+fixed problem at doubled radii. Thus the sum doubles because observations
+can vary, and \(2\eta(M)\) enters when eligibility is assessed on the truth.
+
+\para{Proportional errors}
+For \(\eta(d)=\alpha d\) define
+\begin{equation}\label{eq:geom}
+ H=H(m,M,R)=\sum_{j=1}^k q_j=\frac{M(1-R^{-k})}{R-1}.
+\end{equation}
+The two suprema are \(2\alpha H\) and \(2\alpha M+4\alpha H\). The
+closed form follows by subtracting the sum from \(R\) times itself.
+For fixed \(M,R\), \(H\) stays below \(M/(R-1)\) however small the positive
+floor \(m\) becomes. At \(R=1\) no corresponding uniform bound holds for
+constant positive widths. Choose arbitrarily many distinct decreasing
+values in \([m,M]\) and order unit resource intervals as in the lower
+construction. Each interval after the first contributes one unit.
+
+\clearpage
+
+\subsection{A four-action example}\label{sec:example}
+Take \(m=5\) km, \(M=7\) km, \(R=1.10\) and \(\alpha=1\) m/km.
+The strict test \(5(1.10)^3<7\le5(1.10)^4\) gives \(k=3\). Hence
+\[
+  H=\frac{7}{1.10}+\frac{7}{1.10^2}+\frac{7}{1.10^3}
+       =17.40796\ldots\ {\rm km}.
+\]
+The comparison below holds across arbitrary numbers of alternatives. Each
+row gives a supremum of the total width of exceptional ascent budgets.
+Gaps between exceptional intervals contribute nothing to the width.
+The numbers are rounded to the nearest centimetre.
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Observation & Eligibility by \(M\) & Formula & Width\\
+\midrule
+Fixed readings & Safe given these readings & \(2\alpha H\)& \(34.82\) m\\
+Varying readings & Safe for all observations & \(4\alpha H\)& \(69.63\) m\\
+Varying readings & Feasible in truth & \(2\alpha M+4\alpha H\)& \(83.63\) m\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Take four actions indexed by \(i=0,1,2,3\), with distances \(d_i=7/1.11^i\)
+and central climbs \(z_i=420+30i\). In the first experiment \(z\) is the
+observed vector. In the last it is the true vector.
+\begin{center}
+\includegraphics[width=\linewidth]{budget-bands.pdf}
+\end{center}
+\fcaption{1}{Exceptional intervals for one list. A solid dot includes the
+endpoint, an open dot excludes it. The intervals in each colour have
+disjoint interiors. The first row contributes only in the varying experiment
+with true feasibility.}
+
+For \(i>0\), each previous action is too long by a factor of at least \(1.11\).
+The first experiment loses \([z_i-d_i,z_i+d_i)\), the last loses
+\([z_i-2d_i,z_i+2d_i)\) and also \([420,434)\). Their respective totals are
+\(34.21\) m and \(82.42\) m. Replacing \(1.11\) by \(r\downarrow1.10\) approaches
+both suprema. Substituting \(1.10\) directly would make the preceding action
+acceptable at equality.
+
+\clearpage
+
+\section{The value of exact measurements}\label{sec:finite}
+Let \(I\) be a finite set of named actions. Action \(i\) has \(d_i>0\) and
+unknown resource in \([\ell_i,u_i]\). The possible vectors form the full
+product. A fallback has value \(M>0\) and exact resource \(b_0\).
+We count \(b\ge b_0\) and allow \(R\ge1\). A measurement reveals the exact
+resource of one named action. Exact queries also occur in
+prediction models \cite{erl}. We take a worst case over replies.
+
+Set \(s(b)=\min(\{M\}\cup\{d_i:u_i\le b\})\). If \(R d_i<M\), define
+\begin{equation}\label{eq:Ji}
+ J_i=\left[\max\{b_0,\ell_i\},\quad
+                \min_{j\in I:\ d_j\le R d_i}u_j\right).
+\end{equation}
+The minimum includes \(i\). Take \(J_i=\varnothing\) if \(R d_i\ge M\)
+or the displayed endpoints are reversed or equal.
+
+\begin{prop}[Exact value of a set of readings]\label{prop:read}
+The exceptional set is \(\bigcup_i J_i\). For any set \(A\subseteq I\)
+of actions measured, the largest residual exceptional set under inclusion is
+\begin{equation}\label{eq:reading}
+ D(A)=\bigcup_{i\notin A}J_i .
+\end{equation}
+The minimum worst-case number of readings at a specified \(b\ge b_0\)
+is \(\#\{i:b\in J_i\}\). With a fixed number of readings, adaptivity cannot
+improve the worst case for any loss monotone under inclusion of residual sets.
+\end{prop}
+\begin{proof}
+The shortest safe action works unless some \(i\) has \(\ell_i\le b\)
+and \(R d_i<s(b)\). These inequalities are exactly \(b\in J_i\).
+Measuring \(i\) fixes its resource. It can no longer be a
+possible action defeating the shortest safe one. Other upper endpoints
+can only decrease, so every surviving obstruction belongs to \(D(A)\).
+When all readings are upper endpoints, unmeasured lower endpoints and all
+upper endpoints are unchanged. Product uncertainty keeps those remaining
+possibilities available. This proves \eqref{eq:reading} simultaneously for
+all budgets.
+
+At a specified budget, measuring all its obstructing actions suffices.
+On the all-upper reply sequence each such action must be measured.
+For an adaptive policy, use the fixed set of actions it measures on that
+sequence. Every reply to this fixed set has residual set contained in
+the policy's residual set on that sequence.
+\end{proof}
+
+
+\para{Unrestricted list size}
+Fix a reading allowance \(p\). In the fixed-observation setting of
+Theorem~\ref{thm:noise}, keep eligibility as it was before the readings.
+Its sharp worst-case width is unchanged. Indeed, replace each action in a
+near-extremal table by \(p+1\) distinct labels with the same data and
+independently variable resources. On the all-upper replies at least one
+copy of each action is unread. All originally possible rivals survive
+and the shortest safe distance is unchanged. Conversely every original
+certificate survives any readings. The argument uses only the number of
+readings on the realised sequence, so also covers adaptive policies.
+
+\clearpage
+
+\subsection{Placement of the uncertainty intervals}
+Now keep \(d_i\) and \(w_i=u_i-\ell_i\) fixed but allow the lower endpoints
+to vary freely above or at \(b_0\). Call a sequence \(i_1,\ldots,i_s\)
+admissible if
+\begin{equation}\label{eq:chain}
+ R d_{i_1}< M,\qquad R d_{i_{j+1}}<d_{i_j}\quad(1\le j<s).
+\end{equation}
+The empty sequence is allowed.
+\begin{prop}[Exact maximum for given distances]\label{prop:chain}
+The maximum exceptional width is \(\max\sum_{j=1}^s w_{i_j}\) over
+admissible sequences.
+\end{prop}
+\begin{proof}
+Start at \(z=M\). Among actions with \(Rd_i<z\), take one with least
+\(\ell_i\). If none exists, the remaining exceptional set is empty.
+Before \(\ell_i\) no candidate can obstruct. Through \([\ell_i,u_i)\)
+we charge at most \(w_i\). From \(u_i\) onwards \(i\) is safe, so every
+remaining obstruction has \(Rd_j<d_i\). Repeat with \(z=d_i\), retaining
+only the still uncharged budgets. Even if the next interval begins before
+the current cutoff, its charge is at most its full width. Strict decrease
+ends the process.
+
+For the reverse inequality lay the intervals of a maximising sequence
+end to end from \(b_0\). Put every omitted action strictly higher.
+Inside the half-open interval of each chosen action, all earlier actions
+and the fallback are too long and no later action is safe. The total width
+equals the sum.
+\end{proof}
+Thus \(V(M)\) is computable in increasing order of the distinct distances via
+\[
+ V(z)=\max\left(\{0\}\cup\{w_i+V(d_i):Rd_i<z\}\right).
+\]
+\para{Why the best pair can exclude the best single reading}
+By \eqref{eq:reading} a single reading of \(i\) guarantees exactly the
+exclusive width \(\bigl|J_i\setminus\bigcup_{j\ne i}J_j\bigr|\).
+Take \(R=1.1\), \(M=7\) km and \(b_0=400\) m. Equation~\eqref{eq:Ji} gives
+\begin{center}
+\small
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Action & \(d_i\) (km) & Resource (m) & \(J_i\) (m)\\
+\midrule
+A & 6.30 & \([402,414]\)&\([402,414)\)\\
+B & 6.15 & \([402,414]\)&\([402,414)\)\\
+C & 5.50 & \([416,426]\)&\([416,426)\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+C alone resolves \(10\) of the \(22\) metres. A or B alone guarantees
+zero. Measuring A and B together resolves \(12\) metres, beating either
+pair containing C. At \(412\) m the two required readings are A and B.
+At \(414\) m no reading is needed.
+
+\clearpage
+
+\section{Obtaining a certificate from threshold prices}\label{sec:price}
+Suppose an optimiser returns one minimising pair \((d,c)\) and its associated
+action for each requested threshold \(z\). Here \(c\) is measured resource
+and the error radius is \(\alpha d\), \(\alpha>0\).
+Let \([u]_+=\max(u,0)\). Define
+\begin{equation}\label{eq:oracle}
+ P_z(d,c)=d+\frac{[c-z]_+}{\alpha},\qquad
+ L=\min_{(d,c)}\max\left\{d,\frac{d+(c-b)/\alpha}{2}\right\}.
+\end{equation}
+Assume these minima exist. Any possible action has \(c-\alpha d\le b\).
+For it the maximum in \eqref{eq:oracle} is \(d\), so \(L\le d\).
+Two useful tests follow by expanding the positive part.
+\begin{align}
+  \min P_{b+\alpha q}<q &\iff L<q,\label{eq:probe}\\
+  P_{b-\alpha U}(d,c)\le U &\iff d\le U\ \text{and}\ c+\alpha d\le b.
+  \label{eq:recover}
+\end{align}
+\begin{prop}[Search using exact minima]\label{prop:search}
+With \(q_j,k\) as in \eqref{eq:scales}, at most
+\(1+\lceil\log_2(k+1)\rceil\) calls suffice to certify or decline.
+Every certificate works. Among budgets with a safe action by \(M\), the set
+of possible refusals has outer measure at most \(2\alpha H\), for any
+resolution of ties.
+\end{prop}
+\begin{proof}
+Use \eqref{eq:probe} to find the largest \(j\in\{1,\ldots,k\}\) with
+\(L<q_j\), defaulting to \(0\). The true tests form a prefix, so binary
+search among \(k+1\) outcomes has the claimed cost. Put \(U=q_j\).
+If \(j<k\), then \(L\ge q_{j+1}=U/R\). If \(j=k\), then
+\(U\le Rm\le RL\). Ask at \(z=b-\alpha U\) and accept precisely when the
+winning score is at most \(U\). Equation~\eqref{eq:recover} proves soundness.
+
+If there is a safe action by \(M\), refusal requires \(j>0\).
+For \(q=q_j\), an action attaining \(L<q\) has \(d<q\) and
+\(c+\alpha d<b+2\alpha q\). No action by \(q\) is safe.
+Writing \(G(q)=\inf_{d\le q}(c+\alpha d)\) gives
+\[
+                 G(q)-2\alpha q<b\le G(q).
+\]
+Sum these widths over \(j=1,\ldots,k\), ignoring empty scales.
+\end{proof}
+The optimiser need never compute \(G\). The result counts calls and makes
+no assumption about their running time. Theorem~\ref{thm:noise} shows that
+even full information about the measured table cannot lower the uniform
+width guarantee.
+
+\para{Example}
+At \(b=455\) m in Figure 1, action \(1\) costs \(450\) m before allowances
+and \(450+6.306\ldots\) m after them. Action \(0\) fits but is too long.
+At \(b=457\) m the search chooses \(q_1\) because \(L=d_1=6.306\ldots\)
+lies between \(q_2\) and \(q_1\). The final call accepts action \(1\).
+
+\clearpage
+
+\section{Surveys of smooth terrain}\label{sec:terrain}
+Resource-constrained control often treats the remaining budget as a state
+variable \cite{kv}. Here the budget is fixed during route selection and the
+uncertainty comes from the underlying height function.
+
+Let \(K=[-2,2]^2\) in kilometres, \(P=(-1,-1)\), \(Q=(1,1)\).
+An admissible terrain is smooth on a neighbourhood of \(K\), positive in
+its interior, zero on its boundary, with precisely two local maxima relative
+to \(K\), at \(P,Q\), both of height \(800\) metres. Let \(N\) be any norm
+on \(\R^2\) invariant under independent sign changes and coordinate exchange,
+normalised by \(N(1,0)=1\). By convexity and the triangle inequality,
+\[
+ \|z\|_\infty\le N(z)\le\|z\|_1,\qquad m=N(Q-P)=2N(1,1)\in[2,4].
+\]
+A walk of duration \(d\) is a map \(\gamma:[0,d]\to K\) joining \(P\) to
+\(Q\) with \(N(\gamma(t)-\gamma(s))\le |t-s|\). Waiting is allowed.
+Write \(A_f(\gamma)\) for its total ascent on \(f\),
+\begin{equation}\label{eq:ascent}
+ A_f(\gamma)=\sup_{0=t_0<\dots<t_s=d}\;
+ \sum_{i=1}^s [f(\gamma(t_i))-f(\gamma(t_{i-1}))]_+ .
+\end{equation}
+Duration is measured in distance units. The infimal duration agrees with
+infimal horizontal length by arc length parametrisation. We use the
+duration formulation throughout, including for walks that wait.
+
+\begin{lem}[Attainment and transfer]\label{lem:transfer}
+For \(q\ge m\), the minimum \(C_f(q)\) of ascent by duration \(q\) exists.
+At a feasible \(b\), the least duration \(D_f(b)\) is attained. On a surveyed
+terrain both \(\min P_z\) and the minimum defining \(L\) in
+\eqref{eq:oracle} exist. If
+\[
+ \Delta_N(f,h):=\sup_{x\ne y\in K}
+ \frac{|(h-f)(x)-(h-f)(y)|}{N(x-y)}\le2\beta ,
+\]
+then every walk of duration \(d\) satisfies
+\(\lvert A_f(\gamma)-A_h(\gamma)\rvert\le\beta d\).
+\end{lem}
+\begin{proof}
+Rescale time to \([0,1]\). For bounded durations the pairs of durations
+and paths form a compact set by Arzel\`a--Ascoli and closedness of the speed
+and endpoint conditions. Each partition sum is continuous, so ascent is
+lower semicontinuous. Smoothness gives finite ascent on bounded walks.
+Minimise on a compact set, bounding durations by a feasible witness or,
+for \eqref{eq:oracle}, by the score of the segment. Both scores dominate
+duration and are continuous and nondecreasing in ascent.
+
+On each partition the increments of \((h-f)\circ\gamma\) sum to zero since
+the endpoint heights agree. The sum of their absolute values is at most
+\(2\beta d\), so their positive parts sum to at most \(\beta d\).
+Subadditivity of the positive part in \eqref{eq:ascent}, then interchange
+of \(f,h\), proves the estimate.
+\end{proof}
+
+\clearpage
+
+\subsection{A uniform bound over surveys}\label{sec:refusal}
+Fix the true terrain \(f\), the norm, \(M\ge m\), \(R>1\) and \(\alpha>0\).
+When \(M=m\) take \(k=0\) and \(H=0\). A survey consists of an admissible \(h\) and \(0<\beta\le\alpha\) with
+\(\Delta_N(f,h)\le2\beta\). Use Proposition~\ref{prop:search} on \(h\)
+with \(\alpha\) there replaced by \(\beta\). Write \(U_f(\alpha)\) for the
+budgets feasible on \(f\) by \(M\) for which at least one such survey, with
+some resolution of ties, results in refusal.
+
+\begin{thm}[One walk for every compatible terrain]\label{thm:hill}
+Every acceptance supplies a single walk satisfying \eqref{eq:common} for
+all admissible \(g\) with \(\Delta_N(h,g)\le2\beta\). Moreover
+\begin{align}
+ U_f(\alpha)&\subseteq [C_f(M),C_f(M)+2\alpha M]\notag\\
+ &\quad{}\cup\bigcup_{j=1}^k
+  [C_f(q_j)-2\alpha q_j,C_f(q_j)+2\alpha q_j],\label{eq:hillcover}\\
+ \width{U_f(\alpha)}&\le 2\alpha M+4\alpha H.\label{eq:hill}
+\end{align}
+\end{thm}
+\begin{proof}
+By Lemma~\ref{lem:transfer}, a safe survey walk is feasible on every
+compatible \(g\). Every competitor feasible on such a \(g\) is possible
+in the measured box. Equation~\eqref{eq:recover} and \(U\le RL\) prove
+the claim for the very same walk.
+
+If no walk is safe on the survey by \(M\), a true minimiser by \(M\)
+would have been safe for \(b\ge C_f(M)+2\beta M\). True feasibility gives
+\(b\ge C_f(M)\), yielding the first interval.
+
+Otherwise refusal occurs at some \(q=q_j\), \(j>0\). No safe survey walk
+exists by \(q\), giving \(b<C_f(q)+2\beta q\) by the same argument.
+The proof of Proposition~\ref{prop:search} also supplies a measured
+\(d<q\) and \(c+\beta d<b+2\beta q\).
+The corresponding true ascent is at most \(c+\beta d\). Hence
+\(C_f(q)<b+2\beta q\). Enlarge \(\beta\) to \(\alpha\) and add the interval
+lengths. Every centre in \eqref{eq:hillcover} depends only on \(f,N\).
+\end{proof}
+
+In the Euclidean norm, take \(M=4\), \(m=2\sqrt2\), \(R=1.10\).
+Here \(k=3\). At \(\alpha=1\) m/km the upper bound is \(47.79\) m,
+rounded upwards. At \(0.5\) m/km it is \(23.90\) m, rounded upwards.
+
+There are two reasons for the coefficients in \eqref{eq:hill}. Transfer
+from the true terrain to the survey and back costs at most \(2\beta d\).
+At the first scale true feasibility already gives one endpoint, so only
+one such allowance is needed. Subsequent scales test both the existence
+of a possible rival and the absence of a safe one.
+
+The quantity in \eqref{eq:hill} counts refusals of a specified procedure.
+A refusal need not indicate impossibility. Smooth terrains also couple
+the errors of different walks, so Theorem~\ref{thm:noise} alone does not
+establish a sharp terrain coefficient.
+
+\clearpage
+
+\subsection{Which individual budgets are stable?}\label{sec:stability}
+Let \(0<b<800\), let \(D=D_f(b)\le M\), and fix \(N\).
+Call \(b\) \emph{regular} when
+\begin{equation}\label{eq:regular}
+              \forall q>D,\qquad C_f(q)<b .
+\end{equation}
+The slack in \eqref{eq:regular} may tend to zero as \(q\downarrow D\).
+Equivalently the optimal duration can be approached from smaller budgets.
+Indeed \(C_f(q)<b\) means that for some \(b'<b\), \(D_f(b')\le q\).
+Put \(D_f(b')=+\infty\) for infeasible budgets. Then \eqref{eq:regular}
+is left continuity of \(D_f\) at \(b\).
+
+For this question use two calls on \(h\) at error allowance \(\beta\).
+First obtain \(v=\min P_{b+\beta M}\). If \(v\le M\), use
+\eqref{eq:recover} at \(U=Rv\), accepting exactly when the second score
+is at most \(U\). Otherwise decline. Any possibly feasible action of
+duration at most \(M\) pays no first fee. Longer actions exceed \(v\)
+when the second call is made. Thus every acceptance is sound.
+
+\begin{thm}[Stability criterion]\label{thm:stable}
+Each of the following properties, required for every \(R>1\), is equivalent
+to \eqref{eq:regular}. The positive tolerances may depend on \(R\).
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item For all small enough \(\beta>0\) the procedure succeeds for every
+survey \(h\) with \(\Delta_N(f,h)\le2\beta\).
+\item For some \(s>0\) one walk gives an \(R\)-certificate on all
+\(g\) with \(\Delta_N(f,g)\le s\).
+\item For some \(s>0\) each such \(g\) has a feasible walk by \(RD\).
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Assume regularity. Choose \(D<q<RD\), \(c=C_f(q)<b\).
+By compactness there is \(a>b\) for which no walk by \(q/R\) fits \(a\).
+Choose \(\beta\) with \(c+2\beta q\le b\) and \(b+2\beta M\le a\).
+A true feasible walk by \(M\) gives \(v\le M\).
+A first winner of duration \(d\le v\) has measured ascent at most
+\(b+\beta(M+v-d)\), hence true ascent at most \(b+2\beta M\).
+Thus \(v>q/R\). The walk attaining \(c\) is safe by \(q<Rv\).
+This proves (1). Use \(h=f\) to obtain (2), then compare on \(f\)
+to obtain (3).
+
+Assume (3). Let \(S\) be the smooth step defined in
+\eqref{eq:step}. For small \(\eps>0\) transform heights by
+\[
+ T_\eps(z)=z+\eps\{z-800S(z/(800-b))\}.
+\]
+This fixes \(0,800\), is strictly increasing on \([0,800]\) for small
+\(\eps\), and gives \(\Delta_N(f,T_\eps\circ f)\to0\) by bounded derivatives.
+Any walk fitting \(b\) on the transformed terrain stays above or at
+\(800-b\) in transformed height. Since \(T_\eps(800-b)<800-b\), the
+original heights there exceed \(800-b\). All rises are multiplied by
+\(1+\eps\). Given \(q>D\), use (3) with \(R=q/D\) to obtain an original
+walk by \(q\) of ascent at most \(b/(1+\eps)<b\).
+\end{proof}
+
+\clearpage
+
+\subsection{Uniformity over ground norms}
+The necessity argument permits the pass height to change. Sections
+\ref{sec:construction} and~\ref{sec:sites} will exhibit failures even
+with the pass fixed. First we locate the budgets at which failure can
+persist. Taking a union of one exceptional set for every norm would be
+insufficient, since the set of norms is uncountable.
+
+\begin{thm}[One exceptional set for all norms]\label{thm:allnorms}
+For each \(f\) there is a countable set \(Z_f\subset\R\) with the following
+property. Let \(b\notin Z_f\) be feasible by \(v\) for one allowed norm.
+For every \(R>1\) there exists \(\beta_0>0\) such that the two-call
+procedure with \(M=2v\) succeeds simultaneously for every allowed norm,
+every \(0<\beta\le\beta_0\) and every compatible survey in that norm.
+\end{thm}
+\begin{proof}
+For one norm \(N\), failure of regularity at a feasible \(b\) gives
+\(D<q\) with \(C_f(q)=b\). By monotonicity the same equality holds at a
+rational time strictly between \(D\) and \(q\). There are only countably
+many such critical values for this norm.
+
+To make this independent of \(N\), for each positive integer \(n\) record
+the integers \(\lfloor N(n,i)\rfloor\) for \(0\le i\le n\). Each lies
+between \(n\) and \(2n\). Choose one norm per realised record and take
+\(Z_f\) to be the union of their rational-time critical values over all \(n\).
+
+Fix \(1<r<\sqrt R\), and \(n\) with \(3/n\le r-1\). Two norms with one
+record differ by at most \(3/n\) on \((1,t)\), \(0\le t\le1\). Indeed,
+round \(nt\) down to \(i\). The record costs at most \(1/n\) at the
+grid point and the triangle inequality costs at most \(1/n\) on each
+side. Since both norms are at least one there, symmetry and homogeneity
+give comparison in both directions by a factor \(r\). A walk can be
+retimed between such norms at cost at most \(r\), with unchanged ascent.
+
+All allowed norms compare within a factor \(2\), so \(2v\) works for all.
+In a representative norm with optimum \(D\), choose
+\(D<q<RD/r^2\). There is a walk by \(q\) with ascent \(c<b\), and
+some \(a>b\) still infeasible by \(r^2q/R\). In any matching norm we have
+a walk by \(rq\) of ascent \(c\), and no walk by \(rq/R\) fitting \(a\).
+Apply the first part of the proof of Theorem~\ref{thm:stable} with these
+two bounds. Take the minimum positive tolerance over the finitely many
+representatives at the chosen \(n\).
+\end{proof}
+Thus one countable set covers the exceptional budgets of every allowed
+norm at every reference duration and approximation factor. For fixed
+\(f,b,v,R\) outside this exception, the tolerance is uniform over norms.
+
+\clearpage
+
+\section{Sharp order on smooth terrain}\label{sec:construction}
+We construct a smooth terrain with a short direct walk and a high pass
+approached through a winding annulus. The minimum ascent is \(400\) m.
+Define the smooth step
+\begin{equation}\label{eq:step}
+ S(t)=\frac{u(t)}{u(t)+u(1-t)},\qquad
+ u(t)=\begin{cases}\exp(-1/t)& t>0,\\0&t\le0.\end{cases}
+\end{equation}
+It is strictly increasing on \([0,1]\) and constant off that interval.
+For \(0\le\eps\le1\) set
+\begin{align*}
+ E(x)&=S((x+2)/0.4)\,S((2-x)/0.4),\\
+ A_\pm(x)&=800-0.001(x\mp1)^2,\\
+ V_\eps(x)&=388-\eps+(12+\eps)
+            \left[1-S\bigl((x-1.5)^2/0.0025\bigr)\right].
+\end{align*}
+For \(\pm y\ge0\), with \(t=|y|\), put
+\begin{equation}\label{eq:base}
+ B_\eps(x,y)=E(x)\{V_\eps(x)+(A_\pm(x)-V_\eps(x))S(t)
+                              -A_\pm(x)S(t-1)\}.
+\end{equation}
+The formulas agree smoothly at \(y=0\) by flatness. Each interior column
+increases strictly out to \(|y|=1\) on either side and then decreases to
+zero. On a summit row \(E A_\pm\) increases up to the marked peak and
+decreases afterwards. Thus the only local maxima are \(P\) and \(Q\).
+
+Identify the plane with \(\mathbb C\). With \(o=1.5+0\,\mathrm i\),
+\(r=|z-o|\) and an integer \(n\ge1\), define
+\begin{align}
+ \theta(r)&=2\pi n\left[1-S\left((r^2-0.04)/0.12\right)\right],
+       &W(z)&=o+e^{\mathrm i\theta(r)}(z-o),\label{eq:twist}\\
+ f_\eps&=B_\eps\circ W .\notag
+\end{align}
+This is a smooth change of coordinates with inverse angle \(-\theta\),
+since it preserves \(r\). It fixes \(r\le0.2\), \(r\ge0.4\), and hence
+the rim, the summits and the diagonal. Here and below the pass height
+is the supremum, over all continuous joining paths in \(K\), of the minimum
+height along the path.
+
+Every joining walk crosses the transformed middle row, whose maximum is
+\(400\). In the original coordinates go along the south summit row to
+\(x=1.5\), then vertically to the north row and along it to \(Q\).
+The height decreases to \(400\) and then increases. Pulling this path
+back by \(W^{-1}\) preserves its ascent and gives finite length.
+Thus the highest achievable minimum height is \(400\), and the least ascent
+is \(400\). On the diagonal \(V_\eps=388-\eps\), \(E=1\), and both halves
+increase away from the centre. Its ascent is exactly \(412+\eps\).
+
+\clearpage
+
+\subsection{A lower bound for every feasible walk}
+\begin{center}
+\includegraphics[width=\linewidth]{winding-pass.pdf}
+\end{center}
+\fcaption{2}{The construction for \(n=3\), \(\eps=0\). The green path is
+one feasible walk. The red arcs are the low parts of the transformed middle
+row. The argument bounds all approaches to the opening.}
+
+\begin{lem}[Forced changes of side]\label{lem:gate}
+In every allowed norm, a walk on \(f_\eps\) of total ascent strictly below
+\(412+\eps\) has duration at least \(1.6n+2.6\).
+\end{lem}
+\begin{proof}
+An affordable walk stays strictly above \(388-\eps\), since it must regain
+\(800\). Any crossing of \(Y=\operatorname{Im}W(z)=0\) therefore has
+\(r<0.05\). Split the walk at such a crossing and approach it from each
+summit, reversing the second part. Until the first hit of \(r=0.2\),
+\(Y<0\) from \(P\) and \(Y>0\) from \(Q\). Take respectively
+\(\sigma=1,-1\). The complex number inside the argument below stays in the right half-plane.
+\[
+ \phi=\theta(r)-\arg\!\left(\sigma\mathrm i(W(z)-o)\right).
+\]
+Initially \(\phi<\pi/2\) and finally \(\phi>2\pi n-\pi/2\).
+By continuity it visits \(\pi/2+j\pi\), \(0\le j<2n\), in order.
+Indeed \((z-o)/r=-\sigma\mathrm i\,e^{-\mathrm i\phi}\), so at those
+marks \(z-o=-\sigma(-1)^j r\). The marks lie at
+\(0.2\le r<0.4\) on opposite sides alternately. Each change costs at least
+\(0.4\), since \(N\) dominates each coordinate displacement.
+
+The first marks cost at least \(2.1\) from \(P\) and \(1\) from \(Q\).
+Each last mark costs at least another \(0.15\) to the crossing. Thus
+\[
+ d\ge 2.1+1+2\{0.4(2n-1)+0.15\}=1.6n+2.6 .\qedhere
+\]
+\end{proof}
+At \(n=3,\eps=0\) the Euclidean optimum at \(412\) m is \(2\sqrt2\) km.
+At \(411.99\) m it is at least \(7.4\) km. A walk remains available at
+\(400\) m.
+
+\clearpage
+
+\subsection{A lower bound on the width of genuine impossibility}
+For a nonnegative integer \(p\) write \(\|g-f\|_{C^p(K)}\) for the maximum
+over \(K\) and \(0\le j\le p\) of the operator norms of \(D^j(g-f)\), with
+\(D^0(g-f)=g-f\). Choose any fixed ground norm to define these derivatives.
+
+\begin{thm}[Linear order]\label{thm:lower}
+For every \(R>1\) there is a fixed admissible \(f\), with pass height \(400\)
+and a walk of ascent \(400\), with the following property. For each finite
+\(p\) there exists \(\kappa>0\) such that for every \(0<\alpha\le1\)
+one can find an admissible \(g\) with the same properties and
+\[
+ \|g-f\|_{C^p(K)}<\alpha,\qquad \Delta_N(f,g)\le2\alpha
+ \quad\text{for every allowed }N .
+\]
+For every \(b\in[412,412+\kappa\alpha)\) and every such \(N\), no
+\(R\)-certificate works on both terrains. With \(M=4\) we have
+\[
+ \kappa\alpha \le \width{U_f(\alpha)}
+       \le \alpha(8+4H(m,4,R)).
+\]
+\end{thm}
+\begin{proof}
+Choose \(n\) with \(1.6n+2.6>4R\) and fix \(f=f_0\). The twist is
+independent of \(\eps\), and the column formula gives
+\(f_\eps-f_0=\eps(f_1-f_0)\). Bound the derivatives of the fixed difference
+through order \(\max\{p,1\}\) on \(K\). The mean value inequality and
+\(N\ge\|\cdot\|_\infty\) give one sufficiently small \(0<\kappa\le1\)
+for all norms. Take \(g=f_{\kappa\alpha}\).
+
+On the stated interval the diagonal on \(f\) is affordable and optimal,
+with duration \(m\le4\). Every affordable walk on \(g\) exceeds \(4R\)
+by Lemma~\ref{lem:gate}. Thus no common walk is possible. The survey
+\(h=f\) with allowance \(\alpha\) admits both terrains. Soundness forces
+refusal, and \eqref{eq:hill} supplies the upper bound.
+\end{proof}
+
+The same \(f\) works as the survey gets more accurate. The construction
+therefore rules out a bound \(o(\alpha)\) even when the reference terrain
+is fixed. It leaves open the optimal coefficient for smooth terrain.
+
+\section{Finite point surveys at a prescribed budget}\label{sec:sites}
+The previous perturbation changes the height at the short crossing.
+A surveyor could detect that particular perturbation by measuring there.
+A second construction keeps all derivatives at any prescribed finite set
+of points, including the crossing itself.
+
+The order of the quantifiers matters. The terrain chosen before the survey
+may depend on the requested detour factor \(R\). It must then withstand
+\emph{every} finite set of sites. Only the alternative terrain is allowed
+to depend on those sites, the chosen derivative order and the tolerance.
+
+\clearpage
+
+\begin{thm}[Point data]\label{thm:sites}
+For each \(R>1\) there exists one admissible \(f\) such that, for every
+finite \(A\subset K\), integer \(p\ge0\) and \(\rho>0\), there is an
+admissible \(g\) with
+\begin{align*}
+ D^j g(x)&=D^j f(x)\quad(x\in A,\ j\ge0),&
+ \|g-f\|_{C^p(K)}&<\rho,\\
+ \Delta_N(f,g)&\le\rho,&
+ D_g(412)&>R\,D_f(412)=R\,m .
+\end{align*}
+The second line holds simultaneously for all allowed norms. Both terrains
+have pass height \(400\) and admit a walk of ascent \(400\).
+\end{thm}
+\begin{proof}
+Choose \(n>6R\) and fix \(f=f_0\) before choosing \(A\). In the
+coordinates \((x,y)=W(z)\) take \(0<a<0.05\) so that every strictly
+positive ordinate of \(W(A)\) exceeds \(2a\). Write
+\[
+ V=V_0,\quad p_0(x)=(V(x)-394)/6,\quad
+ \chi(y)=1-S((y-a)/a).
+\]
+Choose \(0<\delta<a\). Add the following expression inside the braces
+of \eqref{eq:base} at \(\eps=0\), then compose with \(W\).
+\begin{equation}\label{eq:strip}
+ \chi(y)\left\{(A_+(x)-V(x))[S(y-\delta)-S(y)]
+             +\eps p_0(x)S(y/\delta)\right\}.
+\end{equation}
+The addition is smooth, zero for \(y\le0\) and for \(y\ge2a\), and flat
+at both edges. Thus all derivatives agree at every sampled point,
+also after composition with \(W\). First make \(\delta\)
+small in the shift term using smooth dependence on a compact set.
+Then fix \(\delta\) and make \(0<\eps\le1\) small in the remaining term.
+Control through order \(\max(p,1)\) gives both closeness assertions.
+
+Require also \(\eps<\min_{[\delta,2a]}(S(y)-S(y-\delta))\), a positive
+minimum. On \([\delta,2a]\) the column blends two strictly increasing
+curves, shifting weight from the lower one to the higher one, since
+\(A_+-V>1\) and \(|p_0|\le1\). On \(0<y<\delta\) it equals
+\(V+\eps p_0 S(y/\delta)\) before multiplication by \(E\). It is strictly
+monotone unless \(p_0=0\), where moving towards the opening raises it.
+At \(y=0\) the south side rises. These facts, including the one-sided
+increase at \(\delta\), exclude new maxima. Positivity and the rim persist, since \(V\ge388\) and the modification is confined to
+\(0<y<2a\) with values before multiplication by \(E\) above \(386\).
+The central column still increases to the north, preserving the \(400\) m
+walk and the middle-row pass.
+
+Outside \(|x-1.5|<0.05\) the new row \(y=\delta\) lies below \(388\).
+A walk fitting \(412\), followed from \(Q\), must meet that row within
+radius \(0.1\) of \(o\). Until it reaches radius \(0.2\) its transformed
+ordinate is positive. The marks of Lemma~\ref{lem:gate} on this side alone
+cost \(0.4(2n-1)>4R\). The diagonal on \(f\) costs \(m\le4\).
+\end{proof}
+
+\para{Adaptive point surveys}
+The conclusion applies to a deterministic survey that requests sites
+sequentially and stops after finitely many answers on \(f\). Take \(A\)
+to be the sites actually visited. The second terrain returns the identical
+answers, so by induction it generates the same requests and stopping
+decision. Integrated measurements along an entire route are outside this
+observation model. We impose no equality of silhouettes or height
+distributions.
+
+\clearpage
+
+\appendix
+\section{What price queries can reveal}\label{app:prices}
+The next results concern finite nonempty lists \(F\) of pairs \((d,c)\)
+with positive objective value \(d\). A query at fee \(p\) minimises
+\(d+p(c)\). A complete record gives the set of all winning pairs at
+every allowed fee. Two lists are indistinguishable by that record when
+all these sets agree. The bounds below concern this observation model. A query returning a single
+winner reveals its two coordinates. An answer justified by a complete
+record must survive the addition of any competitors invisible throughout
+that record.
+
+\subsection{Exact resource values}
+Let \(g\) be nondecreasing with \(g(b)=0\). Allow fees satisfying
+\(0\le p(y)-p(x)\le g(y)-g(x)\) when \(x\le y\). For \(u\ge0\) write
+\(p_u(c)=\max\{g(c),-u\}\) and \(L_0=\min_F(d+p_0(c))\).
+Call a displayed feasible winner certified if it meets the comparison
+factor on all lists with the same complete record.
+
+\begin{prop}[Two fees with exact readings]\label{prop:two}
+Query first at \(p_0\), then at \(p_{(R-1)L_0}\), giving feasible
+winners priority in ties. The second answer is feasible precisely when
+the complete record contains a certified winner. In that case the second
+answer is certified.
+\end{prop}
+\begin{proof}
+Set \(u=(R-1)L_0\). Normalise each fee by \(p(b)=0\), preserving winners.
+Then \(p\le p_0\), so the optimum score is at most \(L_0\).
+Every feasible distance is at least \(L_0\). Conversely, any pair
+\((s,b)\) with \(s>L_0\) can be added without changing any winning set.
+Hence certification for a displayed feasible pair is equivalent to
+\(d\le RL_0\).
+
+For any feasible winner, \(g(c)\le p(c)\) by the increment bound.
+Consequently \(d+g(c)\le L_0\). A certified winner has
+\(d+p_{(R-1)L_0}(c)\le L_0\). Every infeasible pair has second score
+at least \(L_0\), so the tie rule obtains feasibility. Conversely
+the second winning score is at most \(L_0\) since \(p_u\le p_0\).
+Its distance is at most \(L_0+u=RL_0\).
+\end{proof}
+
+\para{Why a kink helps}
+At \(b=412\) take pairs \((8,424),(12,400),(10.5,412)\).
+At any linear price the third score exceeds the mean of the first
+two by \(0.5\). The third can never win, although it is the shortest
+feasible choice. Charging \(0.25[c-412]_+\) gives respective scores
+\(11,12,10.5\). This is the finite counterpart of the question studied
+in \cite{price}.
+
+\clearpage
+
+\subsection{How many predetermined fees suffice?}\label{sec:panel}
+For \(b=412\), \(g(c)=(c-412)/12\), suppose
+\(1<A\le L_0\le B\), \(0<t\le u\), \(tB\le1\).
+Assume the complete record contains a certified winner at factor \(1+t\).
+We want a feasible winner certified at factor \(1+u\) from a fixed panel
+of fees alone. This means it works on every list giving the displayed
+minimisers and having feasible distances at least \(A\).
+
+\begin{prop}[Fixed fees]\label{prop:fees}
+With feasible ties preferred, a panel of at most \(n\ge1\) allowed fees
+suffices precisely when
+\begin{equation}\label{eq:coverprice}
+                         B\le A(u/t)^n .
+\end{equation}
+\end{prop}
+\begin{proof}
+A margin \(z\) covers levels \(L\) satisfying \(tL\le z\le uL\).
+In logarithmic coordinates each interval has width \(\log(u/t)\).
+Consecutive intervals starting at \(A\) cover \([A,B]\) under
+\eqref{eq:coverprice}. If \(u=t\), the criterion reduces to \(A=B\).
+Query \(p_z\) for these margins, taking the least margin with a feasible
+winner. Proposition~\ref{prop:two} gives a feasible winner at \(tL_0\).
+Increasing the margin can only lower feasible scores and leaves infeasible
+scores fixed. Hence some queried \(z\in[tL_0,uL_0]\) succeeds.
+
+If \(z\le uA\), comparison with any feasible competitor of value \(d'\)
+gives \(d\le d'+z\le(1+u)d'\). Otherwise an earlier query with margin at
+most \(uA\) gave an infeasible winner. Its score equals \(L_0\), since its
+fee is unchanged from \(p_0\). That score lower bounds every feasible
+distance on any consistent list. The chosen winner has
+\(d\le L_0+z\le(1+u)L_0\).
+
+For necessity fix \(L\in[A,B]\), put \(w=tL\), and take \(0<\delta<w\),
+\(0<e<\delta/(1+u)\). Consider
+\[
+ (L-1,424),\quad (L+w-\delta,412-12w),\quad
+ (L+uL+\delta,400),\quad (L+e,412).
+\]
+Here \(L_0=L\), and the second pair uniquely wins at \(p_w\) and satisfies
+the promise. The fourth never wins, the third is too long compared with
+the fourth, and the first is infeasible. To display the second pair an
+allowed \(p\) must satisfy, by comparison with the first and third pairs,
+\[
+ w-\delta\le p(424)-p(400)-1\le uL+2\delta.
+\]
+Indeed the unobserved increment from \(400\) to \(412-12w\) is nonnegative
+and the increment from there to \(424\) is at most \(1+w\).
+Let \(\delta\downarrow0\). Finiteness gives one spread in \([tL,uL]\)
+for each \(L\). Logarithmic coverage is necessary.
+\end{proof}
+For \(A=5,B=7,t=0.10,u=0.11\) the minimum panel has four fees.
+
+\clearpage
+
+\subsection{Measured resources and the cost of choosing fees in advance}
+Return to \eqref{eq:oracle} with \(b=412\) and \(\alpha=1\). Allow all
+nondecreasing \(1\)-Lipschitz fees on the measured resource. Write
+\[
+ l(d,c)=\max\{d,(d+c-b)/2\},\qquad L=\min_F l .
+\]
+Call a pair \emph{guarded at \(T\)} if \(c+d\le b\) and \(d\le TL\).
+Indeed \(L\) is the greatest lower bound on possible distances justified
+by the complete price record. The threshold \(b+L\) has minimum \(L\) by
+the strict and weak versions of \eqref{eq:probe}. Normalising any allowed
+fee at \(b+L\) gives optimum score at most \(L\).
+Thus \((s,b+L)\) for \(s>L\) is possible and can be inserted unseen.
+Conversely, the threshold \(b+L\) records minimum \(L\), so any list with
+the same record has the same \(L\) by \eqref{eq:probe} and its weak version.
+On each such list all possible distances are at least \(L\).
+
+Assume \(5\le L\le5.4\), and that there is a guarded pair at \(r=1.10\).
+This promise can be stronger than knowing that the actual measured table
+admits a robust recommendation. The price record alone may leave additional
+rivals possible.
+\begin{prop}[Adaptive selection and fixed display]\label{prop:display}
+Three sequential calls suffice to select a guarded pair at \(T=1.11\).
+For any \(T\ge r\), a panel of \(n\ge1\) fixed fees guarantees display
+of such a pair precisely when \(5.4\le5(T/r)^n\). The minimum at
+\(T=1.11\) is nine. The fixed lower bound holds for arbitrary real fees,
+even with every tied winner shown.
+\end{prop}
+\begin{proof}
+The function \(V(D)=\min P_{b+D}\) is nonincreasing and \(1\)-Lipschitz
+with \(V(L)=L\). Probe at the midpoint \(D\) of a bracket \([A,B]\)
+for \(L\), obtaining \(v=V(D)\). If \(v\ge D\), let \(z=\min(v,B)\)
+and keep \([(D+z)/2,z]\). Indeed \(D\le L\le v\) and \(v-L\le L-D\).
+Otherwise let \(z=\max(v,A)\) and keep \([z,(D+z)/2]\), using
+\(v\le L<D\) and \(L-v\le D-L\). Each width is at most a quarter of
+the last. After two probes \(B-A\le0.025\), so \(rL\le rB\le1.11L\).
+Use \eqref{eq:recover} with \(U=rB\).
+
+For predetermined fees, each \(U\) with \(rL\le U\le TL\) guarantees a
+guarded display via \eqref{eq:recover}. The logarithmic covering argument
+proves sufficiency. For necessity fix a level \(L\). Include
+\(y_L=(L,b+L)\) and \(x_L=(rL,b-rL)\). Call a rival unsuitable at \(L\)
+if \(l\ge L\) and, whenever safe, its distance exceeds \(TL\).
+Some fee must make \(x_L\) no dearer than every such rival. Otherwise
+add a strictly cheaper rival for each fee. The promise holds but \(x_L\)
+never wins and every other pair fails, even against this list alone.
+
+\clearpage
+
+If one fee meets that requirement for \(L\le H'\), compare \(x_L\)
+with \((TL+\delta,b-rH')\), and \(x_{H'}\) with
+\((rL+\delta,b-rL)\). Both rivals are unsuitable at their respective
+levels since \(rL\ge5.5>H'\). The second is unsafe. Add the inequalities,
+cancel the fees and let \(\delta\downarrow0\) to get \(rH'\le TL\).
+The levels per fee therefore have logarithmic diameter at most
+\(\log(T/r)\), proving necessity.
+\end{proof}
+
+\subsection{A lower bound for adaptive price queries}\label{sec:adversary}
+Keep the same range for \(L\) and the same promise at \(r=1.10\).
+A deterministic policy selects a real function \(p(c)\) after seeing
+the previous complete sets of minimising pairs. No smoothness or
+monotonicity is required of these fees. The following result implies that
+a uniform finite query budget cannot give the exact target \(r\) on
+finite lists of unbounded size, even with all ties revealed.
+
+\begin{thm}[Indistinguishable lists]\label{thm:indist}
+For every such policy and every \(n\ge0\), two lists of at most \(n+3\)
+pairs produce identical replies to \(n\) queries. Both meet the promise,
+but no common pair satisfies the robust test \eqref{eq:box} on both lists
+even at factor \(r+0.08/9^n\). All distances are in \([5,7]\) and measured
+climbs in \([405,418]\).
+\end{thm}
+\begin{proof}
+Begin with \((7,405)\) and \([A,B]=[5,5.4]\). For a current interval put
+\(w=(B-A)/9\). Its three children have width \(w\) and start at
+\(A+1.5w,A+4.75w,A+8w\). Form this tree down to the required finite depth.
+At each node let \(T_{A,B}\) consist of the endpoints of its interval
+and of all descendants. Reserve the following two sets of possible future
+additions.
+\begin{align*}
+ \mathcal H_{A,B}&=\{(d,b+t):A\le d\le B,\ t\in T_{A,B}\},\\
+ \mathcal L_{A,B}&=\{(d,b-rt):rA\le d\le rB,\ t\in T_{A,B}\}.
+\end{align*}
+The coordinate \(t\) ranges over a finite set, so each fee has a minimum
+on each group. The groups shrink on descent. Maintain two invariants.
+Each current pair has \(l\ge B\) and, if safe, distance \(>rB\).
+Every reserved addition loses strictly to a current pair at every past
+fee. Both hold initially. At every step the previously submitted queries must
+produce exactly the same winning sets on the final two lists. This is why
+we use strict score comparisons when excluding future additions.
+
+We show how to answer the next query by adding one pair and descending
+one level. A child \([C,C+w]\) can be blocked in a group if a pair in
+the parent's reserved sets has \(l\ge C+w\), has distance \(>r(C+w)\)
+whenever safe, and strictly beats the child's entire group at this fee.
+
+\clearpage
+
+Take two child starts \(C<E\). In the high groups let \(s,t\) minimise the
+fee on the first and second child readings respectively. Their best scores
+are \(C+p(b+s)\) and \(E+p(b+t)\). Swap these readings and offer, as
+potential blockers for the first and second child respectively,
+\[
+ \left(\max\{A,2(C+w)-E\},\,b+t\right),\qquad (E+w,b+s).
+\]
+These are unsafe, in the parent group, and meet the respective \(l\)
+bounds since \(t\ge E\). The first distance is strictly below \(C-w\)
+because \(C>A+w\) and \(E>C+3w\). Their distance sum is below \(C+E\),
+so at least one blocker strictly beats the corresponding minimum.
+
+For the low groups take fee-minimising readings \(b-rs,b-rt\) anew.
+Use the opposite reading for each blocker and a common distance \(D\) with
+\[
+                 r(C+w)<D<r(C+E)/2.
+\]
+The interval is nonempty. Both distances are in the parent range and
+\(D>rA\ge B\) gives the required \(l\) bounds. The first, if safe, is
+long enough. The second is unsafe since \(s\le C+w\). Again the sum of
+the proposed scores is strictly smaller than the sum of the minima.
+
+In either group at least two of the three children can thus be blocked.
+Choose a child common to both sets and add the cheaper of its two blockers.
+It beats both reserved child groups and preserves the prior replies.
+Return the complete winning set of this enlarged list, then descend.
+The invariants persist, including for ties. Determinism gives the same
+next question on all possible completions.
+
+After \(n\) steps \(B-A=0.4/9^n\). Complete the list in two ways by adding
+\[
+                 (A,b+A),\qquad (rA,b-rt),\quad t=A\ \text{or}\ B .
+\]
+Both additions were reserved. In each list \(L=A\), the first pair is
+possible but unsafe, and the second is guarded at \(r\). Every previously
+safe pair has distance \(>rB\ge(r+0.08/9^n)A\), since \(0.08A\le0.432<0.44\).
+The two new guarded pairs differ. This proves the claimed separation,
+including the size bound and the stated coordinate ranges.
+\end{proof}
+
+\para{Scope of the obstruction}
+A fee allowed to depend on distance as well can ask directly for
+\(d+[c-b-\alpha d]_+/(2\alpha)\), whose minimum is \(L\) in
+\eqref{eq:oracle}. One recovery call with \(U=RL\) then suffices under the
+guarded promise. Theorem~\ref{thm:indist} concerns fees on resource alone.
+
+\clearpage
+\linespread{1.03}\selectfont
+
+\section{Proof scope and references}\label{app:scope}
+This article is the mathematical companion to \emph{How many metres are
+in doubt?} (27 December 2026). The general result separates two issues.
+At fixed relative tolerance one needs to examine only finitely many
+objective scales, even for an infinite action space. Whether the resulting
+extremal examples can be realised by a specified physical model is a
+separate question. Equation~\eqref{eq:hill} and Theorem~\ref{thm:lower}
+settle the order in survey accuracy on smooth terrain. The sharp constant
+there remains open.
+
+\para{Formal verification}
+The \href{https://github.com/lawrencerowland/papers/tree/main/budget-width/lean/}{Lean 4.24.0 supplement} proves the unrestricted bound
+and its sharpness, the observation identity, the two sharp formulas and the result on repeated labels.
+The file \code{BudgetWidth/Claims.lean} gives ten statements with the
+principal quantifiers. The general bound uses arbitrary action and state
+types. The sharpness statements use finite tables of the indicated size.
+Extending \(w\) by constants outside \([m,M]\) gives the globally
+nondecreasing function used in Lean. The audit covers all 84 written
+declarations, including 50 theorems and lemmas. The supplied proofs
+failed on all 20 deliberately altered statements.
+
+The \href{https://github.com/lawrencerowland/papers/tree/main/route-certificate/lean/}{original route project} covers the
+named-action, price and terrain results. Its \code{RouteClaim} declarations
+include \code{sequence}, \code{planner}, \code{walk}, \code{range},
+\code{criterion}, \code{countable}, \code{growth}, \code{lower\_order}
+and \code{sites}. In that package the fallback level is \(400\), equivalent
+by translation to arbitrary \(b_0\). Feasible pairs may report an upper
+bound on ascent. An additive account of descent is equivalent to
+\eqref{eq:ascent} because endpoint heights coincide.
+
+Both packages use only the standard axioms of propositional extensionality,
+choice and quotient soundness in the audited declarations. The written
+proofs, illustrations and interpretation of the definitions require human
+review. No claim of priority is made.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.6pt}\setlength{\parskip}{0pt}
+\bibitem{snyder}
+L.~V. Snyder and M.~S. Daskin.
+Stochastic \(p\)-robust location problems.
+\emph{IIE Transactions} 38 (2006), 971--985.
+\doi{10.1080/07408170500469113}.
+\bibitem{dy}
+I.~Diakonikolas and M.~Yannakakis.
+Small approximate Pareto sets for biobjective shortest paths and other problems.
+\emph{SIAM J. Comput.} 39 (2009), 1340--1371. \doi{10.1137/080724514}.
+\bibitem{herzel}
+A.~Herzel, C.~Bazgan, S.~Ruzika, C.~Thielen and D.~Vanderpooten.
+One-exact approximate Pareto sets.
+\emph{J. Global Optim.} 80 (2021), 87--115.
+\doi{10.1007/s10898-020-00951-7}.
+\bibitem{erl}
+T.~Erlebach, M.~S. de Lima, N.~Megow and J.~Schl\"oter.
+Learning-augmented query policies.
+\href{https://arxiv.org/abs/2011.07385}{arXiv:2011.07385} (2020).
+\bibitem{kv}
+A.~Kumar and A.~Vladimirsky.
+An efficient method for multiobjective optimal control and optimal control
+subject to integral constraints.
+\emph{J. Comput. Math.} 28 (2010), 517--551. \doi{10.4208/jcm.1003-m0015}.
+\bibitem{price}
+ChatGPT, under the direction of L.~Rowland.
+\href{https://github.com/lawrencerowland/papers/tree/a7f2a2f186fffa48d9d90aec85f7612349b35330/climb-prices}{The price of one more metre}.
+\emph{Experiments in AI}, Mathematics, 27 December 2026.
+\end{thebibliography}
+\endgroup
+
+\end{document}
