@@ -1,5 +1,7 @@
 # Papers
 
+**[Visit Experiments in AI](https://experimentsin.ai/)** · [Digital Humanities](https://humanities.experimentsin.ai/) · [Science & Mathematics](https://science.experimentsin.ai/)
+
 Selected working papers from [Experiments in AI](https://experimentsin.ai/). **These papers have not been peer reviewed.** ChatGPT wrote most of them in collaboration with Lawrence Rowland or under his direction. Other bylines appear beside the titles.
 
 A proof or calculation can check a statement. [Does that statement answer the original question?](CONTRIBUTING.md) Each verification guide explains what the checks establish and what still needs independent review.
