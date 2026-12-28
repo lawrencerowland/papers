@@ -1,211 +1,93 @@
 # Papers
 
-Selected working papers from [Experiments in AI](https://experimentsin.ai/library/research-notes/). Each paper includes references, attribution and the material needed to check its central claim. These papers have not been peer reviewed.
-
-Each verification guide opens with **What exactly have we established?** See [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established) or [eight gauge sections, one bulletin](river-highs/verification.md#what-exactly-have-we-established). [How we check a paper against its question](CONTRIBUTING.md).
-
-## [The last intersection](last-intersection/)
-
-*Topological dynamics* · **Working paper · Awaiting independent review** · Which days can we take as a fresh start? Saving one intersection for the end gives a proposed affirmative answer to Glasscock and Le’s Question 7.6.
-
-[PDF](last-intersection/paper.pdf) · [Markdown](last-intersection/paper.md) · [Lean 4](last-intersection/lean/) · [Verification](last-intersection/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/last-intersection/)
-
-## [What survives a sparse deletion?](sparse-deletion/)
-
-*Ergodic theory and additive combinatorics* · **Working paper · Awaiting independent review** · When do finite sums survive every deletion of zero upper Banach density? Proposed affirmative answers to Glasscock and Le’s Questions 7.5 and 6.7. The analytic inputs to Lean are written arguments.
-
-[PDF](sparse-deletion/paper.pdf) · [Markdown](sparse-deletion/paper.md) · [Lean 4](sparse-deletion/lean/) · [Verification](sparse-deletion/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/sparse-deletion/)
-
-## [Who chooses the intervals?](who-chooses-the-intervals/)
-
-*Additive combinatorics* · **Research note · Awaiting independent review** · The odd-weight Thue–Morse example still works inside every prescribed thick set. Proposed negative answer to Blahodatna, Detmold, Glasscock and Le’s Question 6.3.
-
-[PDF](who-chooses-the-intervals/paper.pdf) · [Markdown](who-chooses-the-intervals/paper.md) · [Lean 4](who-chooses-the-intervals/lean/) · [Verification](who-chooses-the-intervals/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/who-chooses-the-intervals/)
-
-## [Every start but zero](every-start-but-zero/)
-
-*Topological dynamics* · **Working paper · Awaiting independent review** · A diary works from every positive starting day and fails at zero. Proposed negative answer to Glasscock and Le’s Question 6.5, including their stronger hypothesis.
-
-[PDF](every-start-but-zero/paper.pdf) · [Markdown](every-start-but-zero/paper.md) · [Lean 4](every-start-but-zero/lean/) · [Verification](every-start-but-zero/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/every-start-but-zero/)
-
-## [A dynamically thick set with no countable representation](thick-times/)
-
-*Topological dynamics* · **Working paper · Awaiting independent review** · A single return set defeats any proposed countable list of calendars. A compact family still works. Proposed negative answer to Glasscock and Le’s Question 7.3.
-
-[PDF](thick-times/paper.pdf) · [Markdown](thick-times/paper.md) · [Lean 4](thick-times/lean/) · [Verification](thick-times/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/thick-times/) · [Supplement on deadlines](thick-times/lean/deadlines/)
-
-## [One printing, many readers](one-printing/)
-
-*Combinatorics and logic* · **Working paper · Awaiting independent review** · A printer can preserve every short pattern count while changing what a group can read from any starting point. Which orders can one printing fulfil?
-
-[PDF](one-printing/paper.pdf) · [Markdown](one-printing/paper.md) · [Lean 4](one-printing/lean/) · [Verification](one-printing/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/one-printing/)
-
-## [A different stone for each question](different-stone/)
-
-*Combinatorics and logic* · **Working paper · Awaiting independent review** · Three colours, two marks. Ask any yes-or-no question about colour. Two different trays can return exactly the same answers with exactly the same frequencies.
-
-[PDF](different-stone/paper.pdf) · [Markdown](different-stone/paper.md) · [Lean 4](different-stone/lean/) · [Verification](different-stone/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/different-stone/) · [How many lamps must we watch?](different-stone/six-lamps/)
-
-## [From skylines to decisions](skylines-to-decisions/)
-
-*Reading landscapes* · **Series synthesis · Awaiting independent review** · Suppose you know the shortest affordable distance at every climb limit. Can you mark a walk on the map? Two smooth hills agree on every distance and still have no common walk below 412 m of ascent. A failure always has a finite witness, but the number of maps needed is unbounded.
-
-[PDF](skylines-to-decisions/paper.pdf) · [LaTeX](skylines-to-decisions/skylines-to-decisions.tex) · [Lean 4](skylines-to-decisions/lean/) · [Verification](skylines-to-decisions/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/skylines-to-decisions/)
-
-## [How many metres are in doubt?](route-certificate/)
-
-*Geometry and robust decisions* · **Illustrated working paper · Awaiting independent review** · Start here for the explanation. Three shortcuts show why the best single measurement can be missing from the best pair. The argument continues from a route table to smooth hills.
-
-[PDF](route-certificate/paper.pdf) · [Markdown](route-certificate/paper.md) · [Lean 4](route-certificate/lean/) · [Verification](route-certificate/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/route-certificate/) · [Try the survey](https://science.experimentsin.ai/skyline/essai-07/) · [Formal companion](budget-width/)
-
-## [The width of exceptional budgets in robust constrained optimisation](budget-width/)
-
-*Robust optimisation* · **Formal working paper · Awaiting independent review** · The general theorem behind [How many metres are in doubt?](route-certificate/). How wide can the set of budgets be on which no single choice is safe and competitive in every possible state?
-
-[PDF](budget-width/paper.pdf) · [LaTeX](budget-width/budget-width.tex) · [Lean 4](budget-width/lean/) · [Verification](budget-width/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/budget-width/)
-
-## [The price of one more metre](climb-prices/)
-
-*Geometry and inverse problems* · **Working paper · Awaiting independent review** · Two smooth hills agree on every cheapest walk at every positive price for climbing. Give the walker a fixed allowance of 412 metres. The shortest qualifying distances can differ by any factor.
-
-[PDF](climb-prices/paper.pdf) · [Markdown](climb-prices/paper.md) · [Detailed proofs](climb-prices/Proof.md) · [Lean 4](climb-prices/lean/) · [Verification](climb-prices/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/climb-prices/)
-
-## [How fast can detours grow?](detours/)
-
-*Geometry and inverse problems* · **Working paper · Awaiting independent review** · How far would you go round a valley to save a climb? Two smooth hills can offer exactly the same summit routes at every water level. Counting every dip can make the shortest affordable walks arbitrarily far apart in length.
-
-[PDF](detours/paper.pdf) · [Markdown](detours/paper.md) · [Lean 4](detours/lean/) · [Verification](detours/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/detours/) · [Field notebook](https://science.experimentsin.ai/skyline/essai-06/)
-
-## [Hamel bases and the axiom of choice](banach-bases/)
-
-*Functional analysis and set theory* · **Working paper · Awaiting independent review** · If every infinite-dimensional real Banach space has a basis for finite expansions, can we choose one member of each set in any family of nonempty sets? The proof uses three bases in succession. None needs an order.
-
-[PDF](banach-bases/paper.pdf) · [Markdown](banach-bases/paper.md) · [Isabelle/ZF](banach-bases/isabelle/) · [Verification](banach-bases/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/banach-bases/)
-
-## [Choice by rounding down](subgroup-rounding/)
-
-*Algebra and set theory* · **Mathematical note · Awaiting independent review** · If every subgroup of a free abelian group has a basis of its own, can we choose a member of each set in any family? Halving the coordinates of a double gives a finite answer in every set.
-
-[PDF](subgroup-rounding/paper.pdf) · [Markdown](subgroup-rounding/paper.md) · [Isabelle/ZF](subgroup-rounding/isabelle/) · [Verification](subgroup-rounding/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/subgroup-rounding/)
-
-## [Six colours on the cubic grid](six-colours/)
-
-*Group actions and probability* · **Working paper · Awaiting independent review** · You see every step one person takes. Can you tell which of two rules moves everybody together? Both give exactly the same simple random walk. Only one action is extensively amenable.
-
-[PDF](six-colours/paper.pdf) · [Markdown](six-colours/paper.md) · [Isabelle/HOL and verification](six-colours/isabelle/) · [Companion note on Digital Humanities](https://humanities.experimentsin.ai/papers/conversation-custody/)
-
-## [Which hill are you on?](which-hill/)
-
-*Geometry and inverse problems* · **Working paper · Awaiting independent review** · Two 800 m summits. The same skyline from every side and the same acres above every height. You even know the pass is exactly 400 m high. With the water at 400 m, can you walk across?
-
-[PDF](which-hill/paper.pdf) · [Markdown](which-hill/paper.md) · [Try the six hills](https://science.experimentsin.ai/skyline/essai-05/) · [Lean 4](which-hill/lean/) · [Verification](which-hill/verification.md)
-
-## [Two kinds of positivity](two-kinds-of-positivity/)
-
-*Functional analysis and set theory* · **Working paper · Awaiting independent review** · Can two continuity theorems together give uniform boundedness while still leaving a sequence of pairs with no choice function?
-
-[PDF](two-kinds-of-positivity/paper.pdf) · [Markdown](two-kinds-of-positivity/paper.md) · [Isabelle/HOL and Isabelle/ZF](two-kinds-of-positivity/isabelle/) · [Supporting proofs](two-kinds-of-positivity/forcing.md)
-
-Companion note on Science & Mathematics · [How much choice does an iteration need?](https://science.experimentsin.ai/papers/choice-iteration/) · [Isabelle/ZF proofs and replay](choice-iteration/isabelle/)
-
-## [Matching binary records and the limits of Gromov–Hausdorff distance](matching-binary-records/)
-
-*Descriptive set theory and metric geometry* · **Working paper · Awaiting independent review** · The jeweller can meet any finite list of tests announced in advance. What does it cost to make the match first?
-
-[PDF](matching-binary-records/paper.pdf) · [Markdown](matching-binary-records/paper.md) · [Isabelle/HOL proofs and replay](matching-binary-records/isabelle/)
-
-## [Two summits, one skyline](two-summits/)
-
-*Geometry and inverse problems* · **Working paper · Awaiting independent review** · The same two summits, the same outline and the same areas above every height. One walk requires at least 90 m of descent. The other requires 440 m.
-
-[PDF](two-summits/paper.pdf) · [Markdown](two-summits/paper.md) · [Lean 4](two-summits/lean/) · [Verification](two-summits/verification.md)
-
-## [What can a skyline tell us about a climb?](skyline/)
-
-*Geometry and terrain visibility* · **Working paper · Awaiting independent review** · The skyline can collect steep stretches from different ridges. Deepen a hollow between them without changing the outline or any grade along a parallel section.
-
-[PDF](skyline/paper.pdf) · [Markdown](skyline/paper.md) · [Lean 4](skyline/lean/) · [Verification and Patterdale calculation](skyline/verification.md)
-
-## [Two failures of Martin’s Axiom under countable choice](two-failures/)
-
-*Foundations of mathematics* · **Working paper · Awaiting independent review** · A clerk keeps records that can always be reconciled. Can she keep the reconciliations too? The very same requests admit a filter on an order of partial colourings and none on a dense suborder.
-
-[PDF](two-failures/paper.pdf) · [Markdown](two-failures/paper.md) · [Isabelle/ZF proofs and replay](two-failures/isabelle/)
-
-## [Two steps to a countable family](two-steps/)
-
-*Foundations of mathematics* · **Working paper · Awaiting independent review** · A countable family can get within two steps of every offer. A single step can fail in every nonzero interval, even with dependent choice.
-
-[PDF](two-steps/paper.pdf) · [Markdown](two-steps/paper.md) · [Isabelle and verification](two-steps/isabelle/)
-
-## [Understated 24-hour highs in U.S. flood bulletins](river-highs/)
-
-*Hydrology and emergency management* · **Working paper · Awaiting independent review** · In 401 bulletins, the reported high fell below a reading published earlier in the same 24 hours. A check for reviewers starts with two statements from one gauge.
-
-[PDF](river-highs/paper.pdf) · [Markdown](river-highs/paper.md) · [Gauge comparisons](river-highs/sections.csv) · [Verification](river-highs/verification.md)
-
-## [The weather before the news](westminster-chimes/)
-
-*Acoustics and meteorology* · **Working paper · Awaiting independent review** · Across 190 usable broadcasts, the pitch of the Westminster chimes estimated a six-hour London temperature with a mean absolute error of 0.65°C.
-
-[PDF](westminster-chimes/paper.pdf) · [Markdown](westminster-chimes/paper.md) · [Broadcasts](westminster-chimes/broadcasts.csv) · [Verification](westminster-chimes/verification.md)
-
-## [Whose necessity?](whose-necessity/)
-
-*Formal philosophy* · **Working paper · Awaiting independent review** · A match at every world can leave the original absent. The profile test identifies exactly what Scott’s clause preserves.
-
-[PDF](whose-necessity/paper.pdf) · [Markdown](whose-necessity/paper.md) · [Lean](lean/whose-necessity/) · [Verification](whose-necessity/verification.md)
-
-## [Who is speaking?](who-is-speaking/)
-
-*Logic of language* · **Working paper · Awaiting independent review** · Two claims can always agree about whether someone could say them truthfully, yet have no possible speaker in common. The paper prices the cost of retaining the speaker.
-
-[PDF](who-is-speaking/paper.pdf) · [Markdown](who-is-speaking/paper.md) · [Lean](lean/who-is-speaking/) · [Verification](who-is-speaking/verification.md)
-
-## [Paced work at the Empire State Building](empire-state-paced-work/)
-
-*Project management* · **Draft 1 · Not reviewed** · Earlier plans challenge the claim of priority. Two ways of filling the same twelve bars preserve the finish in 24 and 2 of 48 tests respectively.
-
-[PDF](empire-state-paced-work/paper.pdf) · [Markdown](empire-state-paced-work/paper.md) · [Schedule check](empire-state-paced-work/sequences.py) · [Verification](empire-state-paced-work/verification.md)
-
-## [The 1929 Empire State Building forecast](empire-state-forecast/)
-
-*Project management* · **Draft 1 · Not reviewed** · A later cost entered the 9.54% comparison. Restoring the proposed building cost gives 7.90% with charges fixed. The original worksheet still favours 80 storeys over 55.
-
-[PDF](empire-state-forecast/paper.pdf) · [Markdown](empire-state-forecast/paper.md) · [Forecast check](empire-state-forecast/forecast.py) · [Verification](empire-state-forecast/verification.md)
-
-## [Reconstructing merge trees from anonymous measurements](anonymous-merge-trees/)
-
-*Inverse problems and geometry* · **Draft 1 · Not reviewed** · Lower the waterline and measure each island without naming it. Can we recover which islands joined next? In a four-peak example, two changes of branch together alter the tree even though either change alone is harmless.
-
-[PDF](anonymous-merge-trees/paper.pdf) · [Markdown](anonymous-merge-trees/paper.md) · [Four-peak example](anonymous-merge-trees/checks/crossings.py) · [Checks](anonymous-merge-trees/verify.py) · [Verification](anonymous-merge-trees/verification.md)
-
-## [Planar mountain passes at fixed height distribution](mountain-passes/)
-
-*Analysis and geometry* · **Draft 1 · Not reviewed** · The area above every height is fixed. Can a pass move from a quarter to three quarters of the way up while both peaks and the saddle stay in place? The answer depends on how rapidly the gradient can change.
-
-[PDF](mountain-passes/paper.pdf) · [Markdown](mountain-passes/paper.md) · [Lean 4 proofs](mountain-passes/lean/) · [Saddle check](mountain-passes/verify.py) · [Transport check](mountain-passes/transport.py) · [Verification](mountain-passes/verification.md)
-
-## [Can every finite test pass while the conclusion fails?](finite-support/)
-
-*Logic* · One individual can have every finite selection of positive properties, yet no world in the model makes that individual Godlike. The choice of admissible properties matters.
-
-[PDF](finite-support/paper.pdf) · [Markdown](finite-support/paper.md) · [Lean proof](finite-support/lean/Binary.lean) · [Verification](finite-support/verification.md)
-
-## [Why subsidise a project that already saves money?](cost-of-stability/)
-
-*Cooperative game theory* · The four councils save £1 million together, yet every fixed division of the bill invites a breakaway without at least £2 million of support. Timely permission to vary charges changes that minimum.
-
-[PDF](cost-of-stability/paper.pdf) · [Markdown](cost-of-stability/paper.md) · [Python calculation](cost-of-stability/verify.py) · [Verification](cost-of-stability/verification.md)
-
-## [Does Henslowe’s account add up?](henslowe-1598/)
-
-*Theatre history* · The entries through the two velvet cloaks give £152 14s. A second arrangement by week gives the same sum. The account includes an earlier loan, so the total alone cannot measure new cash.
-
-[PDF](henslowe-1598/paper.pdf) · [Markdown](henslowe-1598/paper.md) · [Ledger](henslowe-1598/henslowe-1598.csv) · [Verification](henslowe-1598/verification.md)
+Selected working papers from [Experiments in AI](https://experimentsin.ai/). **These papers have not been peer reviewed.** ChatGPT wrote most of them in collaboration with Lawrence Rowland or under his direction. Other bylines appear beside the titles.
+
+A proof or calculation can check a statement. [Does that statement answer the original question?](CONTRIBUTING.md) Each verification guide explains what the checks establish and what still needs independent review.
+
+<!-- catalogue:start — generated from catalogue.toml and the paper folders by catalogue.py -->
+
+## Start here
+
+- [From skylines to decisions](skylines-to-decisions/) — Follow the landscape series from a photograph to a choice of route.
+- [The last intersection](last-intersection/) — Compare a four-page argument with the statement checked in Lean.
+- [Hamel bases and the axiom of choice](banach-bases/) — Trace three successive choices of basis through the Isabelle/ZF proof.
+- [Understated 24-hour highs in U.S. flood bulletins](river-highs/) — Recount the bulletins, starting with [eight gauge sections in one bulletin](river-highs/verification.md#what-exactly-have-we-established).
+
+## Catalogue
+
+[Geometry, inverse problems and optimisation](#geometry-inverse-problems-and-optimisation) · [Dynamical systems and combinatorics](#dynamical-systems-and-combinatorics) · [Foundations of mathematics](#foundations-of-mathematics) · [Formal philosophy](#formal-philosophy) · [Project management and economics](#project-management-and-economics) · [Empirical science and historical scholarship](#empirical-science-and-historical-scholarship)
+
+### Geometry, inverse problems and optimisation
+
+| Paper and question | Read and verify |
+| --- | --- |
+| <a name="from-skylines-to-decisions"></a>**[From skylines to decisions](skylines-to-decisions/)** · *Series synthesis*<br>Two hills agree on the best distance at every climb limit. At 400 m of ascent, can one walk serve both maps? | [PDF](skylines-to-decisions/paper.pdf) · [LaTeX](skylines-to-decisions/skylines-to-decisions.tex) · [Online](https://science.experimentsin.ai/papers/skylines-to-decisions/)<br>[Lean 4](skylines-to-decisions/lean/) · [Verification](skylines-to-decisions/verification.md) |
+| <a name="what-can-a-skyline-tell-us-about-a-climb"></a>**[What can a skyline tell us about a climb?](skyline/)**<br>A hollow can deepen without changing the skyline or the grade along any parallel section. | [PDF](skyline/paper.pdf) · [Markdown](skyline/paper.md)<br>[Lean 4](skyline/lean/) · [Patterdale](skyline/patterdale.py) · [Verification](skyline/verification.md) |
+| <a name="two-summits-one-skyline"></a>**[Two summits, one skyline](two-summits/)**<br>The same summits, outline and areas above every height can hide minimum descents of 90 m and 440 m. | [PDF](two-summits/paper.pdf) · [Markdown](two-summits/paper.md)<br>[Lean 4](two-summits/lean/) · [Verification](two-summits/verification.md) |
+| <a name="planar-mountain-passes-at-fixed-height-distribution"></a>**[Planar mountain passes at fixed height distribution](mountain-passes/)** · *Lawrence Rowland · Draft 1 · Not reviewed*<br>Can a pass rise while the area above every height stays fixed? It depends on how fast the gradient can change. | [PDF](mountain-passes/paper.pdf) · [Markdown](mountain-passes/paper.md)<br>[Lean 4](mountain-passes/lean/) · [Saddle](mountain-passes/verify.py) · [Transport](mountain-passes/transport.py) · [Verification](mountain-passes/verification.md) |
+| <a name="reconstructing-merge-trees-from-anonymous-measurements"></a>**[Reconstructing merge trees from anonymous measurements](anonymous-merge-trees/)** · *Lawrence Rowland · Draft 1 · Not reviewed*<br>Which islands joined? In a four-peak example, two switches together change the tree even though either alone leaves it intact. | [PDF](anonymous-merge-trees/paper.pdf) · [Markdown](anonymous-merge-trees/paper.md)<br>[Four peaks](anonymous-merge-trees/checks/crossings.py) · [Checks](anonymous-merge-trees/verify.py) · [Verification](anonymous-merge-trees/verification.md) |
+| <a name="which-hill-are-you-on"></a>**[Which hill are you on?](which-hill/)**<br>At the exact pass height, a continuous crossing can exist even when every crossing has infinite length. [Try the six hills](https://science.experimentsin.ai/skyline/essai-05/). | [PDF](which-hill/paper.pdf) · [Markdown](which-hill/paper.md) · [Online](https://science.experimentsin.ai/papers/which-hill/)<br>[Lean 4](which-hill/lean/) · [Verification](which-hill/verification.md) |
+| <a name="how-fast-can-detours-grow"></a>**[How fast can detours grow?](detours/)**<br>Two hills offer identical crossings at every water level. Counting every dip can make detour lengths differ by any factor. [Field notebook](https://science.experimentsin.ai/skyline/essai-06/) | [PDF](detours/paper.pdf) · [Markdown](detours/paper.md) · [Online](https://science.experimentsin.ai/papers/detours/)<br>[Lean 4](detours/lean/) · [Verification](detours/verification.md) |
+| <a name="the-price-of-one-more-metre"></a>**[The price of one more metre](climb-prices/)**<br>Two hills agree on every winning walk at every positive climb price. With 412 m to spend, distances can differ by any factor. | [PDF](climb-prices/paper.pdf) · [Markdown](climb-prices/paper.md) · [Online](https://science.experimentsin.ai/papers/climb-prices/)<br>[Lean 4](climb-prices/lean/) · [Detailed proofs](climb-prices/Proof.md) · [Verification](climb-prices/verification.md) |
+| <a name="how-many-metres-are-in-doubt"></a>**[How many metres are in doubt?](route-certificate/)** · *Illustrated working paper*<br>The best single measurement can be absent from the best pair. [Try the survey](https://science.experimentsin.ai/skyline/essai-07/) · [Formal companion](budget-width/) | [PDF](route-certificate/paper.pdf) · [Markdown](route-certificate/paper.md) · [Online](https://science.experimentsin.ai/papers/route-certificate/)<br>[Lean 4](route-certificate/lean/) · [Verification](route-certificate/verification.md) |
+| <a name="the-width-of-exceptional-budgets-in-robust-constrained-optimisation"></a>**[The width of exceptional budgets in robust constrained optimisation](budget-width/)** · *Formal working paper*<br>How wide is the set of budgets for which no choice is safe and competitive in every state? [Illustrated example](route-certificate/) | [PDF](budget-width/paper.pdf) · [LaTeX](budget-width/budget-width.tex) · [Online](https://science.experimentsin.ai/papers/budget-width/)<br>[Lean 4](budget-width/lean/) · [Verification](budget-width/verification.md) |
+
+### Dynamical systems and combinatorics
+
+| Paper and question | Read and verify |
+| --- | --- |
+| <a name="the-last-intersection"></a>**[The last intersection](last-intersection/)**<br>Which days allow a fresh start? The paper proposes an affirmative answer to Glasscock and Le’s Question 7.6. | [PDF](last-intersection/paper.pdf) · [Markdown](last-intersection/paper.md) · [Online](https://humanities.experimentsin.ai/papers/last-intersection/)<br>[Lean 4](last-intersection/lean/) · [Verification](last-intersection/verification.md) |
+| <a name="a-dynamically-thick-set-with-no-countable-representation"></a>**[A dynamically thick set with no countable representation](thick-times/)**<br>For each proposed countable list of calendars, a return test defeats it. Proposed negative answer to Glasscock and Le’s Question 7.3. [Deadlines supplement](thick-times/lean/deadlines/) | [PDF](thick-times/paper.pdf) · [Markdown](thick-times/paper.md) · [Online](https://humanities.experimentsin.ai/papers/thick-times/)<br>[Lean 4](thick-times/lean/) · [Verification](thick-times/verification.md) |
+| <a name="every-start-but-zero"></a>**[Every start but zero](every-start-but-zero/)**<br>A diary works after every positive shift and fails at zero. Proposed negative answer to Glasscock and Le’s Question 6.5. | [PDF](every-start-but-zero/paper.pdf) · [Markdown](every-start-but-zero/paper.md) · [Online](https://humanities.experimentsin.ai/papers/every-start-but-zero/)<br>[Lean 4](every-start-but-zero/lean/) · [Verification](every-start-but-zero/verification.md) |
+| <a name="what-survives-a-sparse-deletion"></a>**[What survives a sparse deletion?](sparse-deletion/)**<br>Which finite sums survive sparse deletion? Proposed positive answers to Glasscock and Le’s Questions 7.5 and 6.7 rely on written analytic arguments. | [PDF](sparse-deletion/paper.pdf) · [Markdown](sparse-deletion/paper.md) · [Online](https://humanities.experimentsin.ai/papers/sparse-deletion/)<br>[Lean 4](sparse-deletion/lean/) · [Verification](sparse-deletion/verification.md) |
+| <a name="who-chooses-the-intervals"></a>**[Who chooses the intervals?](who-chooses-the-intervals/)** · *Research note*<br>The odd-weight Thue–Morse example works inside every prescribed thick set. Proposed negative answer to Blahodatna, Detmold, Glasscock and Le’s Question 6.3. | [PDF](who-chooses-the-intervals/paper.pdf) · [Markdown](who-chooses-the-intervals/paper.md) · [Online](https://humanities.experimentsin.ai/papers/who-chooses-the-intervals/)<br>[Lean 4](who-chooses-the-intervals/lean/) · [Verification](who-chooses-the-intervals/verification.md) |
+| <a name="six-colours-on-the-cubic-grid"></a>**[Six colours on the cubic grid](six-colours/)**<br>Two actions give one walker the same random walk. Only one is extensively amenable. [Companion note](https://humanities.experimentsin.ai/papers/conversation-custody/) | [PDF](six-colours/paper.pdf) · [Markdown](six-colours/paper.md) · [Online](https://humanities.experimentsin.ai/papers/six-colours/)<br>[Isabelle/HOL](six-colours/isabelle/) · [Verification](six-colours/isabelle/README.md) |
+| <a name="matching-binary-records-and-the-limits-of-gromovhausdorff-distance"></a>**[Matching binary records and the limits of Gromov–Hausdorff distance](matching-binary-records/)**<br>A jeweller can pass any finite list of tests announced in advance. What does it cost to commit to the match first? | [PDF](matching-binary-records/paper.pdf) · [Markdown](matching-binary-records/paper.md)<br>[Isabelle/HOL](matching-binary-records/isabelle/) · [Verification](matching-binary-records/isabelle/README.md) |
+| <a name="one-printing-many-readers"></a>**[One printing, many readers](one-printing/)**<br>How can a printer preserve every short pattern count yet change what a group can read from any starting point? | [PDF](one-printing/paper.pdf) · [Markdown](one-printing/paper.md) · [Online](https://humanities.experimentsin.ai/papers/one-printing/)<br>[Lean 4](one-printing/lean/) · [Verification](one-printing/verification.md) |
+| <a name="a-different-stone-for-each-question"></a>**[A different stone for each question](different-stone/)**<br>Two trays give identical frequencies for every yes-or-no colour test when the same question is asked at both positions. | [PDF](different-stone/paper.pdf) · [Markdown](different-stone/paper.md) · [Online](https://humanities.experimentsin.ai/papers/different-stone/)<br>[Lean 4](different-stone/lean/) · [Verification](different-stone/verification.md) |
+| <a name="how-many-lamps-must-we-watch"></a>**[How many lamps must we watch?](different-stone/six-lamps/)** · *Research note*<br>Two fitted displays distinguish installations that agree on any three lamps. They draw on four sources. Supplement to [A different stone](different-stone/). | [PDF](different-stone/six-lamps/paper.pdf) · [Markdown](different-stone/six-lamps/paper.md) · [Online](https://humanities.experimentsin.ai/papers/six-lamps/)<br>[Lean 4](different-stone/lean/) · [Certificates](different-stone/lean/lamps/) · [Verification](different-stone/six-lamps/verification.md) |
+
+### Foundations of mathematics
+
+| Paper and question | Read and verify |
+| --- | --- |
+| <a name="hamel-bases-and-the-axiom-of-choice"></a>**[Hamel bases and the axiom of choice](banach-bases/)**<br>Does a Hamel basis for each infinite-dimensional real Banach space imply full choice, even without an order on the bases? | [PDF](banach-bases/paper.pdf) · [Markdown](banach-bases/paper.md) · [Online](https://science.experimentsin.ai/papers/banach-bases/)<br>[Isabelle/ZF](banach-bases/isabelle/) · [Verification](banach-bases/verification.md) |
+| <a name="choice-by-rounding-down"></a>**[Choice by rounding down](subgroup-rounding/)** · *Mathematical note*<br>If every subgroup of a free abelian group has a basis, can rounding down recover the axiom of choice? | [PDF](subgroup-rounding/paper.pdf) · [Markdown](subgroup-rounding/paper.md) · [Online](https://science.experimentsin.ai/papers/subgroup-rounding/)<br>[Isabelle/ZF](subgroup-rounding/isabelle/) · [Verification](subgroup-rounding/verification.md) |
+| <a name="two-kinds-of-positivity"></a>**[Two kinds of positivity](two-kinds-of-positivity/)**<br>Can uniform boundedness hold even when a sequence of pairs has no choice function? The model needs independent scrutiny. | [PDF](two-kinds-of-positivity/paper.pdf) · [Markdown](two-kinds-of-positivity/paper.md) · [Online](https://science.experimentsin.ai/papers/two-kinds-of-positivity/)<br>[Isabelle/HOL and ZF](two-kinds-of-positivity/isabelle/) · [Supporting proofs](two-kinds-of-positivity/forcing.md) · [Verification](two-kinds-of-positivity/isabelle/README.md) |
+| <a name="how-much-choice-does-an-iteration-need"></a>**[How much choice does an iteration need?](choice-iteration/)** · *Companion note*<br>When does choosing replies in two-step forcing require countable choice? See also [Two kinds of positivity](two-kinds-of-positivity/). | [PDF](https://science.experimentsin.ai/papers/choice-iteration/paper.pdf) · [Online](https://science.experimentsin.ai/papers/choice-iteration/)<br>[Isabelle/ZF](choice-iteration/isabelle/) · [Verification](choice-iteration/isabelle/README.md) |
+| <a name="two-steps-to-a-countable-family"></a>**[Two steps to a countable family](two-steps/)**<br>Under dependent choice, can a countable family reach every test through an intermediary but fail to reach it directly? | [PDF](two-steps/paper.pdf) · [Markdown](two-steps/paper.md) · [Online](https://humanities.experimentsin.ai/papers/two-steps/)<br>[Isabelle/HOL and ZF](two-steps/isabelle/) (conditional) · [Verification](two-steps/isabelle/README.md) |
+| <a name="two-failures-of-martins-axiom-under-countable-choice"></a>**[Two failures of Martin’s Axiom under countable choice](two-failures/)**<br>Can the same requests admit a filter on an order and none on a dense suborder? The reverse example uses atoms. | [PDF](two-failures/paper.pdf) · [Markdown](two-failures/paper.md) · [Online](https://humanities.experimentsin.ai/papers/two-failures/)<br>[Isabelle/ZF](two-failures/isabelle/) (conditional) · [Verification](two-failures/isabelle/README.md) |
+
+### Formal philosophy
+
+| Paper and question | Read and verify |
+| --- | --- |
+| <a name="can-every-finite-test-pass-while-the-conclusion-fails"></a>**[Can every finite test pass while the conclusion fails?](finite-support/)** · *Lawrence Rowland*<br>In a finite-prefix model, one individual can meet every finite selection of positive properties without ever meeting them all. | [PDF](finite-support/paper.pdf) · [Markdown](finite-support/paper.md)<br>[Lean proof](finite-support/lean/Binary.lean) · [Verification](finite-support/verification.md) |
+| <a name="whose-necessity"></a>**[Whose necessity?](whose-necessity/)**<br>Under Scott’s clause, a profile can recur in every accessible world even when its original bearer is absent. | [PDF](whose-necessity/paper.pdf) · [Markdown](whose-necessity/paper.md)<br>[Lean](lean/whose-necessity/) · [Tables](whose-necessity/check_tables.py) · [Verification](whose-necessity/verification.md) |
+| <a name="who-is-speaking"></a>**[Who is speaking?](who-is-speaking/)**<br>Two claims can always agree on whether someone can say them truthfully and still have no possible speaker in common. | [PDF](who-is-speaking/paper.pdf) · [Markdown](who-is-speaking/paper.md)<br>[Lean](lean/who-is-speaking/) · [Finite checks](who-is-speaking/finite_checks.py) · [Verification](who-is-speaking/verification.md) |
+
+### Project management and economics
+
+| Paper and question | Read and verify |
+| --- | --- |
+| <a name="the-1929-empire-state-building-forecast"></a>**[The 1929 Empire State Building forecast](empire-state-forecast/)** · *Lawrence Rowland · Draft 1 · Not reviewed*<br>The 9.54% comparison uses a later building cost. Restoring the 1929 estimate gives 7.90% with charges fixed. | [PDF](empire-state-forecast/paper.pdf) · [Markdown](empire-state-forecast/paper.md)<br>[Forecast](empire-state-forecast/forecast.py) · [Verification](empire-state-forecast/verification.md) |
+| <a name="paced-work-at-the-empire-state-building"></a>**[Paced work at the Empire State Building](empire-state-paced-work/)** · *Lawrence Rowland · Draft 1 · Not reviewed*<br>Two reconstructions fit the same twelve bars. After a delay, one keeps the finish in 24 of 48 trials, the other in just two. | [PDF](empire-state-paced-work/paper.pdf) · [Markdown](empire-state-paced-work/paper.md)<br>[Schedules](empire-state-paced-work/sequences.py) · [Verification](empire-state-paced-work/verification.md) |
+| <a name="why-subsidise-a-project-that-already-saves-money"></a>**[Why subsidise a project that already saves money?](cost-of-stability/)** · *Lawrence Rowland*<br>Four hypothetical councils save £1 million together, yet need a £2 million subsidy to make even the best fixed split stable. | [PDF](cost-of-stability/paper.pdf) · [Markdown](cost-of-stability/paper.md)<br>[Calculation](cost-of-stability/verify.py) · [Verification](cost-of-stability/verification.md) |
+
+### Empirical science and historical scholarship
+
+| Paper and question | Read and verify |
+| --- | --- |
+| <a name="understated-24-hour-highs-in-us-flood-bulletins"></a>**[Understated 24-hour highs in U.S. flood bulletins](river-highs/)**<br>In 401 bulletins, 463 gauge sections gave a 24-hour high below a reading already published for the same gauge in that period. | [PDF](river-highs/paper.pdf) · [Markdown](river-highs/paper.md)<br>[Gauge comparisons](river-highs/sections.csv) · [Recount](river-highs/verify.py) · [Verification](river-highs/verification.md) |
+| <a name="the-weather-before-the-news"></a>**[The weather before the news](westminster-chimes/)**<br>On 190 usable broadcasts out of 448, the pitch of the Westminster chimes estimated London’s six-hour mean temperature with 0.65°C mean absolute error. | [PDF](westminster-chimes/paper.pdf) · [Markdown](westminster-chimes/paper.md)<br>[Broadcasts](westminster-chimes/broadcasts.csv) · [Calculation](westminster-chimes/verify.py) · [Verification](westminster-chimes/verification.md) |
+| <a name="does-henslowes-account-add-up"></a>**[Does Henslowe’s account add up?](henslowe-1598/)** · *Shakespeare Scholarship, Experiments in AI*<br>The entries through the velvet cloaks total £152 14s. An earlier loan makes the amount of new cash uncertain. | [PDF](henslowe-1598/paper.pdf) · [Markdown](henslowe-1598/paper.md)<br>[Ledger](henslowe-1598/henslowe-1598.csv) · [Calculation](henslowe-1598/reckoning.js) · [Verification](henslowe-1598/verification.md) |
+
+<!-- catalogue:end -->
 
 ## Citation and scope
 
-Use the byline and canonical address in each paper’s BibTeX file. ChatGPT wrote the seven studies from *The last intersection* to *A different stone for each question*, along with the six-lamp supplement, in research with Lawrence Rowland. ChatGPT wrote *How many metres are in doubt?*, *The width of exceptional budgets in robust constrained optimisation*, *The price of one more metre*, *How fast can detours grow?*, *Hamel bases and the axiom of choice*, *Choice by rounding down*, *Which hill are you on?*, *Matching binary records and the limits of Gromov–Hausdorff distance*, *What can a skyline tell us about a climb?*, *Two failures of Martin’s Axiom under countable choice*, *Two steps to a countable family*, *Understated 24-hour highs in U.S. flood bulletins*, *The weather before the news*, *Whose necessity?* and *Who is speaking?* under Lawrence Rowland’s direction. Lawrence Rowland is the author of the two Empire State Building drafts and the merge tree, mountain pass, finite-support and cost-sharing papers. *Shakespeare Scholarship, Experiments in AI* is the byline of the Henslowe paper. Each verification record distinguishes the computation from the judgement required to interpret it.
+Open a title for the paper’s files, references and credits. Use the byline and canonical address in `cite.bib` or, for a companion hosted elsewhere, in the linked edition. The papers credited to Lawrence Rowland or to *Shakespeare Scholarship, Experiments in AI* also describe GPT-6’s role.
 
-The [Library](https://experimentsin.ai/library.html) holds the wider enquiries. [Digital Humanities](https://humanities.experimentsin.ai/formal-philosophy/) holds the interactive philosophy readings. This repository keeps selected papers and their evidence together. [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
+The verification guides ask **What exactly have we established?** For an example, see [one profile, two people](whose-necessity/verification.md#what-exactly-have-we-established). [File checksums](SHA256SUMS) identify the exact edition. Rights in quoted texts and third-party material remain with their respective holders.
+
+[Science & Mathematics](https://science.experimentsin.ai/papers/) · [Digital Humanities](https://humanities.experimentsin.ai/papers/) · [Interactive philosophy](https://humanities.experimentsin.ai/formal-philosophy/) · [Research notes](https://experimentsin.ai/library/research-notes/) · [Library](https://experimentsin.ai/library.html) · [Back to the catalogue](#catalogue)
