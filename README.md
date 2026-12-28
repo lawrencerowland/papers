@@ -46,6 +46,12 @@ Each verification guide opens with **What exactly have we established?** See [on
 
 [PDF](different-stone/paper.pdf) · [Markdown](different-stone/paper.md) · [Lean 4](different-stone/lean/) · [Verification](different-stone/verification.md) · [Digital Humanities](https://humanities.experimentsin.ai/papers/different-stone/) · [How many lamps must we watch?](different-stone/six-lamps/)
 
+## [From skylines to decisions](skylines-to-decisions/)
+
+*Reading landscapes* · **Series synthesis · Awaiting independent review** · Suppose you know the shortest affordable distance at every climb limit. Can you mark a walk on the map? Two smooth hills agree on every distance and still have no common walk below 412 m of ascent. A failure always has a finite witness, but the number of maps needed is unbounded.
+
+[PDF](skylines-to-decisions/paper.pdf) · [LaTeX](skylines-to-decisions/skylines-to-decisions.tex) · [Lean 4](skylines-to-decisions/lean/) · [Verification](skylines-to-decisions/verification.md) · [Science & Mathematics](https://science.experimentsin.ai/papers/skylines-to-decisions/)
+
 ## [How many metres are in doubt?](route-certificate/)
 
 *Geometry and robust decisions* · **Illustrated working paper · Awaiting independent review** · Start here for the explanation. Three shortcuts show why the best single measurement can be missing from the best pair. The argument continues from a route table to smooth hills.

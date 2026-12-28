@@ -1,0 +1,15 @@
+name = "landscape_synthesis"
+version = "1.0.0"
+defaultTargets = ["Landscape"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[require]]
+name = "route_certificate"
+path = "../../route-certificate/lean"
+
+[[lean_lib]]
+name = "Landscape"

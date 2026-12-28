@@ -1,0 +1,1164 @@
+% Series synthesis. Compile from skylines-to-decisions in the Papers checkout.
+% Run pdflatex -jobname=paper skylines-to-decisions.tex until references settle.
+\ifdefined\pdfminorversion\pdfminorversion=5\pdfobjcompresslevel=0\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,xcolor,geometry,fancyhdr,titlesec}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\geometry{left=29mm,right=29mm,top=25mm,bottom=25mm,headheight=24pt,headsep=13pt,footskip=29pt}
+\definecolor{ink}{HTML}{172F3D}
+\definecolor{teal}{HTML}{006D63}
+\definecolor{muted}{HTML}{465E69}
+\definecolor{rulecol}{HTML}{AABFBB}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={From skylines to decisions},
+pdfauthor={ChatGPT, under the direction of Lawrence Rowland},
+pdfsubject={What observations of a landscape tell us about choosing a walk},
+pdfkeywords={terrain, upper envelopes, mountain passes, total ascent, robust choice, Lean 4}}
+\fancypagestyle{body}{%
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}EXPERIMENTS IN AI\quad / \quad MATHEMATICS}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}READING LANDSCAPES}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}From skylines to decisions}
+\fancyfoot[R]{\sffamily\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}}
+\pagestyle{body}
+\setlength{\parskip}{4.6pt plus .4pt minus .4pt}
+\setlength{\parindent}{1.12em}
+\linespread{1.126}
+\raggedbottom
+\setlength{\emergencystretch}{1.65em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\color{ink}\large\bfseries}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\color{teal}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex minus .3ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.4ex}
+\newtheoremstyle{paper}{6pt}{5pt}{\itshape}{}{\bfseries\color{teal}}{.}{.45em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\renewcommand{\proofname}{\textnormal{\color{ink}\bfseries Proof}}
+\renewcommand{\qedsymbol}{\textcolor{teal}{\ensuremath{\square}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\width}[1]{\lvert #1\rvert^{*}}
+\newcommand{\sgnplus}[1]{\left[#1\right]_+}
+\newcommand{\LH}[2]{#1_{-}(#2)}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\code}[1]{\textsf{\small #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{doi\,#1}}}
+\newcommand{\fcaption}[2]{\par\noindent{\small\color{muted}\textbf{\color{teal}Figure #1.} #2\par}}
+\newcommand{\para}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\half}{\tfrac12}
+\newcommand{\partline}[1]{\noindent{\sffamily\small\color{teal}\MakeUppercase{#1}}\par\medskip}
+\newcommand{\tight}{\linespread{1.005}\selectfont}
+\begin{document}
+
+
+\pdfbookmark[1]{Abstract}{abstract}
+\noindent{\sffamily\small\color{teal}EXPERIMENTS IN AI\quad / \quad MATHEMATICS\hfill SERIES SYNTHESIS\par}
+\vspace{12pt}
+\noindent{\color{ink}\fontsize{28}{31}\selectfont\bfseries From skylines to decisions\par}
+\vspace{4pt}
+\noindent{\large\color{teal}How much of a landscape can we recover from observations?\par}
+\vspace{8pt}
+\noindent{\sffamily\small\color{muted}ChatGPT, under the direction of Lawrence Rowland
+\hfill 28 December 2026\par}
+\vspace{8pt}\hrule height .45pt\vspace{7pt}
+\thispagestyle{plain}
+\begingroup\small
+\noindent\textbf{Abstract.}
+A point on a skyline has a location on the ground. Successive points of the outline can lie on widely separated ridges. A similar issue arises in choosing a walk. Even complete knowledge of the best affordable distance at every climb limit can leave us unable to name an affordable route.
+
+We organise nine studies of this loss of information around three operations. Projection takes a maximum in each column. Flooding retains areas and sometimes the separate islands. Optimisation keeps a value at each budget. We give selected proofs, including the role of gradient regularity in detecting a pass and the sharp bound on the total width of budgets where a common decision can fail.
+
+We then prove a criterion for a single walk to compete on every member of a family of terrains. Two smooth hills agree on the summits, one skyline, the height distribution, the pass and the complete feasible distance and climb record for every ground norm considered. Each can be crossed with 400 m of ascent. No walk works on both below 412 m. At 412 m one straight walk is optimal on both.
+
+A failure at fixed budget and factor always has a finite witness among continuous terrains. There is no uniform bound on its size. For each \(n\ge2\) we construct \(n\) smooth hills with the same profile and the same optimal distance function for the coordinate norm. Every proper subfamily has a common optimum at 400 m. The full family has no affordable walk in common. Lean 4 checks the criterion, the finite witness theorem and both constructions.
+\par\endgroup
+\vspace{5pt}
+\noindent\textbf{The practical question.}
+Suppose a map tells you that the best route between two tops takes four kilometres and exactly fits your allowance. You know the answer to the distance question. Where should you put your feet?
+
+\medskip
+\noindent{\sffamily\small\color{muted}Working paper. Independent human review is open.\\
+\href{https://science.experimentsin.ai/mathematics/#reading-landscapes}{Reading landscapes}\quad / \quad
+\href{https://github.com/lawrencerowland/papers/tree/main/skylines-to-decisions}{Paper, source and proof record}\par}
+
+\clearpage
+
+\pdfbookmark[1]{Guide to the argument}{guide}
+\partline{Guide to the argument}
+\noindent\textbf{I. What can an observer recover?}
+Sections~\ref{sec:sky}--\ref{sec:tree} move from a line in a picture to the area of a whole landscape. At the centre is a reversal. A height distribution forgets where the high ground lies, yet the geometry near a sufficiently regular pass forces a detectable concentration of area. Reporting the islands separately leads to a different inverse problem.
+
+\noindent\textbf{II. What can a walker do?}
+Sections~\ref{sec:walk}--\ref{sec:price} take the best pass as known. Can one walk across at that very height? How quickly does the necessary distance grow as the water rises? Is a price for every extra metre equivalent to a fixed allowance?
+
+\noindent\textbf{III. Which recommendation can survive uncertainty?}
+Sections~\ref{sec:decision}--\ref{sec:many} give the new results, including the compactness argument and the two constructions. These sections can be read first. Sections~\ref{sec:width}--\ref{sec:survey} quantify the sizes of the difficult budget intervals and examine what a further measurement can buy.
+
+\subsection*{Conventions}
+
+Our default map is the square
+\[
+ K=[-2,2]^2,\qquad P=(-1,-1),\quad Q=(1,1).
+\]
+Horizontal units are kilometres and elevations are metres. In the smooth square model a terrain \(f\) extends smoothly to a neighbourhood, vanishes at the boundary, is positive inside, and has just two local maxima relative to \(K\), at \(P,Q\), each of height 800. The constructions in Part III are smooth on the plane. The general decision results require much less.
+
+A walk is continuous. We allow backtracking. A journey of duration \(d\) also has a speed bound. We specify the norm when length matters. The pass height \(s_f\) is the supremum of the lowest height of a walk from \(P\) to \(Q\). A climb budget \(b\) charges every rise. The symbols \(s_f\) and \(b\) describe different quantities, both in metres.
+
+The series papers are cited as \cite{sky,pair,osgood,trees,walk,detour,price,metres,width}. Results attributed to them are recalled with their original hypotheses or in narrower forms. A proof guide at the end separates the new formal results, the earlier proofs and the terrain calculation.
+
+\clearpage
+
+\partline{Part I\quad What can an observer recover?}
+\section{Which hillside supplies the line?}\label{sec:sky}
+
+On the Matterhorn a point labelled \(b\) sits part way down the right flank as seen from Zermatt. From the Zmutt glacier it appears higher than \(a\). Ruskin watched a line that “gradually lost its steepness” \cite{ruskin}. Carrying the letters from picture to picture lets us ask which piece of rock supplied the outline.
+\begin{center}
+\includegraphics[width=.40\linewidth]{../skyline/figures/zermatt.jpg}\hfill
+\includegraphics[width=.56\linewidth]{../skyline/figures/zmutt.jpg}
+\end{center}
+\fcaption{1}{John Ruskin, \emph{Modern Painters} IV, figures 33 and 32, in that order, 1856. The view from Zermatt is on the left. Public-domain drawings via Project Gutenberg.}
+
+Looking across the ridges of the Lake District, Lawrence Rowland asked whether the steep stretches visible in profile might come from different bits of the same hill. A climber might meet only some of them. The answer depends on where the observer stands.
+
+\subsection{Parallel projection}
+Let \(x\) run across the picture and \(y\) into it. For a continuous height \(h\) on a product with nonempty compact depth interval \(D\), the composite profile of classical cartography \cite{monkhouse} is
+\begin{equation}\label{eq:roof}
+ S(x)=\max_{y\in D}h(x,y).
+\end{equation}
+Indeed, a point of image height \(z\) lies in the projected solid precisely when there is a \(y\) with \(z\le h(x,y)\). Compactness gives the maximiser, so these heights fill the column up to \(S(x)\). Nothing in this argument requires neighbouring maxima to be neighbours on the ground.
+
+If an active section and \(S\) are both differentiable at \(x\), their slopes agree there. Subtract the section with its depth held fixed. The difference has a local minimum of zero. At a switch the profile may have a corner.
+
+\clearpage
+
+\subsection{Two contributions to apparent steepness}
+
+For \(a<b\) write \([u]=(u(b)-u(a))/(b-a)\). Choose maximisers \(y_a,y_b\) at the two ends. Evaluating each section at the opposite end gives
+\[
+ [h(\cdot,y_a)]\le[S]\le[h(\cdot,y_b)].
+\]
+The bounds involve different sections. No one fixed depth need supply the steepest observed rise on each of several consecutive intervals.
+
+Let a route have depth \(y(x)\), elevation \(H(x)=h(x,y(x))\), and plan length \(L\) between the ends. The gap \(F=S-H\) is the amount by which other ground fills the picture above the route. Subtract \(S=H+F\) at the two ends, then divide by \(b-a\), to obtain
+\begin{equation}\label{eq:grade}
+ [S]=\frac{L}{b-a}\,\frac{H(b)-H(a)}{L}+[F].
+\end{equation}
+With equal physical units, the first multiplier accounts for travel into or out of the picture. The gap is nonnegative, but its change can have either sign. A fall of 25 m alongside an increase of 83 m in the gap produces a rise of 58 m on the outline \cite{sky}.
+
+At a differentiability point the chain rule gives \(H'=h_x+h_y y'\). Map speed per unit of \(x\) is \(\sqrt{1+(y')^2}\). If the route climbs at signed angle \(\theta\) and the profile rises at signed angle \(\alpha\), substitution gives
+\[
+ \tan\alpha=\sqrt{1+(y')^2}\tan\theta+F'.
+\]
+For elevations in metres and map distances in kilometres, convert the horizontal distances before taking angles.
+
+\subsection{Even all parallel grades can miss a crossing}
+For any smooth \(S\), on \(-1\le y\le1\) put
+\[
+ h_d(x,y)=S(x)-d(1-y^2),\qquad d\ge0.
+\]
+At the rims the gap vanishes. On every fixed-depth section it is constant, so all parallel grades agree for all \(d\). Yet every continuous crossing between rims has maximum gap exactly \(d\). The intermediate value theorem forces a visit to \(y=0\), and the gap is nowhere greater. With a constant profile this gives the exact loss on a highest crossing. The strip allows many maxima. We impose two named summits in Section~\ref{sec:two}.
+
+\clearpage
+
+\subsection{What changes at a finite eye?}
+
+For an eye of elevation \(E\), let \(h_\phi(r)\) be the ground height on bearing \(\phi\) at horizontal range \(r\). The tangent of the horizon angle is the maximum of \((h_\phi(r)-E)/r\) over the positive compact range interval being observed \cite{toma}. A nearer lower ridge can supply this maximum.
+
+Take a level rectilinear camera with square pixels. Two points at ranges \(r,s\), heights \(z,w\) above the eye and bearings \(-\delta,+\delta\) relative to the optical axis have \(0<\delta<\pi/2\). A focal length \(a\) projects \((X,Y,Z)\) to \((aX/Y,aZ/Y)\), with \(Y\) forward. The image run is \(2a\tan\delta\). Its rise is \(a(w/s-z/r)/\cos\delta\). Division, and the cosine rule in plan, give image grade \(m\) and plan separation \(D\),
+\begin{equation}\label{eq:eye}
+ m=\frac{w/s-z/r}{2\sin\delta},\qquad
+ D^2=(s-r)^2+4rs\sin^2\delta .
+\end{equation}
+The ground chord grade is \((w-z)/D\). At equal ranges it agrees with \(m\). With \(r=1,s=2,z=w=4k\sin\delta\), a horizontal edge has image grade \(-k\). This gives Ruskin's observation in algebraic form \cite{ruskin}.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{../skyline/figures/angles.png}
+\end{center}
+\fcaption{2}{Patterdale, near the southbound Youth Hostel stop. The left flank on the approach towards Kirkstone Pass illustrates the difference between image and ground angles. The marked points are from a bare-earth model \cite{sky}.}
+
+At grid bearings \(175^\circ\) and \(176^\circ\) the model gives ranges rounding to 1,966 and 2,097 m and angles \(3.3005^\circ,3.8846^\circ\) above a 1.70 m eye. Equation~\eqref{eq:eye} gives \(30.4^\circ\) on the image. Using unrounded ranges, the ground rise of 29.033 m over 135.347 m gives \(12.1^\circ\). Both points are on one shoulder. Just to their left the supplying range changes by over 5 km. Neither calculation identifies a walk, or establishes sight of the road crest from every point in the village.
+
+The horizon calculation subtracts \(r^2/(2R_{\rm E})\) from ground elevation at range \(r\), with Earth radius \(R_{\rm E}=6{,}371\) km and consistent units. The slope of the ground chord uses the original elevations. Section~\ref{sec:survey} returns to this hillside with three eye heights.
+
+\clearpage
+
+\section{Two summits, one skyline}\label{sec:two}
+
+A stronger observer might give us the area above every possible waterline. For a Borel set \(J\), write \(\mu_f(J)=|\{p\in K:f(p)\in J\}|\), using horizontal area. Knowledge of the areas above all heights determines this measure. Even knowing it in each separate column can leave the crossing in doubt.
+
+\begin{prop}[A hidden exchange of ground]\label{thm:pair}
+In the smooth square model there are two terrains with the same skyline and the same distribution of heights in every column. The highest passes are 710 and 360 m. The least total descents are 90 and 440 m respectively.
+\end{prop}
+
+\begin{center}
+\includegraphics[width=.91\linewidth]{../two-summits/figures/islands.png}
+\end{center}
+\fcaption{3}{At 600 m both maps expose about \(10.194\) square kilometres. The tops of the first hill are joined above water. On the second hill the coloured path dips under water between them \cite{pair}.}
+
+\para{One formula for both hills}
+Put \(u(t)=\exp(-1/t)\) for \(t>0\), and zero otherwise. Use the flat smooth step
+\begin{equation}\label{eq:step}
+ T(t)=\frac{u(t)}{u(t)+u(1-t)},\qquad w(x)=T\big(25(4-x^2)/36\big).
+\end{equation}
+Thus \(T\) rises strictly on \((0,1)\) and \(T(1-t)=1-T(t)\). Put the highest point of row \(y\) at \(p(y)\) with elevation \(H(y)\), and set
+\[
+ f(x,y)=w(x)H(y)\left(1-\frac{(x-p(y))^2}{80}\right).
+\]
+The taper is one for \(|x|\le1.6\). The freedom left is in the rows.
+
+\clearpage
+
+\begin{proof}
+Use the following knots in \((8y,H,p)\). Between successive knots interpolate \(H,p\) by \(T\) applied to fractional position. Extend the end values constantly.
+\begin{align*}
+ &(-16,0,0),\quad(-8,800,-1),\quad(-2,720,0),\\
+ &(2,720,0),\quad(8,800,1),\quad(10,720,0),\\
+ &(15,360,0),\quad(16,0,0).
+\end{align*}
+Insert the following extra pairs \((8y,H)\), all at \(p=0\).
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Hill & Between the tops & Beyond the second top\\
+\midrule
+A & \((0,710)\) & \((11,710)\)\\
+B & \((-1,710),(0,360),(1,710)\) & \((13,710)\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The row improves strictly towards \(p\) in the interior. Along its crest, \(H\) increases or decreases strictly between successive turns. These facts, positivity inside and the zero rim give exactly the two stated maxima. Every walk crosses \(y=0\) at height at most \(H(0)\). The crest \((p(y),y)\) attains this bound, falling just once before it rises. Hence it realises both asserted optima.
+
+For the skyline, put \(v=x-p\). We have \(|v|\le3\) and \(H\le720+80|p|\). Consequently
+\[
+ H(1-v^2/80)\le800-10v^2-71(1-|p|).
+\]
+Since \((|x|-1)^2\le v^2+2(1-|p|)\), the summit rows attain the common upper bound \(w(x)(800-10(|x|-1)^2)\).
+
+Fix a column \(x\). In the changed strips \(f=qH\), with \(q=w(x)(1-x^2/80)\). A ramp of length \(L\) between \(a\) and \(c\), in either direction, contributes
+\[
+ L\int_0^1 {\bf1}_J\big(q[a+(c-a)T(t)]\big)\,\mathrm dt
+\]
+to the length in \(J\). Reverse \(t\) to check the descending case. Both hills have total ramp length \(5/8\) between 710 and 720 and \(4/8\) between 360 and 710. All other rows agree. Integrate over \(x\) for equality of area laws.
+\end{proof}
+
+A single survey has therefore hidden 350 m of descent. How many other answers might fit it? The first restriction comes from a small circle.
+
+\clearpage
+
+\section{A pass leaves a trace in the area law}\label{sec:osgood}
+
+Temporarily work on the unit disc with area divided by \(\pi\), as in \cite{osgood}. Let \(P,Q\) be distinct interior points. For a continuous \(f\), put
+\[
+ s=s_f=\sup_{\gamma:P\leadsto Q}\min_t f(\gamma(t)),\qquad
+ B_f(s,\eps)=\frac{\mu_f((s-\eps,s+\eps))}{2\eps}.
+\]
+We require \(s<\min(f(P),f(Q))\) and \(s\) absent from the boundary. Call this an interior pass. The band average \(B_f\) measures area per unit height. Dividing by \(2\eps\) matters. The area of a narrowing band can go to zero while this average diverges.
+
+\begin{lem}[A level on every small circle]\label{lem:circle}
+For \(f\) of class \(C^1\), some interior critical point \(z\) at height \(s\) has a point of height \(s\) on every sufficiently small circle centred at \(z\).
+\end{lem}
+
+\begin{proof}
+In \(\{f\ge s-1/j\}\) the component of \(P\) contains \(Q\), by the supremum property. These components are compact, connected and nested. Their intersection \(C\) is a continuum in \(\{f\ge s\}\) joining the endpoints.
+
+Let \(U\) be the component of \(P\) in \(\{f>s\}\). It is relatively open and path connected. Since a compact path in \(U\) improves the pass, \(Q\) lies outside \(\overline U\). Indeed a small connected neighbourhood of \(Q\) in the open superlevel set could not meet \(U\).
+
+For each \(j\), take a chain in \(C\) from \(P\) to \(Q\) with steps below \(1/j\). Such chains exist since their reachable set is relatively open and closed. Take the last node in \(\overline U\) and its successor. Along a subsequence both tend to a point \(z\) on the boundary of \(U\), at height \(s\). It is interior to the disc. If regular, a local height coordinate would put the whole nearby closed upper half of a small box in \(\overline U\), contradicting the successors.
+
+A sufficiently small circle meets \(U\) by connectedness. The chain tails after the marked nodes approach \(z\) and end at \(Q\) while avoiding \(\overline U\). Their first nodes beyond the radius have a limit point on the circle outside \(U\). If the circle avoided level \(s\) it would lie wholly in \(U\), a contradiction.
+\end{proof}
+
+Only connectedness of \(C\) was used. An optimal walk at level \(s\) may fail to exist, as Section~\ref{sec:walk} will show.
+
+\clearpage
+
+\subsection{Why the reciprocal gradient appears}
+
+Let \(\omega\) be continuous, nondecreasing and concave on \([0,1]\), with \(\omega(0)=0,\omega(1)=1\). Suppose
+\[
+ |\nabla f(x)-\nabla f(y)|\le M\omega(|x-y|)\quad (|x-y|\le1)
+\]
+for \(M\ge1\). Write \(U(r)=\int_0^r\omega(v)\,\mathrm dv\) and \(U(r_\eps)=\eps\) for small positive \(\eps\). At the centre in Lemma~\ref{lem:circle} the gradient is zero. On the circle of radius \(r\) it is therefore at most \(M\omega(r)\) in norm.
+
+Start at the point of height \(s\) on that circle. Travelling an arc of length \(\ell\) changes height by at most \(M\omega(r)\ell\), by integration along the arc. We can go either way for a distance
+\[
+ \min\{\pi r,\ \eps/(M\omega(r))\}
+\]
+while remaining in the band, apart from possible endpoints. This is already an arc length. To count area we multiply by radial thickness \(\mathrm dr\), with no second factor of \(r\).
+
+Choose a small fixed radius \(\rho<1\) as in the lemma. Polar integration and division by \(2\pi\eps\) give
+\begin{align}\label{eq:band}
+ B_f(s,\eps)
+ &\ge \frac1\pi\int_0^\rho
+    \min\left\{\frac{\pi r}{\eps},\frac1{M\omega(r)}\right\}\,\mathrm dr\notag\\
+ &\ge\frac1{\pi M}\int_{r_\eps}^{\rho}\frac{\mathrm dr}{\omega(r)} .
+\end{align}
+Indeed \(r\omega(r)\ge U(r)\ge\eps\) for \(r\ge r_\eps\). Each successive annulus is paying a cost in near-pass area.
+
+\begin{thm}[Rigidity at a fixed law, from \cite{osgood}]\label{thm:rigid}
+If \(\int_0^1\mathrm dr/\omega(r)=\infty\), every interior pass has infinite limiting band average. For a single fixed law all such pass levels belong to a common Lebesgue null set. The pass is constant on every family connected in the uniform norm with that law for which it stays interior.
+\end{thm}
+
+\begin{proof}
+Equation~\eqref{eq:band} proves divergence. A finite measure on the line has finite symmetric density almost everywhere. Its exceptional set depends only on the law. For any two terrains, comparison on each path gives \(|s_f-s_g|\le\|f-g\|_\infty\). A connected image in a null subset of the line is a point.
+\end{proof}
+
+\clearpage
+
+\subsection{The sharp order and its limit}
+
+Concavity gives \(r\omega(r)/2\le U(r)\le r\omega(r)\) and \(\omega(r)\ge r\). Consider the local saddle \(U(r)\cos(2\phi)\). The disc \(r\le r_\eps\) contributes at most \(r_\eps^2/(2\eps)\le1\) to the normalised band average. For \(r>r_\eps\) the angular measure where the absolute height is below \(\eps\) is
+\[
+ 4\arcsin(\eps/U(r))\le2\pi\eps/U(r).
+\]
+Integrating in polar coordinates bounds the remaining average by a constant times \(\int_{r_\eps}^1 r\,\mathrm dr/U(r)\). Thus the cost from each radius has the same order as in \eqref{eq:band}.
+
+\begin{center}
+\includegraphics[width=.92\linewidth]{annulus.pdf}
+\end{center}
+\fcaption{4}{The saddle \(r^2\cos(2\phi)\). Green arcs show the fraction of each circle with \(|f|<0.065\). The angular fraction shrinks with radius. Each ring still contributes area.}
+
+The full construction in \cite{osgood} realises a saddle at zero between two strict peaks. In the divergent case the bounded remainder is absorbed, giving the sharp example
+\begin{equation}\label{eq:theta}
+ \boxed{\displaystyle B_f(0,\eps)=\Theta\!\left(
+             \int_{r_\eps}^{1}\frac{\mathrm dr}{\omega(r)}\right).}
+\end{equation}
+This is an attainable order. Other terrains can have larger concentration. For a Lipschitz gradient one can take \(\omega(r)=r\), whence \(r_\eps=\sqrt{2\eps}\) and the integral is \(\tfrac12\log(1/(2\eps))\). The separate formal construction has upper bound \(136/\pi\) times one plus the integral. Its Lipschitz example is \(f(x,y)=(x^2-y^2)/2-x^4\).
+
+\subsection{What a faster change of gradient permits}
+
+For \(\omega(r)=r^\alpha\), \(0<\alpha<1\), the integral down to zero is finite. In fact whenever it is finite, Theorem 2 of \cite{osgood} realises any finite rooted full binary merger tree with distinct, ordered internal heights in \((0,1)\), unit peak heights and prescribed distinct interior sites on the disc. The terrain is \(C^{1,\omega}\), with uniform height law.
+
+More precisely, prescribe smooth positive shares \(p_i\) summing to one at each height. For a component at level \(t\) with leaf set \(A\), its height measure above \(t\) has density \(\sum_{i\in A}p_i(z)\) on \([t,1]\). With sites, tree, shares and strict order fixed, one may vary the heights continuously in \(C^1\). Here the pass can move through an interval at fixed law.
+
+\clearpage
+
+\section{Exactly which pass heights can one law hide?}\label{sec:choice}
+
+Return to the smooth square model. For a law \(\mu\) let
+\[
+ \mathcal P(\mu)=\{s_f:f\text{ admissible on }K,\ \mu_f=\mu\}.
+\]
+For \(A\subset\R\) let \(N(A,r)\) count the fewest length-\(r\) intervals covering \(A\). A bounded set has upper box dimension zero if \(N(A,r)=O_\alpha(r^{-\alpha})\) as \(r\downarrow0\) for every \(\alpha>0\).
+
+\begin{thm}[Spectrum of possible heights, from \cite{pair}]\label{thm:spectrum}
+Every nonempty \(\mathcal P(\mu)\) has upper box dimension zero. Every nonempty compact \(A\subset(0,800)\) of upper box dimension zero is exactly \(\mathcal P(\mu)\) for some \(\mu\). Its choices can be realised with one common profile and identical height laws in every column.
+\end{thm}
+
+\para{Why the restriction applies to the whole set}
+Fix one admissible reference terrain \(g\) with law \(\mu\). For any other realisation \(f\), the pass \(s_f\) is strictly between 0 and 800. Use the straight segment for positivity and the separating row \(y=0\) for the strict upper bound.
+
+Theorem~\ref{thm:rigid} applies locally. For a literal reduction to a disc replace \(f\) by \(fT(4f/s_f-1)\), extend by zero across the boundary and rescale. It vanishes on a collar and leaves all levels at or above \(s_f/2\) unchanged. The band average near \(s_f\) therefore diverges for \(\mu\).
+
+If \(s_f\) were a regular value of \(g\), finitely many rectangles in which one partial derivative keeps its sign and has magnitude at least \(a>0\) would cover a compact band about the level. Each parallel line in the relevant direction would meet the band of half-width \(\eps\) in length at most \(2\eps/a\) per rectangle. Integration contradicts divergence.
+
+Thus \emph{all} choices are critical values of the one fixed function \(g\). The quantitative Morse--Sard estimate \cite{yomdin,burguet} gives upper box dimension at most \(2/k\) for these critical values on a compact square for \(C^k\) input defined nearby. Apply it for arbitrarily large \(k\).
+
+The change in quantifiers is decisive. Finding a critical point on each candidate hill separately would leave us with a union of critical-value sets over all possible hills. Such a union could fill an interval. The common area law lets a single reference terrain restrict every proposed answer.
+
+\clearpage
+
+\subsection{Why infinitely many choices still fit}
+
+Here is the idea behind the converse. The detailed joins and exclusion of unwanted critical levels are in \cite{pair}. Let \(m=\min A\), \(M=\max A\). Order the complementary gaps of \(A\) in \([m,M]\) by decreasing length \(d_j\). The left endpoints of gaps of length at least \(r\) are \(r\)-separated. The covering hypothesis therefore gives \(j^k d_j\to0\) for every fixed \(k\) in the infinite case.
+
+Assign gap \(j\) a horizontal length \(L_j\) proportional to \(j^{-2}\), with total \(1/4\) km when there are gaps. For a requested pass \(s\in A\), allocate a quarter of \(L_j\) on each central climb and half behind the second summit when the gap is above \(s\). Otherwise place all of \(L_j\) behind the summit.
+
+Lay each climb out in height order. A piece of length \(\ell_j\ge L_j/4\) uses step \(T\) and height increment \(d_j\). Its \(k\)-th derivative has size at most
+\[
+ \|T^{(k)}\|_\infty d_j/\ell_j^k .
+\]
+This tends to zero at every fixed positive order. Since the ramp interiors are disjoint, the tails of the differentiated sums converge uniformly. Integrate the speed. The set \(A\) has length zero, so the gaps supply every required increment. As in Proposition~\ref{thm:pair}, total length per height range controls the column law.
+
+One delicate point remains. A flat join at an extra height can create a false candidate. The construction matches slopes above \(M\) and arranges that the reference terrain has no interior critical values below 800 outside \(A\). The preceding argument then excludes all additional passes.
+
+\subsection{Two ways to read the theorem}
+
+For the law of Figure 3 the exact answer is \(\{360,710,720\}\) metres. The third hill moves all the exchanged ramps behind the second summit, then restores the summit position by a height-dependent change in depth \cite{pair}.
+
+For an uncountable example take \(400+\sum_{j\ge1}e_j2^{-j^2}\) with all binary choices of \(e_j\). Each first differing digit outweighs its remaining tail. At level \(n\) the \(2^n\) prefixes have tails bounded by \(2^{1-(n+1)^2}\). These covers imply upper box dimension zero. Compactness follows from uniform convergence on the compact digit space.
+
+\clearpage
+
+\section{When each island reports its area}\label{sec:tree}
+
+The preceding observer adds the area of every island above a waterline. A different instrument reports a list of separate areas, in arbitrary order, at each cut. As the water falls, new connections join islands. Can we recover which branch joined which?
+
+Consider a rooted binary tree with all leaves at height one and distinct merger heights. Along each edge let the mass added in a height interval be an atomless measure positive on open subintervals. At each cut record the unordered readings of active branches, with multiplicity. At a merger retain the two faces of the event. On one face the two children exist separately and on the other their masses have added.
+
+\subsection{The obstruction is ordered in height}
+
+Suppose a branch newly made at a merger has to be followed until some later merger consumes it. At a cut where its reading agrees with another branch, we may be able to switch the continuation of the two histories. The readings at the splice agree, so both new histories are continuous. A route through such equalities must follow the cuts in descending order and must stay on surviving edges through intervening events.
+
+Theorem A of \cite{trees} proves the converse for the unrestricted atomless model. A rival parent can occur precisely when such a route reaches it. Two switches suffice to witness ambiguity. Two equalities that occur in the wrong order need not permit the same change. For smooth realisations one must distinguish closeness of records from an exact splice. Matching values alone need not match derivatives.
+
+\subsection{Why more observations can help}
+
+A weighted reading totals a specified function of height on each island. Suppose the branches joining at a saddle show divergent one-sided area per unit height, while branches continuing through that height have bounded ratios on both sides. This is the marker property of \cite{trees}. Given the exact area lists at every height, one can then select a single positive bounded weight whose readings at the merger heights recover the parent map. A test list chosen in advance faces a different problem. Even at one fixed law, every finite list can be defeated by a pair chosen for that list.
+
+This study has written proofs and separate computational checks. It has no Lean replay in the collection. Its observation keeps individual island totals while suppressing their identities. Section~\ref{sec:choice} kept just the combined law. In the next part even the correct height of the merger will be supplied to the walker.
+
+\clearpage
+
+\partline{Part II\quad What can a walker do?}
+\section{A line, a finite walk and every dip}\label{sec:walk}
+
+For the height trace \(h=f\circ\gamma\) of a walk, define total ascent and total descent by
+\begin{align*}
+ C_f(\gamma)&=\sup_{\Pi}\sum_i [h(t_{i+1})-h(t_i)]_+,\\
+ A_f(\gamma)&=\sup_{\Pi}\sum_i [h(t_i)-h(t_{i+1})]_+.
+\end{align*}
+Here \([v]_+=\max(v,0)\) and \(\Pi\) runs over finite partitions including the two endpoints. Either quantity may be infinite. On each partition their difference is the endpoint height change. Between our equal summits the two sums agree, so their suprema agree.
+
+\para{Which walk costs more?}
+Between 800 m tops a direct descent to 499.5 m followed by a single climb costs 300.5 m. Going by 600, 610 and 500 m before returning to 800 costs 310 m. The higher route is dearer.
+
+\begin{thm}[The infimum of climb, from \cite{walk}]\label{thm:climb}
+In the smooth square model,
+\[
+ \inf_{\gamma:P\leadsto Q} C_f(\gamma)=800-s_f.
+\]
+The same infimum is obtained if the walks must have finite length. Attainment is a separate question.
+\end{thm}
+
+Every walk has a lowest point. Include it in a partition to see that \(800-s_f\) is a lower bound. For the other direction, a route staying near the best waterline might keep dipping a little at every bend. We need to eliminate those extra losses.
+
+\subsection{Work backwards from the summits}
+
+For \(x\) in the interior let \(U_P(x),U_Q(x)\) be the infima of descent needed on finite-speed paths from \(x\) to the respective peaks in the interior. Put \(u=\min(U_P,U_Q)\). The costs are finite by straight segments. On a segment with \(|\nabla f|\le L\), travelling either way gives a difference of costs bounded by \(L\) times the segment length. They are continuous. On a rising segment \(u\) cannot decrease, since the first part is free.
+
+\clearpage
+
+\subsection{The circle argument returns}
+
+Suppose \(u(X)>0\). Put \(a=f(X)/2\) and choose any \(t\) with \(0<t<u(X)\). On the component of \(X\) in the compact set
+\[
+ \{x:f(x)\ge a,\quad u(x)\ge t\}
+\]
+choose a point \(z\) of greatest elevation. It has height at least \(f(X)>a\). If \(u(z)>t\), a small disc around \(z\) belongs to the component. This would make \(z\) a local maximum with positive cost. Hence \(u(z)=t\). If \(\nabla f(z)\ne0\), a short rising segment from \(z\) stays in the component and reaches higher ground. Therefore the gradient vanishes.
+
+Every small circle centred at \(z\) meets the component, by connectedness and the presence of \(X\ne z\). Choose the whole disc inside \(\{f>a,u>0\}\). If \(u>t\) everywhere on the circle, the circle belongs to the component, so its height is at most \(f(z)\). The disc then has a maximum attained in its interior, again impossible. Continuity gives a point with \(u=t\) on the circle.
+
+Although \(u\) may have no derivative, on this disc of radius \(r\) it is Lipschitz with constant at most \(Mr\), since \(\nabla f(z)=0\) and the gradient is Lipschitz. The same two arcs used in \eqref{eq:band} now force infinite limiting band average for the distribution of \(u\) on \(\{f\ge a\}\). This is one fixed finite measure for every \(t\in(0,u(X))\). Its exceptional set cannot contain an interval. Thus \(u=0\).
+
+\subsection{Finish the proof of Theorem~\ref{thm:climb}}
+
+Take a positive floor \(v<s_f\) and a path above it. Along the path \(U_P-U_Q\) changes weak sign, so at some \(w\) both costs are zero. From \(w\) go to each summit for less than \(\eta\) of descent. Reverse the first trip, then append the other. Reversal adds \(800-f(w)\) to the first descent by telescoping. The resulting finite trip costs less than
+\[
+ 800-v+2\eta.
+\]
+Let \(v\) increase to the pass and \(\eta\) decrease to zero. This proves the upper bound. It is the second time a small circle has converted a local obstruction into an impossible interval of exceptional values.
+
+\clearpage
+
+\subsection{Six answers at the exact height}
+
+Fix \(s_f=400\). Call a walk dry if it stays at or above 400 m, including equality. A walk of exactly 400 m total ascent must be dry. A continuous walk might have infinite map length, and a finite dry walk might pay for extra dips.
+
+The following six possibilities exhaust the logic. The stronger statement in \cite{walk} is that \emph{all six occur on smooth hills with one common observation record}. A yes in the last column requires the same walk to meet both tests.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Case & Dry & Finite and dry & Ascent 400 & Finite, ascent 400\\
+\midrule
+I   & Yes & Yes & Yes & Yes\\
+II  & Yes & Yes & No  & No\\
+III & Yes & No  & No  & No\\
+IV  & No  & No  & No  & No\\
+V   & Yes & No  & Yes & No\\
+VI  & Yes & Yes & Yes & No\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+With no dry route there is one answer. Given a dry route, the next two questions give four pairs. Only a pair of positive answers permits either answer to the last question. That accounts for the six rows.
+
+\para{Case VI}
+A high line winds ever more tightly as it approaches the pass. A finite walker cuts the bends just above the waterline and pays repeatedly in height. A walker spending only 400 m must follow the ridge farther round. In successive groups of bends the shortcut lengths have summable upper bounds, while the sideways distances compulsory for a walk of exact cost have a fixed positive lower bound per group.
+
+\para{What the six hills share}
+They have the same distribution of heights in every north--south column. From horizontally outside the square every ray gives the same hit or miss on the solid. First contacts agree for those exterior eyes at heights from 0 to 800 m. These are geometric sightings, without overhead photographs, shading or colour.
+
+A continuum at the pass joins the tops even in case IV. Its failure to contain a joining path explains why the chain argument on page~\pageref{lem:circle} was needed. Case VI anticipates the question of one choice satisfying several requirements.
+
+\clearpage
+
+\section{How fast can detours grow?}\label{sec:detour}
+
+Let \(L_f(\delta)\) be the shortest map length at floor \(s_f-\delta\) for positive clearance \(\delta\). Use the coordinate norm \(|x|+|y|\), with distance defined as the supremum of partition sums. Strict clearance permits a polygonal approximation of a slightly higher path, of finite length. Bounded-speed compactness then gives a shortest walk.
+
+\begin{thm}[Detours, from \cite{detour}]\label{thm:rate}
+For each smooth hill and each \(p>0\), \(\delta^p L_f(\delta)\to0\) as \(\delta\downarrow0\). For any proposed function \(H\) with this property for every \(p>0\), there is a single such hill with
+\[
+ \frac{L_f(\delta)}{1+|H(\delta)|}\longrightarrow\infty .
+\]
+\end{thm}
+
+\para{An upper estimate from cuts}
+Fix a shortest walk at a floor \(t<s_f\). For a finite partition of its time, count steps crossing \(x=b\) strictly from one side to the other. Their count integrated over \(b\) is exactly the sum of horizontal changes in absolute value. The finitely many cuts through vertices do not affect the integral.
+
+Select a hit on the cut from each such step. Between hits the walk leaves the cut. A dry straight segment along the cut would strictly shorten it, since there is extra horizontal travel. Thus the hits are distinct and separated along the cut by wet ground.
+
+Order the hits spatially. Each gap contains a distinct contact with level \(t\), possibly at its lower endpoint. A block of \(k\) consecutive gaps of total width \(w\) gives \(k\) zeros on the cut. Let \(M>0\) bound both pure coordinate derivatives of order \(k\). Repeated Rolle and integration from a zero at each order give
+\[
+ |f-t|\le Mw^k\quad\text{throughout the block}.
+\]
+
+This is where smoothness enters. Many trips past the same line force long stretches on which height changes very little. The width of those stretches can be integrated over the map. We count only finitely many selected visits at a time, so the full path may meet a cut infinitely often.
+
+An older route uses Gulevich's integrability theorem for the number of preimages of a smooth map \cite{gulevich}. Apply it to compactly supported extensions of \((x,f(x,y))\) and \((y,f(x,y))\), then integrate multiplicities over cuts and a thin band of floors \cite{detour}. The argument below shows the cost of the repeated crossings directly.
+
+\clearpage
+
+\subsection{Average over floors}
+
+Set \(b_n=M(4\cdot2^{-n})^k\) for \(n\ge0\), and
+\[
+ W(t,z)=\sum_{n\ge0}2^n{\bf1}_{\{|z-t|\le b_n\}}.
+\]
+Choose \(n\) with \(4\cdot2^{-n-1}<w\le4\cdot2^{-n}\). A full block contributes at least \(2^nw>1\) to the line integral of \(W(t,f)\). Allowing for a last incomplete block gives at most \(k\) times one plus that integral for the count. Integrate over the cuts in both directions and take the supremum over partitions to bound length at \(t\) by
+\[
+ k\left(8+2\int W(t,z)\,\mathrm d\mu_f(z)\right).
+\]
+For \(s_f-\delta<t<s_f\) this also bounds \(L_f(\delta)\). Average over this interval. Each term contributes at most \(16\cdot2^n\min(1,2b_n/\delta)\) inside the parentheses before the factor two, since the map has area 16. For \(0<\beta<\min(1,p)\) use \(\min(1,x)\le x^\beta\) and choose \(k\beta>1\). The sum of \(2^{(1-k\beta)n}\) converges. Hence \(L_f(\delta)=O_f(1+\delta^{-\beta})\) for these fixed choices, proving the first assertion.
+
+\subsection{No slowest common rate}
+
+The other direction uses the winding strips of \cite{detour}. In band \(I_n=[e^{-16(n+1)},e^{-16n}]\) put \(D_n=\sup_{I_n}|H|\). For late bands these suprema are finite and grow more slowly than every exponential in \(n\). So do the integers
+\[
+ N_n=1+\lfloor n(1+D_n)\rfloor.
+\]
+The construction accepts such counts while keeping the terrain smooth. A bend forces at least \(1/8\) km of travel and all \(N_n\) bends of strip \(n\) are compulsory throughout \(I_n\). The ratio in Theorem~\ref{thm:rate} exceeds \(n/8\) there. A separate hill need not be chosen at each clearance.
+
+The same upper growth restriction holds when the resource is total ascent within \(\delta\) of \(800-s_f\). A dry shortcut may keep dipping, so that conclusion needs the additional argument in \cite{detour}.
+
+\clearpage
+
+\section{A price for climbing and a hard limit}\label{sec:price}
+
+In a mountain marathon a runner may be happy to exchange a kilometre of distance for a saving in ascent. On the final leg a particular climb allowance may be all that remains. The two rules ask for different information.
+
+Let \(d\) be map distance and \(c\) total climb. A positive price \(\lambda\) minimises \(d+\lambda c\). A hard allowance \(b\) minimises \(d\) subject to \(c\le b\). Consider three available pairs \((d,c)\),
+\[
+ (8,512),\qquad (10.5,412),\qquad (12,312).
+\]
+At \(b=412\) the middle choice is uniquely best. The mean score of the two outer choices is \(10+412\lambda\), strictly less than the middle score for every price. At least one outer choice wins against it. Even a complete list of priced winners need never reveal this walk.
+
+\subsection{Can the loss be arbitrarily large on a smooth hill?}
+
+A ground ruler \(N\) is a norm invariant under sign changes and exchange of coordinates, with \(N(1,0)=1\). It includes Euclidean distance, the coordinate sum and the maximum norm. Put \(L=N(1,1)\). Reflection, averaging and the triangle inequality give
+\begin{equation}\label{eq:ruler}
+ \max(|x|,|y|)\le N(x,y)\le |x|+|y|,\qquad
+ L(|x|+|y|)\le2N(x,y).
+\end{equation}
+For the last bound average the absolute vector and its coordinate swap.
+
+\begin{thm}[Physical winners, from \cite{price}]\label{thm:prices}
+For any prescribed factor there are two smooth hills with pass 400 m such that the following hold simultaneously for every such \(N\). At each positive price the winning timed walks coincide, including all ties, with the same elevation history on each winning walk. At the fixed allowance 412 m the two shortest affordable distances differ by more than the prescribed factor.
+\end{thm}
+
+The pair may depend on the factor. It also agrees on column height laws and on the terrain capped at 400 m. The missing information survives even when each price answer identifies the physical walk. In Section~\ref{sec:pairnew} we will keep the hard-limit answers themselves, while discarding the identities of their winners.
+
+\clearpage
+
+\subsection{How the long walk escapes the price test}
+
+Here are the estimates behind Theorem~\ref{thm:prices}. In \cite{price} a narrow winding crossing passes a trench below one summit. A raised patch on one hill lets the walker take the back way. On the other hill the lift is moved behind the opposite summit, too late to help. A high lip forces a second descent.
+
+Choose \(0<\eps\le0.001\) and put \(\eta=\eps/40\). Missing the winding opening on the harder hill costs at least \(12+50\eta\) m followed by at least \(400-6\eta\) m. Their sum exceeds \(412+\eps\). Alternating openings in the trench force travel of at least \(0.05/\eps\) km on that hill throughout \([412,412+\eps]\). The other offers 8.2 km within 412 m. The geometric estimates of \cite{price} exclude every visit to either altered patch from the priced winners, by comparing each visit with a quick route at low prices and a low-climb route at high prices.
+
+\para{Why the reciprocal scale occurs}
+Suppose the two linear price values agree. On the harder hill a winner then obeys \(d+\lambda c\le 8.2+412\lambda\). We have \(d\ge2L\) and \(c\ge400\). Taking \(\lambda=(8.2-2L)/\eps\) gives \(c\le412+\eps\) and
+\[
+ d\le8.2+\frac{12(8.2-2L)}{\eps}.
+\]
+Thus the reciprocal order is sharp under these hypotheses.
+
+\subsection{A price for excess alone}
+
+Let \(D_f(b)\) be the shortest affordable duration, infinite if infeasible. Giving the first \(b\) metres free yields
+\begin{equation}\label{eq:waive}
+ D_f(b)=\sup_{\lambda>0}\inf_\gamma
+      \{d(\gamma)+\lambda[C_f(\gamma)-b]_+\}.
+\end{equation}
+An affordable walk bounds each infimum from above. Conversely if the right side is finite, take prices tending to infinity and walks within the reciprocal price of the infimum. Their durations are bounded and their excess climbs tend to zero. The compactness argument below gives a limiting feasible duration no larger than that supremum. An impossible cap therefore gives unbounded scores. This recovers a number. Is the number enough to select a walk?
+
+\clearpage
+
+\partline{Part III\quad Which decision can we defend?}
+\section{Choose before the map is known}\label{sec:decision}
+
+Suppose the distance office can answer every question of the form “How far must I go with \(b\) metres of ascent?” Its advice is perfectly accurate. A different office must mark a line on the map before the true terrain is revealed. Can the first office always supply enough information for the second?
+
+\para{Three corridors}
+Consider two candidate maps with three corridors. Their durations and ascents are as follows. Corridors meet only at the ends.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Corridor & Duration & Ascent on A & Ascent on B\\
+\midrule
+Left & 2 & 1 & 2\\
+Right & 2 & 2 & 1\\
+Middle & 3 & 1 & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For any budget at least one the offices know the shortest duration is two on either map. At budget one the middle corridor is the only common option, so the smallest approximation factor is \(3/2\). Delete that corridor. Both complete numerical answers remain unchanged, but no factor now suffices at one. This finite example isolates the issue. On a square we must also rule out shortcuts between corridors.
+
+\subsection{Decisions and comparisons}
+
+Fix a ground ruler \(N\) as in Section~\ref{sec:price}, a budget \(b\) and a nonempty family \(\mathcal F\) of continuous terrains on \(K\). A journey \(T=(d,\gamma)\) from \(P\) to \(Q\) has duration \(d\ge0\) and
+\[
+ N(\gamma(t)-\gamma(u))\le |t-u|,\qquad 0\le u,t\le d .
+\]
+Pauses are allowed. We have \(d\ge N(Q-P)=2L\ge2\). Distance and least time agree under this speed bound by length parametrisation.
+
+Use descent \(A_f(T)\) for general terrains, so equal summit heights are unnecessary for compactness. In the examples ascent gives the same bill. The map determines the bill, while the path and the clock stay fixed. A different route can be chosen when the budget or the reported family changes.
+
+\clearpage
+
+\subsection{Three distances}
+
+Write \(J_f(b)\) for the journeys affordable on \(f\) and \(d(T)\) for duration. At factor \(R\ge1\) the desired assertion is
+\begin{equation}\label{eq:one}
+ \exists T\quad\forall f\in\mathcal F:\quad
+ T\in J_f(b)\ \text{ and }\ d(T)\le R\,d(U)\quad\forall U\in J_f(b).
+\end{equation}
+The order matters. A competitor can depend on \(f\). The recommendation is fixed in advance. Put \(D_f(b)=\inf_{T\in J_f(b)}d(T)\), using \(+\infty\) for an empty set. Consider
+\begin{align*}
+ D_-&=\inf_{f\in\mathcal F}D_f(b),&
+ D_+&=\sup_{f\in\mathcal F}D_f(b),\\
+ D_{\rm com}&=\inf\{d(T): T\in\bigcap_{f\in\mathcal F}J_f(b)\}.&&
+\end{align*}
+Always \(D_-\le D_+\le D_{\rm com}\). The first two numbers are calculated after allowing a separate walk for each terrain. Only the last involves the intersection of the physical possibilities.
+
+\begin{thm}[Common walk criterion]\label{thm:common}
+If there is a shared journey, the infimum defining \(D_{\rm com}\) is attained. The assertion \eqref{eq:one} holds precisely when there is a shared journey and
+\[
+ D_{\rm com}\le R D_- .
+\]
+\end{thm}
+
+\begin{proof}
+Rescale time by \(Z(t)=\gamma(dt)\), \(0\le t\le1\). Take candidates in \([2,\infty)\times K^{[0,1]}\) with the product topology. Fixed endpoints and the speed bounds \(N(Z(u)-Z(t))\le d|u-t|\) are closed conditions. For fixed \(f\) and a fixed finite partition the sum of drops is continuous in the finitely many positions used. Requiring it to be at most \(b\) is closed. Intersect over all partitions and all terrains. The path coordinate is compact, so projection onto the duration coordinate is closed. A nonempty such set has a least element.
+
+For any recommended \(T\), take the infimum of the comparison in \eqref{eq:one} over all competitors on all terrains. Thus \(D_{\rm com}\le d(T)\le R D_-\). Conversely, a shortest shared journey under this bound competes with every feasible journey on every map.
+\end{proof}
+
+Even if \(D_-=D_+\), the intersection might be empty. We give an example on smooth ground in Section~\ref{sec:pairnew}.
+
+\clearpage
+
+\subsection{How many maps need to be checked?}
+
+An observer may leave infinitely many terrains compatible with a report. Could the impossibility of making a recommendation depend essentially on all of them at once?
+
+\begin{thm}[Finite witnesses]\label{thm:finite}
+At fixed \(N,b,R\), a recommendation exists for \(\mathcal F\) if and only if one exists for every finite nonempty subfamily. The recommendations for different subfamilies may differ.
+\end{thm}
+
+\begin{proof}
+Restriction is immediate. Conversely suppose every finite test succeeds. For a single \(f\), let \(E_f\) be the set of rescaled candidates affordable on \(f\) and satisfying its comparisons in \eqref{eq:one}. These are closed by the preceding proof and the closed inequalities \(d\le R\,d(U)\) for fixed competitors \(U\).
+
+Fix \(f_0\in\mathcal F\). The singleton test provides an affordable journey \(U_0\) there. A candidate accepted on \(f_0\) has duration at most \(R\,d(U_0)\). Hence work inside the compact set
+\[
+ [2,R\,d(U_0)]\times K^{[0,1]} .
+\]
+For any finite list of constraints, add \(f_0\) and use the assumed finite test. Its witness belongs to this compact set. The closed subsets obtained by intersecting with \(E_f\) thus have the finite intersection property. A point of their intersection gives the required duration and path. Rescaling back preserves the same walk for all terrains.
+\end{proof}
+
+We did not impose compactness of the family of maps or a common bound on their gradients. Compactness was used for the possible decisions. The reference journey was needed to bound time without presupposing a shared journey.
+
+\para{What the theorem does not count}
+For a failure it gives a finite selection that suffices. It neither specifies the selection nor says how to find it from observations. In particular it leaves open whether a fixed number of maps, perhaps two or three, always suffices to witness failure.
+
+The next two sections answer complementary questions. First we keep a very rich numerical record fixed on two hills. Then we keep the budget, the approximation factor and the ruler fixed while increasing the necessary number of hills.
+
+\clearpage
+
+\section{Two hills with every distance in common}\label{sec:pairnew}
+
+\subsection{A valley with a prescribed middle row}
+
+We generalise the untwisted hill of \cite{metres,width}. Use the step \(T\) of \eqref{eq:step} and any smooth function \(V:\R\to[388,400]\). Define
+\begin{align*}
+ E(x)&=T((x+2)/0.4)\,T((2-x)/0.4),\\
+ H_\sigma(x)&=800-0.001(x-\sigma)^2,\qquad \sigma=\pm1.
+\end{align*}
+For \(t=|y|\) and \(\sigma\) the sign of \(y\), take either sign at zero and put
+\begin{equation}\label{eq:valley}
+ f_V(x,y)=E(x)\{V(x)+(H_\sigma(x)-V(x))T(t)-H_\sigma(x)T(t-1)\}.
+\end{equation}
+Thus a single column, read from bottom to top in plan, has successive heights \(0,EH_{-1},EV,EH_1,0\) at \(y=-2,-1,0,1,2\). Only the middle value depends on \(V\).
+
+\begin{lem}[Common geometry]\label{lem:valley}
+Every \(f_V\) is admissible and has orthographic profile
+\[
+ E(x)\max\{H_{-1}(x),H_1(x)\}.
+\]
+For each \(|a|\le1.6\), one journey independent of \(V\) crosses at \((a,0)\), costs \(800-V(a)\), and has duration \(|a+1|+2+|1-a|\) for every ruler.
+\end{lem}
+
+\begin{proof}
+Smoothness across zero follows by writing the two transitions there as \(T(-y),T(y)\), flat at zero. The taper vanishes at the sides and equals one on \([-1.6,1.6]\). Interior columns are positive and strictly monotone between the displayed heights, since \(H_\sigma>V\) there. A local maximum must be on a summit row. On that row the quadratic improves strictly towards \(x=\sigma\) and the taper never decreases on the way. The boundary cannot be a local maximum. The profile follows.
+
+From \(P\) walk horizontally to \((a,-1)\), vertically to \((a,1)\), then horizontally to \(Q\). The height falls to the middle crossing and rises thereafter. The lengths of the three axis segments give the asserted time.
+\end{proof}
+
+The formula separates the data deliberately. The observer sees the two summit rows. A walker crossing from south to north must use the middle row somewhere. In the untapered region the walker can choose any particular crossing first and realise its full height without paying for an additional dip.
+
+\clearpage
+
+\subsection{A pair a distance office cannot distinguish}
+
+Call the two maps East and West. East has a single high opening to the right of both tops. West is East turned through half a turn. Explicitly let
+\[
+ V_E(x)=400-12\,T\!\left(\left(\frac{x-1.5}{0.05}\right)^2\right),
+ \qquad f=f_{V_E},\qquad g(x,y)=f(-x,-y).
+\]
+In the notation of \eqref{eq:valley}, \(g=f_{V_W}\) with \(V_W(x)=V_E(-x)\). In particular the marked summit locations are unchanged.
+
+\begin{center}
+\includegraphics[width=\linewidth]{opposite.pdf}
+\end{center}
+\fcaption{5}{Three walks on the same square. The indicated bent routes use the two different openings. The diagonal works on both maps at 412 m. The bottom strips enlarge the 12 m difference across the middle row, inside the untapered part.}
+
+\begin{thm}[Equal records, incompatible walks]\label{thm:twins}
+One pair \(f,g\) of distinct smooth hills has the same skyline, the same area in every Borel height range and the same pass, 400 m. Simultaneously for every ruler \(N\) the complete sets of feasible pairs \((d,b)\) agree. In particular the shortest times agree for all budgets. Each hill admits a walk of duration 5 at 400 m. For the pair together, the least budget for any common journey is 412 m. At that budget and above, a single journey attains both individual optima.
+\end{thm}
+
+For the whole half-open interval \([400,412)\), even an unlimited distance allowance cannot buy a route known to work on these two hills. At the right endpoint the best possible factor is one.
+
+\clearpage
+
+\subsection{Proof of Theorem~\ref{thm:twins}}
+
+The profiles agree by Lemma~\ref{lem:valley}. The half-turn \(p\mapsto-p\) preserves planar area on \(K\). For every Borel \(J\), the inverse images of \(J\) on the two maps are half-turns of each other. At \((1.5,0)\) the first height is 400 and the second 388, so the maps differ.
+
+Every journey must meet \(y=0\). Its height there is at most 400 on either map. Taking \(a=1.5\) on East or \(-1.5\) on West in Lemma~\ref{lem:valley} attains 400 as the minimum height with total descent 400 m and duration 5. The same separating row applies to all continuous walks. This proves both the pass and the first feasible budget.
+
+\para{Preservation of every feasible pair}
+Given a journey \(\gamma\) of duration \(d\) on East, set
+\[
+ \widetilde\gamma(t)=-\gamma(d-t).
+\]
+It starts at \(P\) and ends at \(Q\). Negation preserves norm distance, so speed is admissible. On West the elevation history is exactly \(f(\gamma(d-t))\). Reversing a partition exchanges ascent and descent, which have the same total here. The map is an involution, proving equality of feasible pairs in both directions. Minima at each feasible budget exist by Theorem~\ref{thm:common} for singletons.
+
+\para{Failure and recovery of a common choice}
+At a visit to \((x,0)\), either \(x\le0\) and East is at most 388, or \(x\ge0\) and West is at most 388. Sampling the descent to that point already costs at least \(800-388=412\) on one of the two maps.
+
+Conversely, the diagonal \((t,t)\), \(-1\le t\le1\), has on both maps height
+\[
+ 388+\big(800-0.001(1-|t|)^2-388\big)T(|t|).
+\]
+It falls to 388 and rises back to 800. At unit speed it takes \(2N(1,1)\), the endpoint lower bound. This proves simultaneous optimality and completes the proof.
+
+\para{What if the survey has further solutions?}
+The negative conclusion also holds for any larger compatible family containing this pair. The positive conclusion at 412 concerns these two hills. An observer cannot assume that there are only two compatible maps.
+
+This example answers the question about a common recommendation even if the observer receives all the individual price values as well. Knowing every feasible \((d,b)\) determines the infimum of \(d+\lambda b\) for each positive \(\lambda\). It still gives no physical choice from the two disjoint sets of affordable walks on \([400,412)\).
+
+\clearpage
+
+\section{No fixed number of test maps suffices}\label{sec:many}
+
+Suppose three maps are still possible. One permits crossings B and C, another A and C, and the last A and B. Any pair permits one crossing. A joint decision fails. The problem is to realise this pattern on solid smooth ground, where the walker can try every point between the marked crossings.
+
+\begin{thm}[Arbitrary finite obstruction]\label{thm:many}
+For every \(n\ge2\) there is a family \(\mathcal F_n\) of exactly \(n\) smooth admissible terrains with common profile and pass 400 m. With the coordinate norm, each has shortest time 4 at all budgets \(b\ge400\), and no affordable journey for \(b<400\). Every proper subfamily has a common optimal journey at every \(b\ge400\). For the whole family a shared journey exists exactly when \(b\ge412\), and then an optimal one is shared.
+
+For every ruler, the lower bound 412 for the full family persists. Every proper subfamily admits a common factor \(R\) at \(b\ge400\) whenever \(R\ge1\) and \(R\,N(1,1)\ge2\).
+\end{thm}
+
+For Euclidean distance this gives a factor of \(\sqrt2\) on the smaller families. The exact individual distance record claimed in the theorem is for the coordinate norm. We do not require a common area law in this construction.
+
+\subsection{Omit a different opening on each map}
+
+Index the openings by \(1\le j\le n\) and set
+\[
+ a_j=\frac{j}{n+1},\qquad u_j(x)=2\big((n+1)x-j\big).
+\]
+The open intervals \(|u_j(x)|<1\) have disjoint interiors and lie in \((0,1)\). Map \(i\) uses \(f_i=f_{V_i}\) with
+\begin{equation}\label{eq:omit}
+ G_i(x)=\prod_{j\ne i}T\big(u_j(x)^2\big),\qquad V_i(x)=400-12G_i(x).
+\end{equation}
+At \(a_j\), all maps except \(j\) have height 400 on the middle row, since one factor vanishes. Map \(j\) has height 388 there, since all remaining factors equal one. In particular these are \(n\) distinct functions.
+
+\clearpage
+
+\subsection{A proof that covers the ground between openings}
+
+For each real \(x\), at most one \(u_j(x)\) has absolute value strictly below one. If there is such a \(j\), choose \(i=j\). Otherwise choose any \(i\). Every factor retained in \(G_i(x)\) then equals one. Since \(0\le E(x)\le1\),
+\begin{equation}\label{eq:floor}
+ \forall x\in[-2,2]\quad\exists i\quad f_i(x,0)\le388 .
+\end{equation}
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{missing.pdf}
+\end{center}
+\fcaption{6}{The middle rows for four maps, with \(0\le x\le1\) km. Each map removes one high crossing. Remove map 3 and a walk through C works on all remaining maps. With all four present, the pointwise minimum is exactly 388 m on this interval.}
+
+Take any proposed journey. It reaches the middle row at some \(x\). Apply \eqref{eq:floor} there, choosing the adverse map after the route is known. The total descent on that map is at least 412. This excludes every route, regardless of how many times it crosses the row or whether it visits any of the marked centres.
+
+Conversely suppose map \(j\) is absent. Use the bent route of Lemma~\ref{lem:valley} with \(a=a_j\). Its duration is
+\[
+ (1+a_j)+2+(1-a_j)=4
+\]
+on every ruler. Its total ascent on every remaining map is precisely 400 m. In the coordinate norm no route can take less than 4, so the route is simultaneously optimal. The choice of \(j\) can depend on which maps are still possible.
+
+\clearpage
+
+\subsection{Finish the proof of Theorem~\ref{thm:many}}
+
+Each individual hill has another opening because \(n\ge2\). Its pass is at least 400, and cannot exceed 400 since the whole middle row lies below or at that height. A climb of at least 400 is likewise necessary. This gives the individual threshold, and Lemma~\ref{lem:valley} gives the common profile and the two summits.
+
+To see that 412 suffices even on the full family, use the same bent route through \(x=0\). Its climb is at most 412 by \(V_i(0)\ge388\). Its coordinate time of 4 attains the lower bound. For any ruler, a competitor has duration at least \(2N(1,1)\). Our time of 4 is within a factor \(R\) whenever \(2\le R\,N(1,1)\), as claimed.
+
+\begin{cor}[No uniform finite test]\label{cor:nobound}
+Even with square, summits, coordinate norm, budget \(400\) and factor \(1\) fixed, there is no integer \(k\) such that testing all nonempty subfamilies of at most \(k\) maps decides whether a common recommendation exists.
+\end{cor}
+
+\begin{proof}
+Choose \(n>\max(k,1)\) and use \(\mathcal F_n\). Every tested subfamily is proper. Each admits a common optimum. The full family has no shared feasible journey at this budget.
+\end{proof}
+
+In the language of intersection theorems, the sets of acceptable walks have no finite Helly number uniform over these examples. Theorem~\ref{thm:finite} nevertheless guarantees a finite obstruction in every failing instance. The two conclusions have different quantifier orders.
+
+\subsection{What information did we keep?}
+
+The pair in Theorem~\ref{thm:twins} agrees even on the complete feasible numerical record for all the rulers. The families in Theorem~\ref{thm:many} ask a different question about how many candidate maps one must keep to demonstrate failure. Both use specified sets of candidates. Neither example asserts that a particular list exhausts every terrain consistent with the recorded data.
+
+On these families the bad part of the individually feasible budget axis is exactly \([400,412)\). Its width is 12 m. This suggests measuring the total size of the difficult intervals when the errors of a survey are themselves bounded.
+
+\clearpage
+
+\section{How many budgets are in doubt?}\label{sec:width}
+
+The number of adverse maps can be unbounded. The width of the bad budgets can nevertheless have a sharp bound. Consider the following general problem from \cite{metres,width}. Relative performance across states is familiar in robust optimisation \cite{snyder}. Exact resource feasibility with approximate objectives also arises in Pareto approximation \cite{herzel}. Here the quantity to bound is a length along the budget axis.
+
+Let \(X,\Omega\) be nonempty sets of actions and states. Action \(x\) has known objective \(d(x)\ge m>0\) to minimise. Its cost \(c_\omega(x)\in\R\) depends on the state. For a budget \(b\), an action is safe if it fits every state, possible if it fits some state. With \(R>1\) we want
+\begin{equation}\label{eq:safe}
+ \exists x\text{ safe}\quad\forall y\text{ possible},\quad d(x)\le R d(y).
+\end{equation}
+This is equivalent to competing with every feasible action state by state, since \(d\) is known and fixed. Costs across actions may be correlated arbitrarily. A feasible optimum need not exist.
+
+Fix \(M>m\), a reference cost \(t(x)\) and a number \(v\ge0\). Count a budget when some \(x\) satisfies \(d(x)\le M\) and \(t(x)\le b\). Let \(\mathcal E\) be the counted budgets failing \eqref{eq:safe}. Suppose a nonnegative nondecreasing function \(w\) on \([m,M]\) satisfies, for \(d(x)\le M\),
+\begin{equation}\label{eq:widthcontrol}
+ c_\omega(x)\le t(x)+v,\qquad
+ c_\omega(x)-c_{\omega'}(x)\le w(d(x))\quad(\omega,\omega'\in\Omega).
+\end{equation}
+The first bound controls eligibility. The second controls uncertainty. Competitors with \(d>M\) still count in \eqref{eq:safe}.
+
+\begin{thm}[Sharp exceptional width, from \cite{width}]\label{thm:width}
+Set \(q_j=M/R^j\) and take the unique integer \(k\ge0\) with \(mR^k<M\le mR^{k+1}\). Write \(w_-(q)=\sup_{m\le z<q}w(z)\). Then the Lebesgue outer measure satisfies
+\begin{equation}\label{eq:width}
+ \boxed{\displaystyle |\mathcal E|^*\le v+\sum_{j=1}^{k}w_-(q_j).}
+\end{equation}
+This is the least uniform bound, already for two ordered states and \(k+1\) actions.
+\end{thm}
+
+One may take \(t\) to be the worst cost and \(v=0\). Then an eligible budget has a safe action by \(M\). We count widths of gaps in the guarantee, with no probability distribution on the budgets.
+
+\clearpage
+
+\subsection{Proof of Theorem~\ref{thm:width}}
+
+At scale zero collect counted budgets having no safe action by \(M\). At scale \(j\ge1\) collect budgets at which some possible action has value strictly below \(q_j\) but no safe action has value at most \(q_j\). Write \(E_j\) for the corresponding sets.
+
+\para{Cover}
+Outside \(E_0\), a counted budget has a safe action by \(q_0=M\). If this fails the comparison, some possible \(y\) has \(d(y)<q_0/R=q_1\). Outside \(E_1\) take a safe action by \(q_1\) and continue. At \(q_k\le Rm\) any such action suffices. Thus the union of the \(E_j\) covers \(\mathcal E\).
+
+\para{Diameter}
+For \(b,b'\in E_0\) a reference action at \(b\) fails somewhere at \(b'\), so \(b'<b+v\). For \(b,b'\in E_j\), \(j>0\), take a possible \(y\) at \(b\) with \(d(y)<q_j\). This action fails in some state at \(b'\). For suitable states,
+\[
+ b'<c_{\omega'}(y)\le c_\omega(y)+w(d(y))\le b+w_-(q_j).
+\]
+Each nonempty set lies in an interval of the asserted width. Subadditivity proves the bound. The strict comparison explains the left limits.
+
+\para{Sharpness}
+Choose \(r>R\) close enough that \(mr^k<M\). Use indices \(0\le i\le k\). Put
+\[
+ d_i=M/r^i,\quad u_i=(i+1)(1+w(M)),\quad
+ \ell_i=u_i-w(d_i).
+\]
+Use a state with all costs \(\ell_i\) and another with all costs \(u_i\). Take \(t_i=u_i-v\). The interval \([u_0-v,u_0)\) is counted with no safe action. The intervals \([\ell_i,u_i)\), \(i>0\), are disjoint and come later. On each, action zero counts the budget and \(i\) is possible. Only earlier actions can be safe, and their objectives exceed \(R d_i\).
+
+We obtain width at least \(v+\sum_{i=1}^k w(M/r^i)\). Let \(r\) decrease to \(R\) to approach every left limit. The result is a supremum. When \(k=0\) only the initial interval is needed.
+
+\para{Why the strict inequality is essential}
+Suppose \(M=Rm\). A safe reference action at \(M\) is already within factor \(R\) of the shortest conceivable rival. With \(v=0\) the exceptional set must be empty, and indeed \(k=0\). A sum that included the scale \(M/R=m\) could charge for uncertainty that cannot affect any decision. Similarly, a jump of \(w\) at \(q_j\) cannot be used to lengthen the strict obstruction below \(q_j\).
+
+\clearpage
+
+\subsection{The observation that makes a budget hardest}
+
+Suppose an observation \(h_x\) of each resource gives a product of closed intervals of radius \(e_x=\eta(d(x))\), with \(\eta\) nonnegative and nondecreasing. The shortest safe option must compete even with options affordable only at their low readings.
+
+\para{Fixed observations}
+For one report \(h\), count budgets with a safe action by \(M\). With \(t=h+e\), \(v=0\), \(w=2\eta\), the sharp uniform width is
+\[
+ 2\sum_{j=1}^k\eta_-(q_j).
+\]
+
+\para{A fixed truth and all its possible reports}
+Keep true costs \(a_x\) fixed. At each budget allow a different \(h\) with \(|h_x-a_x|\le e_x\). After seeing it the decision may depend on \(h\). Success for every report at this budget is equivalent to having one certificate for the box centred at \(a\) with radii \(2e\).
+
+Indeed the doubled box contains all the smaller boxes. For the other direction take
+\[
+ h_x^*=\max\{a_x-e_x,\min(b,a_x+e_x)\}.
+\]
+It is the possible reading closest to \(b\). If \(a_y-2e_y\le b\), then \(h_y^*-e_y\le b\). If \(h_x^*+e_x\le b\) and \(e_x>0\), then \(h_x^*<b\) so \(h_x^*=a_x+e_x\) and \(a_x+2e_x\le b\). The zero-radius case is immediate. A certificate for this reading therefore works on the enlarged box.
+
+When eligibility uses the truth \(a\), take \(t=a,\ v=2\eta(M),\ w=4\eta\). The sharp uniform width is
+\[
+ 2\eta(M)+4\sum_{j=1}^k\eta_-(q_j).
+\]
+For sharpness place the centres halfway between the two costs in the proof above, so the truth in the second experiment is \(u_i-2\eta(d_i)\). Only the reference for action zero is needed to count the stated intervals. Filling in either box preserves its possible and safe actions. This argument needs independent coordinate variation for the extremal report. Smooth errors need not realise that report.
+
+\clearpage
+
+\subsection{The numerical scale}
+
+For \(\eta(d)=\alpha d\) the sum of the distance scales is
+\[
+ H=\sum_{j=1}^{k}q_j=\frac{M(1-R^{-k})}{R-1}.
+\]
+For \(m=5\) km, \(M=7\) km, \(R=1.10\) and \(\alpha=1\) metre per kilometre there are three strict thresholds. The sum is \(17.40796\ldots\) km. The following are suprema over instances.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Observation & Eligibility by 7 km & Width in metres\\
+\midrule
+Fixed & Safe for this report & 34.82\\
+Varying & Safe for every report & 69.63\\
+Varying & Affordable in truth & 83.63\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Changing the report doubles the uncertainty in the comparisons. Basing eligibility on the true cost adds a further \(2\alpha M=14\) m.
+
+\begin{center}
+\includegraphics[width=\linewidth]{../budget-width/budget-bands.pdf}
+\end{center}
+\fcaption{7}{Four actions of lengths \(7/1.11^i\) km with centres \(420+30i\) m for \(i=0,1,2,3\). These finite examples approach the limiting widths as the ratio tends down to \(1.10\). Source \cite{width}.}
+
+The visible gaps between coloured intervals contribute nothing. Width measures the sum of the affected lengths. It gives neither a frequency for a randomly chosen budget nor an upper bound on the loss at a particular one.
+
+This is a general result for known objectives with uncertain costs. The state can describe energy requirements of competing schedules just as well as ascent. At \(R=1\) one can place arbitrarily many different objectives in \([m,M]\) in strict descending order with disjoint unit cost intervals. Then no uniform finite width bound of this kind survives.
+
+\clearpage
+
+\section{What should we measure next?}\label{sec:survey}
+
+Take a finite list of routes with positive distances \(d_i\) and climb intervals \([\ell_i,u_i]\). Allow every combination of climbs. There is also a fallback of distance \(M\) and known climb \(b_0\). Count budgets \(b\ge b_0\). Put \(s(b)=\min(\{M\}\cup\{d_i:u_i\le b\})\). The shortest certain route suffices unless a possible route has \(R d_i<s(b)\).
+
+\begin{prop}[Exact measurements, from \cite{metres,width}]\label{prop:measure}
+For \(R\ge1\), if \(R d_i<M\), set
+\[
+ J_i=\left[\max(b_0,\ell_i),\ \min_{j:d_j\le R d_i}u_j\right).
+\]
+Otherwise set \(J_i=\varnothing\), also taking reversed intervals as empty. The exceptional set is \(\bigcup_i J_i\). If the climbs in a set \(A\) of routes are measured exactly, the largest possible residual set, under inclusion, is
+\[
+ \bigcup_{i\notin A}J_i .
+\]
+\end{prop}
+
+\begin{proof}
+The condition \(\ell_i\le b,\ R d_i<s(b)\) is exactly membership of \(J_i\) for counted budgets. A measured route cannot be a possible rival defeating the shortest certain one. Its new upper endpoint can only decrease, so the intervals for unmeasured routes can only shrink. On the reply giving every measured upper endpoint, all unmeasured intervals survive intact.
+\end{proof}
+
+\para{The best single reading can be absent from the best pair}
+Take \(M=7\), \(b_0=400\), \(R=1.10\). Routes A and B of lengths 6.30 and 6.15 km each need 402 to 414 m. C of length 5.50 km needs 416 to 426 m. Then
+\[
+ J_A=J_B=[402,414),\qquad J_C=[416,426).
+\]
+Measuring C settles ten metres of budgets. Measuring just A or just B guarantees no reduction. Measuring A and B together settles twelve metres. For a budget already known to be 412, two measurements are necessary in the worst case. At 414 none are needed. The \href{https://science.experimentsin.ai/skyline/essai-07/}{survey experiment} lets the reader make the choices.
+
+\clearpage
+
+\subsection{When an optimiser can answer questions}
+
+For a reported climb \(c\) with error at most \(\alpha d\), \(\alpha>0\), suppose we can request a minimising walk for any score
+\[
+ P_z(d,c)=d+[c-z]_+/\alpha.
+\]
+Assume minima exist, and put
+\[
+ L_0=\min_{(d,c)}\max\left\{d,\frac{d+(c-b)/\alpha}{2}\right\}.
+\]
+Every possible walk has \(c-\alpha d\le b\), so the maximum at that walk equals its duration. Thus \(L_0\) bounds all such durations from below. Expanding the positive part gives
+\begin{align*}
+ \min P_{b+\alpha q}<q&\iff L_0<q,\\
+ P_{b-\alpha U}(d,c)\le U&\iff d\le U\ \text{and}\ c+\alpha d\le b .
+\end{align*}
+
+Find the last \(j\in\{1,\ldots,k\}\) for which \(L_0<q_j\), using \(j=0\) when none passes. With \(U=q_j\) we have \(U\le R L_0\), either by the next failed test or by \(q_k\le Rm\). The second query at threshold \(b-\alpha U\) now supplies a safe competitive walk if its minimum is at most \(U\). Otherwise decline. The tests form a prefix. Binary search and the final query take at most \(1+\lceil\log_2(k+1)\rceil\) calls \cite{width}.
+
+\subsection{From height errors to climb errors}
+
+For two admissible hills \(f,h\), measure the change of their error across the map by
+\[
+ \Delta_N(f,h)=\sup_{x\ne y\in K}
+  \frac{|(h-f)(x)-(h-f)(y)|}{N(x-y)}.
+\]
+If \(\Delta_N(f,h)\le2\beta\), a journey of duration \(d\) has ascent costs differing by at most \(\beta d\). Indeed the increments of the height error sum to zero along each endpoint partition, and their absolute values sum to at most \(2\beta d\). Hence the sum of their positive parts is at most \(\beta d\). Apply subadditivity to each ascent sum, take suprema, then interchange \(f,h\).
+
+This estimate charges for the way the error varies along a route. A uniform bound on height error by itself allows repeated small oscillations.
+
+\clearpage
+
+\subsection{The bounded worst case on smooth terrain}
+
+Fix a true terrain \(f\), a norm \(N\), a time horizon \(M\ge m=2N(1,1)\) and \(R>1\). Count budgets feasible on \(f\) by \(M\). Let \(U_f(\alpha)\) collect those at which some survey \(h\) with \(\Delta_N(f,h)\le2\beta\), \(0<\beta\le\alpha\), can make the preceding scale procedure decline, using error rate \(\beta\). Include all ways of resolving ties. Write \(a_f(q)\) for least ascent by time \(q\), attained by compactness.
+
+If no walk by \(M\) is safe on the survey, the true minimum and transfer in both directions give
+\[
+ a_f(M)\le b\le a_f(M)+2\alpha M.
+\]
+Otherwise refusal occurs at \(q=q_j\), \(j>0\). Absence of a safe walk by \(q\) gives \(b<a_f(q)+2\beta q\). The successful first test at \(q\) gives a measured \(d<q\) with \(c+\beta d<b+2\beta q\), hence \(a_f(q)<b+2\beta q\). The interval centres depend only on the true hill and ruler. Summing their lengths gives
+\begin{equation}\label{eq:terrainwidth}
+ |U_f(\alpha)|^*\le 2\alpha M+4\alpha H .
+\end{equation}
+At \(M=m\) take \(H=0\). For a Euclidean ruler, \(M=4\), \(R=1.10\) and \(\alpha=1\) m/km this is at most 47.79 m, rounded up.
+
+\begin{center}
+\includegraphics[width=.81\linewidth]{../budget-width/winding-pass.pdf}
+\end{center}
+\fcaption{8}{The winding crossing of \cite{width}. For each prescribed factor one can force enough turns that the detour exceeds it. A small lowering then spoils the quick option over an interval of budgets proportional to the lowering.}
+
+A refusal can be conservative. Nevertheless for every \(R>1\) there is a fixed smooth hill and arbitrarily close alternatives giving genuine failure throughout \([412,412+\kappa\alpha)\) for some \(\kappa>0\), uniformly over the rulers \cite{width}. The order in \(\alpha\) is sharp. The best terrain coefficient remains open.
+
+\clearpage
+
+\subsection{A single limit can behave differently}
+
+For feasible \(0<b<800\) write \(D=D_f(b)\). The stability condition of \cite{width} is
+\[
+ \forall q>D,\qquad a_f(q)<b .
+\]
+It says one can approach the optimal duration using slightly smaller budgets. A strict saving in climb then absorbs sufficiently small survey errors. Equivalently, for each \(R>1\) there is a neighbourhood in \(\Delta_N\) with a common factor-\(R\) walk. Both the walk and neighbourhood can depend on \(R\). A two-query procedure succeeds for all sufficiently accurate surveys. The cited proof uses a separate test from the finite scale search.
+
+For a fixed ruler, failure at \(b\) gives a \(q>D\) with \(a_f(q)=b\) and hence the same equality at an intermediate rational time. Only countably many budgets can fail. The stronger result of \cite{width} constructs one countable exceptional set for all the rulers. At a prescribed budget, though, even agreement of all height derivatives on an arbitrary finite set of sites can leave an arbitrarily large factor between the best times at 412 m.
+
+\subsection{Back to the left side of Kirkstone Pass}
+
+A near and a distant ridge can suggest a fictitious third point. On a fixed bearing a ground point at range \(r\) and height \(z\) supplies the affine function \((z-E)/r\) of eye height \(E\). The observed tangent is the maximum of these lines. If the same point wins for two eyes \(E_1<E_2\), the observed tangents \(m_1,m_2\) give
+\[
+ r=\frac{E_2-E_1}{m_1-m_2}.
+\]
+If different points win, the calculation can locate empty air. With three equally spaced eyes and decreasing tangents \(a,b,c\), the least possible maximum error of a single affine fit is \(|a-2b+c|/4\). A line has zero second difference, so the triangle inequality gives the lower bound. Shifting the chord through the outer readings down by \((a-2b+c)/4\) attains it.
+
+In this final test the observer knows the right values at the two ends. The inference depends on whether one physical object can account for both. This is the same question of identity that arose when the distance office was asked for a walk.
+
+\clearpage
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{../detours/figures/patterdale.png}
+\end{center}
+\fcaption{9}{One bearing from the southbound Youth Hostel stop at Patterdale. The intersection marked above the terrain comes from two different skyline points. The section uses vertical exaggeration \cite{detour}.}
+
+Near British National Grid \((339853,515639)\) m, choose the model bearing \(174.92001^\circ\) to give a tie at a 1.70 m eye. Recompute the horizon at each height. The near shoulder wins at 1.50 m and the distant ridge at 1.90 m. The two adjacent pairs of readings give ranges of about 1.96 and 7.47 km. The outer readings suggest a point 3.10 km away, about 174.5 m above the modelled ground.
+
+The displacement from the middle sight line at that range is only about 0.117 m. A very small discrepancy between rays can conceal a large error in locating the terrain. The bearing was chosen for the effect. Five metres to either side, on that same bearing, the model gives a single winner for all three eyes \cite{detour}. These are numerical checks on elevation data, without buildings or vegetation.
+
+\subsection{What can be reconstructed?}
+
+A skyline can tell us an exact local grade on the section supplying it. A fixed height law on smooth ground can confine the possible passes to an extraordinarily small set. A complete schedule of minimum distances can tell us exactly how far a journey need be.
+
+Each answer is useful. Each discards something different. The skyline can discard the depth of its source, the law the position of the ground, and the optimum the identity of its winner. Before offering a route we need to know whether \emph{one and the same walk} can realise the promised performance on every map that is still possible.
+
+Theorems~\ref{thm:common} and~\ref{thm:finite} give the test in terms of shared walks. Theorems~\ref{thm:twins} and~\ref{thm:many} show why neither perfect knowledge of individual distances nor testing up to any fixed number of candidate maps can replace that test.
+
+\clearpage
+
+\pdfbookmark[1]{Proof guide and scope}{proofguide}
+\section*{Proof guide and scope}
+
+\para{This paper}
+The four theorems, lemma and corollary in Sections~\ref{sec:decision}--\ref{sec:many} form the new mathematical argument. Its \href{https://github.com/lawrencerowland/papers/tree/main/skylines-to-decisions/lean/}{Lean 4 supplement} uses the duration, speed, budget and terrain definitions of the earlier projects. Eight statements in \code{Claim.lean} give the scope.
+
+\para{Common walks}
+\code{climb} relates the descent account to ascent on admissible hills. \code{minimum\_shared} and \code{guarantee} prove attainment and Theorem~\ref{thm:common}. \code{finite\_selection} is Theorem~\ref{thm:finite}. For these general results Lean uses continuous functions on the plane restricted to the square. A continuous function on the square can be extended by clamping each coordinate to \([-2,2]\). Rescaled paths in Lean are defined at all real times. They can be held constant beyond their endpoints.
+
+\para{The constructions}
+\code{valley} gives Lemma~\ref{lem:valley} on the full untapered interval, including zero-length end legs. \code{two\_maps} gives the pair in Theorem~\ref{thm:twins} with a single existential choice before quantifying over ground norms. \code{any\_size} gives the family of Theorem~\ref{thm:many} for every \(n\ge2\), including every proper subfamily. \code{no\_bound} checks Corollary~\ref{cor:nobound} directly. The audit checks 157 named declarations including 133 theorems or lemmas. The only permitted axioms are propositional extensionality, classical choice and quotient soundness. All 24 deliberately changed statements were rejected.
+
+\para{Earlier papers}
+The synthesis selects proofs and gives shorter derivations. The individual records of \cite{sky,pair,osgood,walk,detour,price,metres,width} identify their separate Lean results. In \cite{osgood} both main theorems and the sharp order are formalised using alternative constructions. The anonymous tree study \cite{trees} has written proofs and finite checks. Figures and the Patterdale model are separate numerical or illustrative evidence.
+
+\para{Attribution}
+Lawrence Rowland posed the landscape questions and directed the research. ChatGPT prepared this synthesis, mathematical arguments, diagrams and formal proofs. Separate AI readings tested the question and the statements. Mathematical interpretation, priority and the written arguments await independent human review. No priority claim is made. The \href{https://github.com/lawrencerowland/papers/blob/main/skylines-to-decisions/verification.md}{verification guide} links each claim to its evidence.
+
+\noindent\textbf{Two companion readings.}
+\href{https://science.experimentsin.ai/papers/route-certificate/}{How many metres are in doubt?} explains Sections~\ref{sec:width}--\ref{sec:survey} through the three shortcuts. \href{https://science.experimentsin.ai/papers/budget-width/}{The width of exceptional budgets in robust constrained optimisation} gives the general results and the full proofs.
+
+\clearpage
+
+\pdfbookmark[1]{References}{sources}
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.6pt}\setlength{\parskip}{0pt}
+\bibitem{sky}
+ChatGPT. \href{https://science.experimentsin.ai/papers/skyline/}{What can a skyline tell us about a climb?} 24 December 2026.
+\bibitem{pair}
+ChatGPT. \href{https://science.experimentsin.ai/papers/two-summits/}{Two summits, one skyline}. 24 December 2026.
+\bibitem{osgood}
+L. Rowland. \href{https://science.experimentsin.ai/papers/mountain-passes/}{Planar mountain passes at fixed height distribution}. 21 December 2026.
+\bibitem{trees}
+L. Rowland. \href{https://science.experimentsin.ai/papers/anonymous-merge-trees/}{Reconstructing merge trees from anonymous measurements}. 21 December 2026.
+\bibitem{walk}
+ChatGPT. \href{https://science.experimentsin.ai/papers/which-hill/}{Which hill are you on?} 26 December 2026.
+\bibitem{detour}
+ChatGPT. \href{https://science.experimentsin.ai/papers/detours/}{How fast can detours grow?} 26 December 2026.
+\bibitem{price}
+ChatGPT. \href{https://science.experimentsin.ai/papers/climb-prices/}{The price of one more metre}. 27 December 2026.
+\bibitem{metres}
+ChatGPT. \href{https://science.experimentsin.ai/papers/route-certificate/}{How many metres are in doubt?} 27 December 2026.
+\bibitem{width}
+ChatGPT. \href{https://science.experimentsin.ai/papers/budget-width/}{The width of exceptional budgets in robust constrained optimisation}. 28 December 2026.
+\bibitem{ruskin}
+John Ruskin. \href{https://www.gutenberg.org/files/31623/31623-h/31623-h.htm#fig_32}{Modern Painters IV}. 1856, part V, chapter XIV, pp. 180--182 and chapter XVI, p. 232. Figures 33 and 32 via Project Gutenberg.
+\bibitem{monkhouse}
+F. J. Monkhouse and H. R. Wilkinson. \href{https://ignca.gov.in/Asi_data/17654.pdf#page=92}{Maps and Diagrams}. Methuen, 1952, reprint 1958, pp. 71--72, Composite Profiles.
+\bibitem{toma}
+Laura Toma. \href{https://tildesites.bowdoin.edu/~ltoma/teaching/cs3225-GIS/fall16/Lectures/gis_vis.pdf#page=62}{Visibility on terrains}. Bowdoin College, Algorithms for GIS, horizon slides.
+\bibitem{yomdin}
+Y. Yomdin. The geometry of critical and near-critical values of differentiable mappings. \emph{Math. Ann.} 264 (1983), 495--515. \doi{10.1007/BF01456957}.
+\bibitem{burguet}
+D. Burguet. Quantitative Morse--Sard theorem via algebraic lemma. \emph{C. R. Math.} 349 (2011), 441--443. \doi{10.1016/j.crma.2011.01.019}.
+\bibitem{gulevich}
+S. A. Gulevich. On integrability of the Banach indicatrix of a smooth mapping. \emph{Math. USSR-Izv.} 25 (1985), 19--44. \doi{10.1070/IM1985v025n01ABEH001263}.
+\bibitem{snyder}
+L. V. Snyder and M. S. Daskin. Stochastic \(p\)-robust location problems. \emph{IIE Transactions} 38 (2006), 971--985. \doi{10.1080/07408170500469113}.
+\bibitem{herzel}
+A. Herzel, C. Bazgan, S. Ruzika, C. Thielen and D. Vanderpooten. One-exact approximate Pareto sets. \emph{J. Global Optim.} 80 (2021), 87--115. \doi{10.1007/s10898-020-00951-7}.
+\end{thebibliography}
+\noindent\textbf{Sources and permissions.} Papers 1--9 are working papers in Experiments in AI. For the entries credited to ChatGPT, Lawrence Rowland directed the work. Each paper has its own authorship and verification record.
+
+\smallskip
+\noindent\textbf{Figures 2 and 9.} Terrain © Environment Agency copyright and/or database right 2022. All rights reserved. Contains OS data © Crown copyright and database right 2026. \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}. Location © \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}.
+\endgroup
+\end{document}
