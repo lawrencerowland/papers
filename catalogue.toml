@@ -1,0 +1,55 @@
+# Keep this shortlist independent of the order or age of the papers.
+[start]
+skylines-to-decisions = "Follow the landscape series from a photograph to a choice of route."
+last-intersection = "Compare a four-page argument with the statement checked in Lean."
+banach-bases = "Trace three successive choices of basis through the Isabelle/ZF proof."
+river-highs = "Recount the bulletins, starting with [eight gauge sections in one bulletin](river-highs/verification.md#what-exactly-have-we-established)."
+
+# Reading order within each programme. A folder and a sentence usually suffice.
+# Use an inline table for a reader-facing title or a particular proof, dataset or check.
+["Geometry, inverse problems and optimisation"]
+skylines-to-decisions = "Two hills agree on the best distance at every climb limit. At 400 m of ascent, can one walk serve both maps?"
+skyline = { summary = "A hollow can deepen without changing the skyline or the grade along any parallel section.", evidence = "[Lean 4](skyline/lean/) · [Patterdale](skyline/patterdale.py)" }
+two-summits = "The same summits, outline and areas above every height can hide minimum descents of 90 m and 440 m."
+mountain-passes = { summary = "Can a pass rise while the area above every height stays fixed? It depends on how fast the gradient can change.", evidence = "[Lean 4](mountain-passes/lean/) · [Saddle](mountain-passes/verify.py) · [Transport](mountain-passes/transport.py)" }
+anonymous-merge-trees = { summary = "Which islands joined? In a four-peak example, two switches together change the tree even though either alone leaves it intact.", evidence = "[Four peaks](anonymous-merge-trees/checks/crossings.py) · [Checks](anonymous-merge-trees/verify.py)" }
+which-hill = "At the exact pass height, a continuous crossing can exist even when every crossing has infinite length. [Try the six hills](https://science.experimentsin.ai/skyline/essai-05/)."
+detours = "Two hills offer identical crossings at every water level. Counting every dip can make detour lengths differ by any factor. [Field notebook](https://science.experimentsin.ai/skyline/essai-06/)"
+climb-prices = { summary = "Two hills agree on every winning walk at every positive climb price. With 412 m to spend, distances can differ by any factor.", evidence = "[Lean 4](climb-prices/lean/) · [Detailed proofs](climb-prices/Proof.md)" }
+route-certificate = "The best single measurement can be absent from the best pair. [Try the survey](https://science.experimentsin.ai/skyline/essai-07/) · [Formal companion](budget-width/)"
+budget-width = "How wide is the set of budgets for which no choice is safe and competitive in every state? [Illustrated example](route-certificate/)"
+
+["Dynamical systems and combinatorics"]
+last-intersection = "Which days allow a fresh start? The paper proposes an affirmative answer to Glasscock and Le’s Question 7.6."
+thick-times = "For each proposed countable list of calendars, a return test defeats it. Proposed negative answer to Glasscock and Le’s Question 7.3. [Deadlines supplement](thick-times/lean/deadlines/)"
+every-start-but-zero = "A diary works after every positive shift and fails at zero. Proposed negative answer to Glasscock and Le’s Question 6.5."
+sparse-deletion = "Which finite sums survive sparse deletion? Proposed positive answers to Glasscock and Le’s Questions 7.5 and 6.7 rely on written analytic arguments."
+who-chooses-the-intervals = "The odd-weight Thue–Morse example works inside every prescribed thick set. Proposed negative answer to Blahodatna, Detmold, Glasscock and Le’s Question 6.3."
+six-colours = { summary = "Two actions give one walker the same random walk. Only one is extensively amenable. [Companion note](https://humanities.experimentsin.ai/papers/conversation-custody/)", evidence = "[Isabelle/HOL](six-colours/isabelle/)" }
+matching-binary-records = { summary = "A jeweller can pass any finite list of tests announced in advance. What does it cost to commit to the match first?", evidence = "[Isabelle/HOL](matching-binary-records/isabelle/)" }
+one-printing = "How can a printer preserve every short pattern count yet change what a group can read from any starting point?"
+different-stone = "Two trays give identical frequencies for every yes-or-no colour test when the same question is asked at both positions."
+"different-stone/six-lamps" = { summary = "Two fitted displays distinguish installations that agree on any three lamps. They draw on four sources. Supplement to [A different stone](different-stone/).", evidence = "[Lean 4](different-stone/lean/) · [Certificates](different-stone/lean/lamps/)" }
+
+["Foundations of mathematics"]
+banach-bases = { summary = "Does a Hamel basis for each infinite-dimensional real Banach space imply full choice, even without an order on the bases?", evidence = "[Isabelle/ZF](banach-bases/isabelle/)" }
+subgroup-rounding = { summary = "If every subgroup of a free abelian group has a basis, can rounding down recover the axiom of choice?", evidence = "[Isabelle/ZF](subgroup-rounding/isabelle/)" }
+two-kinds-of-positivity = { summary = "Can uniform boundedness hold even when a sequence of pairs has no choice function? The model needs independent scrutiny.", evidence = "[Isabelle/HOL and ZF](two-kinds-of-positivity/isabelle/) · [Supporting proofs](two-kinds-of-positivity/forcing.md)" }
+choice-iteration = { summary = "When does choosing replies in two-step forcing require countable choice? See also [Two kinds of positivity](two-kinds-of-positivity/).", evidence = "[Isabelle/ZF](choice-iteration/isabelle/)" }
+two-steps = { summary = "Under dependent choice, can a countable family reach every test through an intermediary but fail to reach it directly?", evidence = "[Isabelle/HOL and ZF](two-steps/isabelle/) (conditional)" }
+two-failures = { summary = "Can the same requests admit a filter on an order and none on a dense suborder? The reverse example uses atoms.", evidence = "[Isabelle/ZF](two-failures/isabelle/) (conditional)" }
+
+["Formal philosophy"]
+finite-support = { title = "Can every finite test pass while the conclusion fails?", summary = "In a finite-prefix model, one individual can meet every finite selection of positive properties without ever meeting them all.", evidence = "[Lean proof](finite-support/lean/Binary.lean)" }
+whose-necessity = { summary = "Under Scott’s clause, a profile can recur in every accessible world even when its original bearer is absent.", evidence = "[Lean](lean/whose-necessity/) · [Tables](whose-necessity/check_tables.py)" }
+who-is-speaking = { summary = "Two claims can always agree on whether someone can say them truthfully and still have no possible speaker in common.", evidence = "[Lean](lean/who-is-speaking/) · [Finite checks](who-is-speaking/finite_checks.py)" }
+
+["Project management and economics"]
+empire-state-forecast = { summary = "The 9.54% comparison uses a later building cost. Restoring the 1929 estimate gives 7.90% with charges fixed.", evidence = "[Forecast](empire-state-forecast/forecast.py)" }
+empire-state-paced-work = { summary = "Two reconstructions fit the same twelve bars. After a delay, one keeps the finish in 24 of 48 trials, the other in just two.", evidence = "[Schedules](empire-state-paced-work/sequences.py)" }
+cost-of-stability = { title = "Why subsidise a project that already saves money?", summary = "Four hypothetical councils save £1 million together, yet need a £2 million subsidy to make even the best fixed split stable.", evidence = "[Calculation](cost-of-stability/verify.py)" }
+
+["Empirical science and historical scholarship"]
+river-highs = { summary = "In 401 bulletins, 463 gauge sections gave a 24-hour high below a reading already published for the same gauge in that period.", evidence = "[Gauge comparisons](river-highs/sections.csv) · [Recount](river-highs/verify.py)" }
+westminster-chimes = { summary = "On 190 usable broadcasts out of 448, the pitch of the Westminster chimes estimated London’s six-hour mean temperature with 0.65°C mean absolute error.", evidence = "[Broadcasts](westminster-chimes/broadcasts.csv) · [Calculation](westminster-chimes/verify.py)" }
+henslowe-1598 = { title = "Does Henslowe’s account add up?", summary = "The entries through the velvet cloaks total £152 14s. An earlier loan makes the amount of new cash uncertain.", evidence = "[Ledger](henslowe-1598/henslowe-1598.csv) · [Calculation](henslowe-1598/reckoning.js)" }
