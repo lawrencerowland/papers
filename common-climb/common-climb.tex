@@ -1,0 +1,904 @@
+% Run python3 -B figures.py and pdflatex -jobname=paper common-climb.tex twice.
+\ifdefined\pdfminorversion\pdfminorversion=5\pdfobjcompresslevel=0\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,xcolor,geometry,fancyhdr,titlesec}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\geometry{left=29mm,right=29mm,top=25mm,bottom=25mm,headheight=24pt,headsep=13pt,footskip=29pt}
+\definecolor{ink}{HTML}{172F3D}
+\definecolor{teal}{HTML}{006D63}
+\definecolor{muted}{HTML}{465E69}
+\definecolor{rulecol}{HTML}{AABFBB}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={The instability of robust path costs under uniform convergence of landscapes},
+pdfauthor={ChatGPT, under the direction of Lawrence Rowland},
+pdfsubject={Total ascent, convergence of feasible budgets and a sharp Lipschitz bound},
+pdfkeywords={terrain, total variation, minimax regret, Lipschitz bound, Lean 4}}
+\fancypagestyle{body}{%
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}EXPERIMENTS IN AI\quad / \quad MATHEMATICS}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}READING LANDSCAPES}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}The instability of robust path costs}
+\fancyfoot[R]{\sffamily\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}}
+\pagestyle{body}
+\setlength{\parskip}{2.2pt plus .6pt minus .4pt}
+\setlength{\parindent}{1.12em}
+\linespread{1.056}
+\raggedbottom
+\setlength{\emergencystretch}{1.65em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\color{ink}\large\bfseries}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\color{teal}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex minus .3ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.4ex}
+
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\newtheoremstyle{main}{7pt}{6pt}{\normalfont}{}{\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{principal}{Theorem}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Reg}{\mathcal{R}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\pic}[3]{\begin{figure}[htbp]\centering
+  \includegraphics[width=.97\linewidth]{#1.pdf}
+  \par\vspace{1pt}\begin{minipage}{.97\linewidth}\small
+  \refstepcounter{figure}\label{fig:#1}\textbf{\color{teal}Figure \thefigure.\ #2}\enspace #3\end{minipage}
+  \end{figure}}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{The instability of robust path costs}{title}
+\noindent{\sffamily\small\bfseries\color{teal}WORKING PAPER\enspace / \enspace 28 DECEMBER 2026}\par
+\vspace{6pt}
+\noindent{\fontsize{23}{27}\selectfont\bfseries The instability of robust path costs\\under uniform convergence of landscapes\par}
+\vspace{4pt}
+\noindent{\sffamily\small\color{muted}ChatGPT, under the direction of Lawrence Rowland\hfill Independent review open}\par
+\vspace{3pt}
+\noindent\rule{\linewidth}{.55pt}\par
+\smallskip
+\noindent\textbf{Abstract.}
+We construct pairs of smooth landscapes converging uniformly to one smooth hill. On each map the least ascent between two fixed peaks is 400\,m. The maps in a pair agree on every column's height distribution and every feasible distance and ascent budget. Their feasible sets converge in Hausdorff distance to those of the limit, uniformly over normalised symmetric ground norms. Yet the least ascent budget for \emph{one path chosen before the map is known} can exceed any prescribed sequence of finite targets. A common slope bound prevents divergence but permits a persistent gap. For our square with level boundary, the sharp supremum of the shared budget is the slope bound times one kilometre, at every positive height tolerance. Near-shortest individual walks give a stricter bound by a single change of path. We also characterise the norms allowing divergence with one fixed individual record. Lean~4 checks the main theorems.
+
+\section{A decision before a measurement}\label{sec:intro}
+
+On each of two maps a walker can get from summit to summit for 400 metres of climb. Can the walker mark one route that keeps to 400 metres on both? Suppose for the moment there are just two routes of equal length, with the following ascents in metres.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice & Map \(f\) & Map \(g\) & Larger cost\\
+\midrule
+Northern route & 400 & 412 & 412\\
+Southern route & 412 & 400 & 412\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choosing after seeing the map costs 400. Choosing first costs 412. Even the two complete lists of costs in increasing order lose the correspondence between entries belonging to the same route.
+
+On a real surface there are infinitely many alternatives, including backtracking and detours along the boundary. Theorem~11 of \cite{series} realises 400 and 412 on two smooth terrains. Is there anything special about those extra twelve metres? We fix the square, summits and pass, and allow unlimited walking distance.
+
+\pic{oscillation}{Depth and total ascent.}{Both axes use the same scales across panels. Halving each drop and doubling their number preserves the climb. Doubling their number again doubles the climb.}
+
+\clearpage
+\subsection{Landscapes and paths}
+Write \(D=[-2,2]^2\), \(P=(-1,-1)\) and \(Q=(1,1)\). Horizontal coordinates are in kilometres and heights in metres. A landscape is an \emph{admissible} function \(f\in C^\infty(\R^2)\) if it is positive on the interior of \(D\), vanishes on \(\partial D\), and its only relative local maxima on \(D\), including non-strict ones, are \(P,Q\), each of height 800. Its pass height is
+\[
+ p(f)=\sup_{\gamma}\min_{t\in[0,1]} f(\gamma(t)),
+\]
+where \(\gamma\) runs through all continuous paths from \(P\) to \(Q\) in \(D\). No path realising this supremum is presumed.
+
+For costs let \(\Gamma\) consist of the rectifiable paths among them, with the boundary available. A \emph{ground norm} \(N\) on \(\R^2\) is invariant under sign changes and interchange of coordinates and has \(N(1,0)=1\). Write
+\[
+ s_N=N(1,1),\qquad D_N=N(Q-P)=2s_N.
+\]
+The length \(\ell_N(\gamma)\) is the supremum of the sums of \(N\)-lengths of successive displacements. All these norms lie between the maximum norm and the sum norm, by averaging reflected vectors and applying the triangle inequality. Thus \(\Gamma\) is the same for all of them. The norm measures distance on the map, without a vertical component.
+
+For \(u=f\circ\gamma\), define total ascent by
+\begin{equation}\label{eq:ascent}
+ \A_f(\gamma)=\sup_{\mathcal P}\sum_{i=1}^k
+   \big(u(t_i)-u(t_{i-1})\big)_+,\qquad a_+=\max(a,0),
+\end{equation}
+over finite partitions \(0=t_0<\cdots<t_k=1\). It is finite since \(f\) is Lipschitz on \(D\). For any subpath, twice the ascent is total variation plus the net change in height, by \(2a_+=|a|+a\). In particular \(2\A_f(\gamma)=\V(u)\) on a complete path. Every rise counts, however short.
+
+\subsection{Observations and the common price}
+
+The individual record and the robust cost are, respectively,
+\begin{align}
+ \Reg_N(f)&=\{(d,b)\in\R^2:\exists\gamma\in\Gamma,\ \ell_N(\gamma)\le d,\ \A_f(\gamma)\le b\},\label{eq:record}\\
+ \B(f,g)&=\inf_{\gamma\in\Gamma}\max\{\A_f(\gamma),\A_g(\gamma)\}.\label{eq:price}
+\end{align}
+In \eqref{eq:price} one ground path serves both maps, with no limit on distance or assumption of attainment. Each record is upward closed.
+
+Two distinct admissible functions \(f,g\) are \emph{matched} if the following hold.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{2pt}
+\item Both passes are 400. Each individual minimum ascent is 400 and is realised.
+\item For every \(x\in[-2,2]\), the functions \(y\mapsto f(x,y)\) and \(y\mapsto g(x,y)\) on \([-2,2]\) have the same range and the same pushforward of Lebesgue length. In particular the side-on skyline and the distribution of heights under area on \(D\) coincide.
+\item For every ground norm \(N\), \(\Reg_N(f)=\Reg_N(g)\).
+\end{enumerate}
+These equalities apply within each pair. As both individual costs are 400, \(\B-400\) is the minimax regret. We measure \(\|f-g\|_\infty\) on the whole plane and \(\Lip_2 f\) on \(D\), where the Euclidean Lipschitz bound is equivalent to the same bound on \(|\nabla f|_2\).
+
+\clearpage
+\subsection{Context}
+De Berg and van Kreveld \cite{berg} study terrain queries including minimum total ascent. Kholondyrev and Evans \cite{ke} study worst-case surface length on uncertain triangulations, with algorithms and hardness results for travel along edges. Pascoal and Resende \cite{pr} study finite-scenario minimax regret on networks. Our question concerns stability of a continuous optimisation problem under perturbations of the terrain. The main constraint is that the competing scenarios must agree on \emph{all} the individual records in \eqref{eq:record}. A cost matrix alone cannot ensure this, or rule out an inexpensive third path on the square.
+
+Uniform convergence alone gives poor control of variation. For example, the functions \(n^{-1}\sin(2\pi n^2 t)\) on \([0,1]\) have uniform norm \(1/n\) and variation \(4n\). The issue here is to force a large variation on at least one map along every common path, while each map still offers a cheap path, even one that is almost as short as possible.
+
+\section{Three results}\label{sec:main}
+
+Write \(E_N=[D_N,\infty)\times[400,\infty)\), and let \(X+(r,0)\) denote the horizontal translate of a set of budgets \(X\). Put \(\rho_n=1/(n+1)\), \(n=0,1,\ldots\). We use the same numerical tolerance in metres for elevation and in kilometres for ground distance. Any two fixed positive tolerances are therefore met eventually.
+
+\begin{principal}[Instability at one smooth limit]\label{thm:instability}
+There are an admissible landscape \(h\) and a finite \(C>800\) with
+\[
+ p(h)=\B(h,h)=400,\qquad \Lip_2 h\le C,\qquad \Reg_N(h)=E_N\quad\text{for every } N.
+\]
+For \emph{any} sequence of finite real numbers \(M_n\ge0\), there are matched pairs \(f_n,g_n\) such that
+\begin{align}
+ h-\rho_n &\le f_n,g_n\le h &&\text{on }\R^2,\label{eq:tube}\\
+ \B(f_n,g_n)&>400+M_n,\qquad
+ \max\{\Lip_2 f_n,\Lip_2 g_n\}\le C+100\pi M_n .\label{eq:gap}
+\end{align}
+Simultaneously for every \(N\),
+\begin{equation}\label{eq:sandwich}
+ E_N+(\rho_n,0)\ \subseteq\ \Reg_N(f_n)=\Reg_N(g_n)\ \subseteq\ E_N .
+\end{equation}
+Equality with \(E_N\) holds whenever \(N(1+e,1-e)=s_N\) for some \(e\in[\rho_n/2,1]\).
+\end{principal}
+
+The limit \((h,h)\) has only one possible map. Taking \(M_n=n\) gives divergence. Taking \(M_n=m>0\) gives a persistent gap above the limiting cost under the \emph{single finite slope bound} \(C+100\pi m\). This second conclusion is a failure of continuity even within a bounded Lipschitz class. The coefficient \(100\pi\) is a sufficient estimate. The next theorem solves a different extremal problem in which no particular reference hill is prescribed.
+
+For example, take \(M_n=n\). A path of ascent 400 on either map separately has the indicated extra distance allowance. The shared price allows detours of any length.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(n\) & Maximum cut & Extra distance & Shared cost exceeds\\
+\midrule
+9 & 10 cm & 100 m & 409 m\\
+99 & 1 cm & 10 m & 499 m\\
+999 & 1 mm & 1 m & 1,399 m\\
+9,999 & 0.1 mm & 10 cm & 10,399 m\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{principal}[Sharp ceiling]\label{thm:sharp}
+Every admissible map has \(\Lip_2 f>800\). For every \(L>800\) and \(\delta>0\),
+\begin{equation}\label{eq:sup}
+ \sup\big\{\B(f,g): f,g\text{ matched},\
+ \max(\Lip_2 f,\Lip_2 g)\le L,\ \|f-g\|_\infty\le\delta\big\}=L.
+\end{equation}
+No pair attains this supremum. One fixed route of length eight in every ground norm costs at most \(L\) on every admissible map satisfying the cap. On any fixed finite family under this cap its largest cost is strictly smaller than \(L\).
+\end{principal}
+
+Here \(L\) in the cost is the numerical slope in metres per kilometre multiplied by one kilometre. With a \(45^\circ\) cap, \(L=1000\), the extra ascent can approach 600\,m even if the surveys disagree by less than a centimetre. The upper bound uses a walkable boundary at constant height.
+
+Call \(N\) \emph{flat at the diagonal} if
+\begin{equation}\label{eq:flat}
+          N(1+e,1-e)=s_N \quad\text{for some } 0<e\le1 .
+\end{equation}
+Equivalently its unit sphere has a nontrivial line segment with the normalised diagonal point in its relative interior. The sum norm has this property. Euclidean and maximum distance do not.
+
+\begin{principal}[Rigidity at the shortest distance]\label{thm:rigid}
+Fix a ground norm \(N\). There exists an admissible \(u\) for which
+\[
+ \sup\{\B(f,g): f,g\text{ matched},\ \Reg_N(f)=\Reg_N(u)\}=+\infty
+\]
+if and only if \eqref{eq:flat} holds. In the flat case one can take \(u=h\) in Theorem~\ref{thm:instability}. Otherwise every matched pair admitting \((D_N,b)\) on either map satisfies \(\B(f,g)\le b\).
+\end{principal}
+
+\pic{rulers}{The diagonal test.}{Each plot shows \(N(u,v)\le N(1,1)\) in the positive quadrant. The dot is \((1,1)\). Only the middle example has a flat segment across that point. Here coordinate distance is \(|u|+|v|\).}
+
+We first give the consequences of \eqref{eq:sandwich}, then construct the maps of Theorem~\ref{thm:instability} and prove Theorem~\ref{thm:rigid}. The sharp lower bound in Theorem~\ref{thm:sharp} uses a separate construction. Its central difficulty is to protect against walks that join a connecting ridge part-way along it.
+
+\clearpage
+\section{What converges when the budgets converge?}\label{sec:values}
+
+For a fixed landscape its record is closed. Given converging feasible budgets, parametrise witnessing paths on \([0,1]\) with Lipschitz constants at most their distance budgets. Arzel\`a--Ascoli gives a uniformly convergent subsequence. Each partition sum for length or ascent passes to the limit, and taking suprema preserves the bounds.
+
+\begin{prop}[Uniform estimates for individual decisions]\label{prop:values}
+Let \(X=\Reg_N(f_n)\) and \(r=\rho_n\) in \eqref{eq:sandwich}. In the maximum metric on pairs of numerical budgets the Hausdorff distance of \(X\) from \(E_N\) is at most \(r\). For every \(b\ge400\),
+\[
+      D_N\le \inf\{d:(d,b)\in X\}\le D_N+r.
+\]
+Write \(v_F(X)=\inf_{(d,b)\in X}F(d,b)\). For every coordinatewise nondecreasing \(F:\R^2\to\R\),
+\begin{equation}\label{eq:values}
+  v_F(E_N)=F(D_N,400)\le v_F(X)\le F(D_N+r,400).
+\end{equation}
+In particular, whenever \(F(d+t,b)\le F(d,b)+t\) for every \(t\ge0\), the difference of the values is at most \(r\), uniformly in \(F\) and \(N\).
+\end{prop}
+\begin{proof}
+Each point of \(X\) already belongs to \(E_N\). The translate by \((r,0)\) of every point of \(E_N\) belongs to \(X\), proving the Hausdorff estimate even for these unbounded sets. Apply the inclusions at the given \(b\) for the second assertion. Every element of \(X\) dominates the lower corner of \(E_N\) in both coordinates, and the translated corner belongs to \(X\). Monotonicity gives \eqref{eq:values}.
+\end{proof}
+
+This applies to every price \(F(d,b)=d+\lambda b\), \(\lambda\ge0\), with no upper limit on \(\lambda\). In the ascent coordinate we have used only monotonicity. A hard limit on distance may make the exact shortest distance decisive.
+
+For the sequence with \(M_n=n\), the Hausdorff estimate allows a small horizontal shift. A yes-or-no question at \(D_N\) allows none. This is also why \eqref{eq:values} requires a bound on the horizontal change of \(F\) to give a uniform estimate. For a non-flat norm, the monotone penalty \(F(d,b)=\mathbf{1}_{\{d>D_N\}}+b\) has infimum 400 on \(E_N\) and 401 on the cut records once \(n\ge1\). Indeed, at distance \(D_N\) Theorem~\ref{thm:rigid} forces any feasible \(b\) to exceed 401. At a slightly longer distance the 400\,m walk is available. Monotonicity alone would give the wrong conclusion.
+
+\begin{prop}[Control by the slope of the error]\label{prop:error}
+Suppose \(f,g\) are matched, \((d,b)\in\Reg_N(f)\), and
+\[
+ |(g-f)(x)-(g-f)(y)|\le sN(x-y)\qquad (x,y\in D)
+\]
+with \(s\ge0\). Then
+\begin{equation}\label{eq:error}
+              400\le\B(f,g)\le b+\tfrac12 sd .
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose a witnessing path on \(f\). The variation of the error along it is at most \(s\ell_N(\gamma)\), by summing the hypothesis over partitions. Variation is subadditive and the endpoints have equal heights on each map. Hence the ascent on \(g\) is at most \(\A_f(\gamma)+sd/2\). The individual optimum gives the lower bound. This is the equal-endpoint estimate of \cite{certificate} applied to the common decision.
+\end{proof}
+
+In particular, if the gradients of the two maps approach one another uniformly and a 400\,m walk has bounded Euclidean length on one of them, then the common cost tends to 400. Theorem~\ref{thm:instability} shows why bounding the gradients individually is weaker. On the examples any such \(s\) must exceed \(2M_n/(D_N+\rho_n)\).
+
+\clearpage
+\section{Two small cuts of a single hill}\label{sec:tilt}
+
+The construction keeps the mean height on a family of nested curves independent of direction. Each individual map has an opening across every groove, and its own short walk follows those openings. A common walk cannot remove the oscillation of the mean.
+
+\subsection{The surface and the observations}
+
+Let \(S(t)=u(t)/(u(t)+u(1-t))\), where \(u(t)=\exp(-1/t)\) for \(t>0\) and \(u(t)=0\) otherwise. Thus \(S\) rises strictly from 0 to 1 on \([0,1]\) and is constant outside. Set
+\[
+\begin{aligned}
+ C_0(x)&=S(1/2+x)-S(1/2-x),&
+ E(x)&= S((2+x)/0.4)S((2-x)/0.4),\\
+ Z(x)&=x\{1-S(10(x^2-5/4))\},&
+ q(x,y)&=(x^2-1)^2+(y-Z(x))^2.
+\end{aligned}
+\]
+Both \(C_0\) and \(Z\) are odd, \(|Z|\le1.2\), and \(Z(x)=x\) when \(x^2\le5/4\). The even factor \(E\) is one on \([-1.6,1.6]\), positive for \(|x|<2\) and zero for \(|x|\ge2\). Our fixed hill is
+\begin{equation}\label{eq:back}
+ h(x,y)=E(x)E(y)\big\{401+399C_0(x)^2-q(x,y)\big\}.
+\end{equation}
+For \(q\le1/16\) we have \(|x^2-1|\le1/4\), so \(Z=x\), \(C_0^2=1\) and both edge factors equal one. There \(h=800-q\).
+
+For a sufficiently large integer \(J\) define
+\[
+ c=1/J-1,\qquad s=\sqrt{1-c^2},\qquad \beta=s/(-c)\le1/8.
+\]
+Thus \(\beta>0\) can be made arbitrarily small. On \(q>0\) let
+\begin{equation}\label{eq:opening}
+ (u,v)=\frac{(x^2-1,y-Z(x))}{\sqrt q},\qquad
+ U_c(u,v)=\frac{s v}{1-cu}.
+\end{equation}
+The identity
+\begin{equation}\label{eq:angular}
+ 1-U_c^2=\left(\frac{u-c}{1-cu}\right)^2
+\end{equation}
+implies \(|U_c|\le1\). The fraction on the right before squaring is strictly increasing in \(u\). On the upper semicircle \(U_c\) therefore has just one local maximum, at \((c,s)\), of value one. The lower semicircle has just one interior extremum, a minimum. The two joining points are sign changes.
+
+For a positive integer \(k\) and \(0<a\le1/2\), put \(b(q)=a\chi(q)W_k(q)\) with
+\[
+ \chi(q)=S(200q-1)S(100(1/32-q)),\quad
+ W_k(q)=\frac{1-\cos(2\pi k(100q-1))}{2}.
+\]
+The cutoff is one on \([1/100,1/50]\) and zero outside \([1/200,1/32]\). Define
+\begin{equation}\label{eq:tilt}
+ f=h-E(x)E(y)b(q)(1-U_c),\qquad g(x,y)=f(-x,-y),
+\end{equation}
+taking the correction as zero at \(q=0\). The half-turn preserves \(q,u\) and reverses \(v\), so on the support of the pulses
+\begin{equation}\label{eq:mean}
+              (f+g)/2=800-q-b(q).
+\end{equation}
+
+\begin{lemma}\label{lem:hills}
+The functions \(h,f,g\) are admissible and \(h-2a\le f,g\le h\) everywhere. The two cut maps agree on the column observations and have the same individual records.
+\end{lemma}
+\begin{proof}
+The correction vanishes near \(q=0\), so both maps are smooth. The bound follows from \eqref{eq:angular}. The expression in braces in \eqref{eq:back} is bounded below by \(401-9-3.2^2\) on \(D\). This proves the required positivity and the factors give zero boundary values.
+
+In \(0<q<1/16\) the coordinates \((x^2-1,y-Z(x))\) are regular since \(x\ne0\). At a positive pulse a local maximum of \(f\) would have to lie in the direction \((c,s)\) by \eqref{eq:angular}. Moving inwards on that ray increases the height \(800-q\). At a zero of the nonnegative function \(b\) its derivative is zero, so the radial derivative with respect to \(q\) is \(-1\). Outside the pulse region, moving \(y\) towards \(Z(x)\) strictly improves the height off that curve. Indeed the unweighted height strictly increases and \(E(y)\) cannot decrease. Along the curve the height strictly increases on moving \(|x|\) towards 1 from either side, by \eqref{eq:back}. Boundary points have higher neighbours. This leaves precisely \(P,Q\), both of height 800. The argument also applies to \(h\), and rotation gives it for \(g\).
+
+At each fixed \(x\), reflect the interval \(|y-Z(x)|\le1/4\) in its centre and fix the remaining points. This interval lies inside the region \(E(y)=1\). The involution preserves length, interchanges the column profiles, and hence gives both range and distribution equality. Integrating the latter gives equality of the area laws. For records the map
+\[
+        \gamma(t)\longmapsto-\gamma(1-t)
+\]
+preserves all ground lengths and reverses the height trace when the map changes from \(f\) to \(g\). Its total ascent is unchanged because the endpoints are level. The operation is its own inverse.
+\end{proof}
+
+\subsection{A short walk on either map}
+
+For \(-1\le x\le1\) put
+\[
+ m(x)=\min(1-x^2,3x^2),\qquad \gamma_\pm(x)=(x,x\pm\beta m(x)).
+\]
+We allow affine rescaling of the path parameter. The plus sign is for \(f\), and the half-turn with reversal gives the minus sign for \(g\).
+
+\pic{bent}{Two paths close to the diagonal.}{The right panel enlarges the signed vertical offset on the map. Here \(J=221\), giving \(\beta=21/220\). The paths meet at the two summits and at the origin.}
+
+\begin{lemma}\label{lem:short}
+The pass and the least individual ascent on each of \(h,f,g\) are 400. For each \(N\) the above individual paths on \(f,g\) have length at most \(D_N+12\beta\). If \eqref{eq:flat} holds with \(e\ge6\beta\), both have length \(D_N\). The record of \(h\) is \(E_N\) for every \(N\).
+\end{lemma}
+\begin{proof}
+For \(1/2\le |x|<1\), the coordinates in the numerator of \eqref{eq:opening} along \(\gamma_+\) are \((1-x^2)(-1,\beta)\), pointing in direction \((c,s)\). For \(|x|\le1/2\) and at the endpoints the pulse is zero. Thus the entire height trace is
+\[
+ 401+399C_0(x)^2-(1-x^2)^2-\beta^2m(x)^2.
+\]
+It is even and increases on \([0,1]\). Indeed, with \(X=x^2\), the subtracted sum for \(X\le1/4\) is \((1-X)^2+9\beta^2 X^2\), with strictly negative derivative there. For \(X\ge1/4\) it is \((1+\beta^2)(1-X)^2\). The trace falls from 800 to 400 and returns once. Every continuous connecting path crosses \(x=0\), where all three heights are at most 400. This proves the ascent and pass claims, using the diagonal \(\beta=0\) for \(h\).
+
+Both functions defining \(m\) are 6-Lipschitz. Every successive displacement \((u,v)\) therefore has \(u\ge0\), \(|u-v|\le6\beta u\) and \(v\ge0\). As \(N(u,v)\le s_Nu+|u-v|\), summing over a partition gives length at most \(D_N+12\beta\).
+
+For the equality case observe that for all \(u,v\)
+\begin{equation}\label{eq:sector}
+ s_N(u+v)\le s_N(|u|+|v|)\le2N(u,v).
+\end{equation}
+The second inequality follows by adding the vector of absolute coordinates to its interchange. Under \eqref{eq:flat}, symmetry and convexity give \(N(1+t,1-t)\le s_N\) when \(|t|\le e\). Equation~\eqref{eq:sector} gives the reverse. By scaling,
+\[
+ u,v\ge0,\quad |u-v|\le e(u+v)\quad\Longrightarrow\quad
+ N(u,v)=s_N(u+v)/2.
+\]
+This covers all displacements of our paths when \(6\beta\le e\), and their lengths telescope to \(2s_N\). Finally, the diagonal on \(h\) realises \((D_N,400)\), the two simultaneous lower bounds.
+\end{proof}
+
+\subsection{An obstruction on every common path}
+
+\begin{lemma}\label{lem:pulses}
+Every \(\gamma\in\Gamma\) satisfies
+\begin{equation}\label{eq:pulsebound}
+      \max(\A_f(\gamma),\A_g(\gamma))\ \ge\
+      \A_{(f+g)/2}(\gamma)\ \ge\ 400+2ka-1/100 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Convexity of the positive part proves the first inequality on every partition and hence after taking suprema. Split the path at any meeting with \(x=0\). Starting at \(P\), \(q\) goes from zero to at least one. For \(i=0,\ldots,k-1\) it visits, in order, levels
+\[
+        q_{i+1/2}=\frac{1+(i+1/2)/k}{100},
+        \qquad q_{i+1}=\frac{1+(i+1)/k}{100}.
+\]
+Successive first hits suffice by continuity. From the former level to the latter the mean in \eqref{eq:mean} rises by \(a-1/(200k)\). Thus this portion has ascent at least \(ka-1/200\) on the mean map. Run the same argument from \(Q\) backwards. In forward time the second portion has that much descent and net gain at least 400. Add the two ascent bounds. This argument charges selected increments and does not require local extrema of the height trace.
+\end{proof}
+
+\clearpage
+\subsection{Choosing depth after direction}
+
+The opening in \eqref{eq:opening} becomes narrow as \(J\) increases. We must control its slope as well as the radial frequency. Write \(L_0=\Lip_2 h\). For fixed \(J\) define the smooth function
+\[
+       A_J(x,y)=E(x)E(y)\chi(q)(1-U_c),
+       \qquad K_J=\Lip_2 A_J<\infty ,
+\]
+using zero where the angular expression is undefined. Then \(0\le A_J\le2\) and \(f=h-a A_J W_k(q)\). We do not need a bound on \(K_J\) uniform in \(J\).
+
+\begin{lemma}\label{lem:rate}
+The two cut maps have Euclidean Lipschitz constants at most
+\[
+                    L_0+a K_J+200\pi k a.
+\]
+\end{lemma}
+\begin{proof}
+First, \(q\) is 1-Lipschitz between any two points in \(q<1/32\). Indeed, in this region \(|x|\le1.1\), \(Z(x)=x\) and \(r=\sqrt q\le0.18\). For points \((x,y),(x',y')\) write \(d_x=x-x'\), \(d_y=y-y'\). The squared distance between their images under \((x,y)\mapsto(x^2-1,y-x)\) is
+\[
+       (x+x')^2 d_x^2+(d_y-d_x)^2
+        \le (2.2^2+2)d_x^2+2d_y^2
+        \le 2.7^2(d_x^2+d_y^2).
+\]
+The reverse triangle inequality bounds \(|r-r'|\) by the image distance. Since \(r+r'\le0.36\) and \(0.36\cdot2.7<1\), the assertion follows by factoring \(r^2-r'^2\).
+
+The derivative of \(W_k\) has absolute value at most \(100\pi k\). When both factors \(A_J\) at two points are nonzero, expand the difference of products and use the preceding estimate, \(|W_k|\le1\) and \(|A_J|\le2\). The result is a Lipschitz bound \(K_J+200\pi k\) for \(A_J W_k(q)\). If one mask value is zero the bound \(K_J\) alone suffices. Add the background and use rotation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:instability}]
+Fix \(h\) from \eqref{eq:back} once and for all and set
+\[
+                         C=L_0+1+200\pi .
+\]
+In particular \(C>800\) by the unit distance from \(P\) to the zero rim. For a given index \(n\), first take \(J\) so large that \(12\beta\le\rho_n\). Next choose
+\begin{equation}\label{eq:choice}
+   0<a\le \min\left\{\frac12,\frac{\rho_n}{2},\frac1{1+K_J}\right\},
+   \qquad k=\left\lceil\frac{M_n+1}{2a}\right\rceil .
+\end{equation}
+Thus \(M_n+1\le 2ka\le M_n+2\). Lemma~\ref{lem:rate} gives \(\Lip_2 f,\Lip_2 g\le C+100\pi M_n\), and Lemma~\ref{lem:pulses} gives \(\B\ge400+M_n+0.99\). This last bound also proves that the maps differ on \(D\), since each separately admits a 400\,m walk. Lemmas~\ref{lem:hills} and \ref{lem:short} give matching and \eqref{eq:tube}. In particular \(\|f-g\|_\infty\le\rho_n\). The short individual paths put the corner \((D_N+\rho_n,400)\) in each record. Upward closure and the two lower bounds give \eqref{eq:sandwich}. If the stated \(e\) exists, \(6\beta\le\rho_n/2\le e\) gives the exact shortest length. Finally the diagonal on \(h\) gives \(\B(h,h)=400\).
+\end{proof}
+
+The freedom to choose \(a\) \emph{after} \(J\) is important. With \(M_n\) constant, the number of cuts increases to compensate for their shallowness. The factor \(ka\) stays bounded, while the extra angular cost \(a K_J\) stays below one. A uniform slope cap can therefore coexist with a persistent loss of information about the route.
+
+\clearpage
+\section{What one exact distance reveals}\label{sec:rigid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+If \eqref{eq:flat} holds, use Theorem~\ref{thm:instability} with \(M_n=n\). For the fixed \(e>0\) in \eqref{eq:flat}, eventually \(\rho_n/2\le e\), so the entire individual record is exactly \(\Reg_N(h)\) on that tail. For the sum norm we can use \(e=1\) from the outset.
+
+Now suppose \eqref{eq:flat} fails. Equality throughout \eqref{eq:sector} forces \(u,v\ge0\) and \(u=v\). Indeed if they were unequal, interchange them if necessary and use \(e=|u-v|/(u+v)\) to obtain \eqref{eq:flat}. Take any walk of length \(D_N\) and split it at a point \(z=(x,y)\). Then
+\[
+  2D_N=s_N\{(x+y+2)+(2-x-y)\}
+    \le 2N(z-P)+2N(Q-z)\le2D_N.
+\]
+Equality forces \(x=y\) at every point. Applying the same equality argument to any ordered partition forces each increment to be nonnegative in both coordinates. The diagonal traversed in order is the unique shortest path up to parametrisation.
+
+For a matched pair allowing \((D_N,b)\), both maps allow it. Both must therefore admit the same diagonal with cost at most \(b\). For any fixed admissible \(u\) the diagonal costs a finite \(b_u\) by smoothness on the compact square. Pairs giving that record have \(\B\le b_u\).
+\end{proof}
+
+\begin{cor}[The boundary of the limiting record]\label{cor:queries}
+Take the sequence of Theorem~\ref{thm:instability} with \(M_n=n\). At each fixed query \((N,d,b)\), eventual membership in either record is given by
+\begin{equation}\label{eq:event}
+ b\ge400\quad\text{and}\quad
+ \big(d>D_N\ \text{or}\ (d=D_N\ \text{and \eqref{eq:flat} holds})\big).
+\end{equation}
+Every finite list of queries settles simultaneously. If \eqref{eq:flat} fails, the set in \eqref{eq:event} is the record of no admissible landscape.
+\end{cor}
+\begin{proof}
+The inclusions \eqref{eq:sandwich} settle every query except those at \(d=D_N,\ b\ge400\). In the flat case use the exact tail just proved. Otherwise a positive answer would imply \(400+n<\B(f_n,g_n)\le b\), impossible eventually. Take a maximum of finitely many thresholds for a finite list. Every admissible landscape admits its diagonal at some finite cost.
+\end{proof}
+
+\pic{records}{Two limits for Euclidean distance.}{On the left is the closed record of the limit landscape, also the Hausdorff limit. On the right is the pointwise limit of the membership answers. The dashed edge and its lower corner are excluded.}
+
+For instance, in Euclidean distance a fixed question at \(d=2\sqrt2\) and \(b=400\) has answer no on every cut pair of this sequence and yes on \(h\). At \(d=2\sqrt2+0.001\) the answer is yes for every \(n\ge999\). With the sum norm the entire record is unchanged at every stage. The distinction depends only on the geometry of shortest paths in the direction of the summits.
+
+\clearpage
+\section{Changing paths near the shortest distance}\label{sec:switch}
+
+At exactly the Euclidean minimum distance the path is forced. Just beyond it there may be two good paths. Under a fixed slope bound we can exploit their proximity even without knowing which one to follow for the entire walk.
+
+\begin{prop}[One change of path]\label{prop:switch}
+Let \(f,g\) be any two admissible landscapes with Euclidean Lipschitz constants at most \(L\). Suppose each admits \((d,b)\) in Euclidean distance, and put
+\[
+                   D_2=2\sqrt2,\qquad r=\sqrt{d^2-D_2^2}.
+\]
+Given any two witnessing walks, one on each map and both run at speed at most one on \([0,d]\), there is a choice of their order and a common parameter \(t\in[0,d]\) at which to connect them. Follow the first until \(t\), join its point to the second walk's point at \(t\), and follow the second from \(t\) to \(d\). The resulting single path has Euclidean length at most \(d+r\) and satisfies
+\begin{equation}\label{eq:switch}
+       \max\{\A_f,\A_g\}\le \frac b2+\frac{Ld}{4}+\frac{Lr}{2}.
+\end{equation}
+No agreement of the survey data or other individual budgets is required.
+\end{prop}
+
+\pic{switching}{Choosing the order.}{At the marked time the green path has earned half the required total saving. The orange path has earned less, so its remaining part has enough saving. The common walk follows the solid portions and the short link. Separations are enlarged.}
+
+\begin{proof}
+Denote the two walks by \(T,U\). We can insert a short segment at \emph{any} common time \(t\). Indeed, write \(v=Q-P\) and \(w=T(t)-U(t)\). We have
+\[
+ |v+w|_2\le|T(t)-P|_2+|Q-U(t)|_2\le d,
+ \quad |v-w|_2\le d
+\]
+by interchanging the two walks in the second inequality. The parallelogram identity gives
+\[
+            |w|_2^2=\tfrac12\big(|v+w|_2^2+|v-w|_2^2\big)-|v|_2^2
+                         \le d^2-8 .
+\]
+The segment between the two points lies in the square and has length at most \(r\). It costs variation at most \(Lr\) on either map.
+
+We now choose the time and order. On the first walk, use the saving in variation relative to travelling at full slope,
+\[
+        S_f(t)=Lt-\V_{[0,t]}(f\circ T).
+\]
+Define \(S_g(t)\) with \(g,U\). Over any interval of duration \(u\), the variation is between zero and \(Lu\). Additivity therefore gives continuous nondecreasing savings, both starting at zero. At time \(d\) both are at least \(Ld-2b\).
+
+Let \(s=(Ld-2b)/2\). If \(s\le0\), take \(t=d\) and follow \(T\) throughout. The cap gives \eqref{eq:switch}. Otherwise choose \(t\) with \(S_f(t)=s\). Both parts of \(T\) save at least \(s\) on \(f\). If \(S_g(t)\le s\), the final part of \(U\) saves at least \(s\) on \(g\), so take \(T\) first and \(U\) second. If \(S_g(t)\ge s\), take \(U\) first and \(T\) second. The order is decided before learning the true map.
+
+On either map, then, one of the two parts saves at least \(s\) and the other respects the cap. Adding the connector, the variation on each map is at most \(L(d+r)-s\). Divide by two to obtain \eqref{eq:switch}.
+\end{proof}
+
+\begin{cor}[A smaller ceiling for short individual walks]\label{cor:limit}
+Let \(f_n,g_n\) be matched under one slope cap \(L\), and suppose each admits 400\,m of climb in Euclidean distance \(d_n\to2\sqrt2\). Then
+\begin{equation}\label{eq:limit}
+            \limsup_n \B(f_n,g_n)
+                \le 200+\frac{L}{\sqrt2}<L .
+\end{equation}
+\end{cor}
+\begin{proof}
+The connector allowance in \eqref{eq:switch} tends to zero. Substitute \(b=400\) and use \(1/\sqrt2<3/4\) and \(L>800\) for strictness.
+\end{proof}
+
+\subsection{One extra metre of distance}
+
+Take \(L=1000\) metres per kilometre, a \(45^\circ\) slope cap. On either map separately allow 400 metres of climb and just one extra metre of ground distance. The following are bounds on what can be guaranteed before the map is known.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Individual distance allowance & Shared length & Shared climb\\
+\midrule
+Exactly \(2\sqrt2\) km & \(2\sqrt2\) km & \(400\) m\\
+\(2\sqrt2\) km plus 1 m & \(<2.905\) km & \(<945\) m\\
+Unrestricted & \(8\) km & \(<1000\) m\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line uses uniqueness of the Euclidean shortest path. For the second, \(d=2\sqrt2+0.001\), so
+\[
+              r^2=0.004\sqrt2+0.000001,\qquad r<0.07522\ {\rm km}.
+\]
+Using \(\sqrt2<1.414214\) gives the two strict bounds. The third line is the route in Theorem~\ref{thm:sharp}. The extra metre in the middle line applies to the two individual walks. Their common replacement can be longer.
+
+At this cap the limiting upper bound in \eqref{eq:limit} is about \(907.11\) metres. This is a guarantee, and we have no matching construction for that number. In particular it would be incorrect to infer a jump of precisely \(507.11\) metres between the exact and almost shortest cases.
+
+\clearpage
+\section{The sharp bound under a slope cap}\label{sec:cap}
+
+\subsection{A route independent of the map}
+
+The path
+\[
+    P\longrightarrow(-2,-1)\longrightarrow(-2,2)
+       \longrightarrow(1,2)\longrightarrow Q
+\]
+has length \(1+3+3+1=8\) in every ground norm. The middle six kilometres have constant elevation zero. Each end segment has variation at most \(L\) under the slope cap. Consequently the total ascent is at most \(L\). The mean drop on the first segment is 800. Since the directional derivative vanishes at the interior summit, continuity makes the variation on this segment strictly less than \(L\). This proves \(L>800\), strictness of the bound for each map, and a positive saving uniform over any fixed finite family. In particular no matched pair attains the right side of \eqref{eq:sup}.
+
+\subsection{Proof strategy for the reverse inequality}
+
+Fix \(L>800\) and \(\delta>0\). Choose
+\begin{equation}\label{eq:eta}
+ 0<\eta<\min\{0.01,(L-800)/8\},\qquad
+ R=1-\frac{800+4\eta}{L},\qquad a=\frac{\eta}{1000L}.
+\end{equation}
+In the rest of the proof \(a\) is a small \emph{horizontal} scale. We have \(0<a<R<1\). We construct a matched pair, within \(\delta\), satisfying the slope cap and
+\begin{equation}\label{eq:target}
+                        \B(f,g)\ge L-11\eta .
+\end{equation}
+
+For any part \(I\) of a walk write
+\[
+ V_*(I)=\tfrac12\{\V_I(f\circ\gamma)+\V_I(g\circ\gamma)\}.
+\]
+This quantity is additive over successive intervals, is unchanged by time reversal, and dominates variation of the mean height. On the whole path \(V_*=\A_f+\A_g\). It suffices to force \(V_*\ge L-11\eta\) on each of the two portions between a summit and a chosen meeting with \(x=0\).
+
+\pic{plan}{The sharpness construction in plan.}{Each summit uses a central disc and a collar. A short ridge leads to a thin horizontal band. The thicknesses and number of cuts have been exaggerated for clarity.}
+
+Each central disc of radius \(R\) forces variation nearly \(LR\). The remaining radial distance to the rim permits a descent of about 800\,m. A walk joining the connecting band above zero can save some of that descent. The cuts in the band force it to pay at least the amount it saved, up to a small error. Two design features matter. First, we must allow openings for individual walkers without spending too much of the slope allowance. Secondly, approaching the band from its side must give no shortcut around the cuts.
+
+\subsection{Three smooth functions}\label{sec:tools}
+
+Let \(P_0(t)=\int_0^t S(v)\,dv\), with the step \(S\) from Section~\ref{sec:tilt}. For \(0<e\le1\) set
+\begin{align}
+ G_e(t)&=e\left[P_0\!\left(\frac{(1+e)t}{e}\right)
+               -P_0\!\left(\frac{(1+e)t-1}{e}\right)\right],\label{eq:rise}\\
+ b_e(t)&=G_e\big(2(1+e)t-e\big)-G_e\big(2(1+e)t-1-e\big).\label{eq:tent}
+\end{align}
+The first function is zero up to 0 and one from 1 onwards, since \(P_0\) is affine of slope one above 1. Its derivative is \(1+e\) times the difference of the two corresponding step values, so it lies in \([0,1+e]\) and is positive on \((0,1)\). All positive-order derivatives vanish at the ends. The tent \(b_e\) vanishes in neighbourhoods of 0 and 1, lies in \([0,1]\), equals one at \(1/2\), and has \(|b'_e|\le2(1+e)^2\). For the last estimate both terms differentiated in \eqref{eq:tent} belong to the same interval \([0,2(1+e)^2]\).
+
+To join surfaces, for \(\alpha>0\) put \(z=(u-v)/\alpha\) and define
+\begin{equation}\label{eq:smoothmax}
+ M_\alpha(u,v)=\tfrac12\big[u+v+\alpha\{P_0(z)+P_0(-z)+1-P_0(1)\}\big].
+\end{equation}
+It equals \(\max(u,v)\) for \(|u-v|\ge\alpha\). Its partial derivatives are
+\((1\pm[S(z)-S(-z)])/2\), nonnegative with sum one. Holding the larger input fixed and increasing the smaller from separation \(\alpha\) to equality gives
+\[
+  \max(u,v)\le M_\alpha(u,v)\le\max(u,v)+\alpha .
+\]
+It commutes with adding a constant. Thus it strictly increases if both inputs strictly increase, and preserves a common Lipschitz bound. In particular iterations of this operation never enlarge the largest input slope bound.
+
+\section{Summit discs with separated openings}\label{sec:disc}
+
+The following construction gives a common cost arbitrarily close to the full radial allowance while leaving each map individually traversable without any uphill step from the summit. The openings have to move. If every radial cell had the same width, a pulse with opposite openings could have twice its mean depth on one map, exhausting the slope allowance there.
+
+Use local coordinates \((x+1,y+1)\) at \(P\) and \((1-x,y-1)\) at \(Q\), with polar radius \(r\) and unit vector \((u,v)\). A half-turn of the whole square interchanges the centres and sends \((u,v)\) to \((u,-v)\).
+
+\subsection{Distributing the widths}
+
+Divide \(a\le r\le R\) into \(k\) cycles of \(J\) cells and set \(d=(R-a)/(k(J+1))\). Each cycle distributes one extra width \(d\) among its cells. For \(0\le j<J\) put
+\[
+ c_j=\frac{2j+1-J}{J},\qquad
+ \sigma_j(u)=G_1\big(\tfrac12+2j-J(u+1)\big),\qquad
+ W_j=\sigma_{j+1}-\sigma_j,
+\]
+where the endpoints are set to \(\sigma_0=0\), \(\sigma_J=1\). In cycle \(\ell=0,\ldots,k-1\) define the edges for \(0\le j\le J\) by
+\[
+ l_j(u)=a+d\{\ell(J+1)+j+\sigma_j(u)\}.
+\]
+The width of cell \(j\) is \(d(1+W_j)\). Here \(0\le W_j\le1\) and \(\sum_j W_j=1\). For \(u\le c_j\) one has \(\sigma_{j+1}=1\), and for \(u\ge c_j\) one has \(\sigma_j=0\). Thus \(W_j\) increases weakly to one at \(c_j\) and decreases weakly after it.
+
+\pic{moving}{A cycle of three cells.}{The highlighted annulus is widest at its two openings, shown by the coloured radial segments. Every direction receives the same total extra width over a complete cycle.}
+
+For \(0<e\le1\) put
+\[
+               F_j=U_{c_j}(u,v)\big(e+(1-e)W_j\big)
+\]
+using \eqref{eq:opening} with \(s=\sqrt{1-c_j^2}\). Then \(|F_j|\le1\), \(|F_j|\le e+W_j\), and reflection in \(v\) negates \(F_j\). By \eqref{eq:angular} and monotonicity of the strictly positive weight on each side of \(c_j\), its only angular local maximum is 1 at \((c_j,\sqrt{1-c_j^2})\).
+
+\subsection{Heights and slopes}
+
+Write \(n=kJ\), \(i=\ell J+j\), \(p_0=R/(n+1)\), and introduce a phase and a radial coordinate in cell \(i\),
+\[
+              t=\frac{r-l_j(u)}{d(1+W_j)},\qquad
+              z=p_0(1+i+G_1(t)).
+\]
+On \(r\le a\) set \(z=p_0G_1(r^2/a^2)\). The values agree at each interface with all positive-order derivatives zero. In particular \(z\) is smooth, strictly increasing on each ray, equal to \(R\) at the outer circle and smooth at the origin. For \(m>0\), \(h_0=md\) and \(\kappa>0\), put
+\begin{equation}\label{eq:core}
+       D_\pm=800-\kappa z^2-h_0 b_e(t)(1\mp F_j).
+\end{equation}
+The correction is omitted for \(r\le a\). It vanishes on collars of the interfaces, so both expressions define smooth functions throughout the disc. Use \(D_+\) on the first map and \(D_-\) on its half-turn.
+
+\begin{lemma}\label{lem:disc}
+The parameters can be chosen so the two disc functions have slopes bounded by \(L\), uniform difference at most \(\delta\), and constant outer value \(A_0=800-\kappa R^2\ge800-\eta\). The centre is their only local maximum away from the outer circle. On either map separately there is a rectifiable non-increasing walk from the centre to any point of that circle. Every walk from the centre to the circle has \(V_*>LR-\eta\).
+\end{lemma}
+\begin{proof}
+Fix \(m,e,J\) provisionally. On the closed annulus the gradients of the finitely many \(\sigma_j,F_j\) are bounded by a common \(K\) independent of \(k\). Differentiating \(r=(1-t)l_j+t l_{j+1}\) gives
+\[
+ d(1+W_j)|\nabla t|\le1+dK .
+\]
+Using \(1+|F_j|\le(1+e)(1+W_j)\), the gradient of the entire pulse term in \eqref{eq:core} has norm at most
+\begin{equation}\label{eq:discgrad}
+                m\{2(1+e)^3(1+dK)+dK\}.
+\end{equation}
+
+Choose first \(0<m<L/2\) with \(2m(R-a)>LR-\eta/4\), possible since \(La=\eta/1000\). Then choose \(e>0\) small enough that \(2m(1+e)^3<L\), and \(J\) so large that
+\[
+               2nh_0=2m(R-a)\frac{J}{J+1}>LR-\eta/2.
+\]
+Increasing \(k\) leaves this product fixed and makes \(d\) arbitrarily small. Require \(2h_0\le\min(1,\delta)\) and \eqref{eq:discgrad} strictly below \(L\). Finally choose \(\kappa>0\) so small that \(\kappa R^2\le\eta/2\) and the slope of \(\kappa z^2\) fits the remaining margin. This is possible by compactness. The difference is at most \(2h_0\).
+
+Each map has a radial crossing of every cell with zero pulse loss at its own opening. At the outer edge of a cell the height is constant, so follow that smooth closed curve to the next opening. The inner disc and the final circular arc complete the required walk. There are finitely many arcs.
+
+For the local maxima, vary the angle at fixed phase. At a positive pulse the only candidate is the opening. Moving inwards there strictly raises the height. At an interior zero of the tent its derivative is zero, whereas the derivative of \(z\) in phase is positive. At each interface the preceding cell has no pulse sufficiently near the join, giving a strict inward improvement. The inner disc rises strictly to the centre. The same inward improvement holds at \(r=R\).
+
+Finally the mean is \(800-\kappa z^2-h_0b_e(t)\). Every cell edge and midpoint has a prescribed \(z\), independently of angle. The strictly increasing dependence of \(z\) on phase within each cell means that successive hits of those levels sample the indicated edges and midpoints, even on a winding walk. On that partition the pulse term has variation \(2nh_0\), and the background loses at most \(\kappa R^2\). By the reverse triangle inequality,
+\[
+                 V_*\ge2nh_0-\kappa R^2>LR-\eta .\qedhere
+\]
+\end{proof}
+
+Extend each function on \(r\ge R\) by the same collar
+\begin{equation}\label{eq:collar}
+       A_0-(A_0+\eta)G_\alpha((r-R)/(1-R)).
+\end{equation}
+Choose \(0<\alpha\le1\) with \((800+\eta)(1+\alpha)\le L(1-R)=800+4\eta\). This joins smoothly, has slope at most \(L\), decreases strictly to \(-\eta\) at \(r=1\), and is constant beyond. Write \(D_P,D_Q\) for the first map's two extended functions. On either map the unit-circle value gives the useful bound
+\begin{equation}\label{eq:cone}
+               D_\pm\le L(1-r)-\eta\qquad(0\le r\le1).
+\end{equation}
+
+\section{Joining the two summit discs}\label{sec:joining}
+
+Write \(X=|x|\) and fix
+\[
+ \lambda=\eta/100,\qquad \mu=\eta/100000,\qquad
+ c=400+\eta,\qquad c'=400+2\eta .
+\]
+The letters \(c,a\) now refer to the band and disc construction. In particular \(a\) is as in \eqref{eq:eta}.
+
+\subsection{Two short ridges and a band}
+
+Let \(J_Q(x,y)=J_P(-x,-y)\), where
+\begin{align*}
+ J_P(x,y)&=400+5\lambda-500M_{\lambda/1000}(x+1,-x-1)-j(y),\\
+ j(y)&=\tfrac{\lambda}{4}(y+1)^2+420\{G_{0.01}(-y-1)+G_{0.01}(y-0.1)\}.
+\end{align*}
+The rounded absolute value increases strictly with \(|x+1|\) by the partial derivatives in \eqref{eq:smoothmax}. Also \(j\) increases strictly away from \(y=-1\). Each coordinate slope is at most 500 in absolute value on \(D\), since at most one of the steps in \(j\) varies at a time. The Euclidean slope is therefore below 800. Each ridge is below \(-1\) on the boundary. At \(x=-1,\ -1\le y\le0.1\), the estimate \(M_{\lambda/1000}(0,0)\le\lambda/1000\) gives \(J_P>400+3\lambda\). For \(X\le1\),
+\begin{equation}\label{eq:spur}
+          \max(J_P,J_Q)\le400+5\lambda-500(1-X)<cX.
+\end{equation}
+The last inequality follows by checking the two endpoints of the linear difference.
+
+Define the uncut horizontal band \(B(x,y)=H(x)\Phi(y)\) by
+\begin{align}
+ H(x)&=400+\lambda G_1(X)-(400+\lambda)G_{0.01}(X-1),\label{eq:spine}\\
+ \Phi(y)&=1-(1-\mu)G_{0.001}\left(\frac{|y|-3a}{500/L}\right)
+                -\mu G_1\left(\frac{|y|-a}{2-a}\right).\label{eq:transverse}
+\end{align}
+These functions are smooth, including at zero by flatness of the steps. The band is positive inside, zero on the boundary and zero off \(D\). Its central height \(H\) increases strictly from 400 to \(400+\lambda\) as \(X\) goes from 0 to 1, then decreases strictly to zero at 2. We have \(|H'|\le405\) everywhere and \(|H'|\le2\lambda\) on \(X\le1\). The factor \(\Phi\) is one on \(|y|\le a\), decreasing strictly with \(|y|\) from \(a\) to 2. Equation~\eqref{eq:rise} gives
+\[
+          401|\Phi'|\le0.81L,\qquad
+          401|\Phi'|\le\eta\quad\text{for }|y|\le3a .
+\]
+
+\begin{lemma}[Separation from the summit surfaces]\label{lem:clearance}
+Whenever \(B\ge\eta\),
+\begin{equation}\label{eq:support}
+                        |y|\le(401-B)/(0.8L).
+\end{equation}
+In particular \(B<\eta\) on the central discs. Wherever \(B>cX+\eta\), both extended summit functions are at most \(cX\).
+\end{lemma}
+\begin{proof}
+Write \(z=(|y|-3a)L/500\). If \(z\ge1\), then \(B\le401\mu<\eta\). Otherwise \(1-G_{0.001}(z)\le1.001(1-z)\), so
+\[
+ B\le400.01\{1.001(1-z)+\mu\}.
+\]
+Now \(z\ge-0.001\), \(400z=0.8L|y|-0.0024\eta\) and \(\eta<0.01\). Substitution gives \(B+0.8L|y|\le401\). In each central disc \(|y|\ge1-R=(800+4\eta)/L\), proving the second assertion.
+
+For the last assertion necessarily \(X<1\), since \(H\le400+\lambda\). Set \(t=400/L\in(0,1/2)\) and \(u=1-X\). By \eqref{eq:support},
+\[
+                       |y|\le 5tu/4+t/320<1 .
+\]
+The squared distance \(r^2\) to either centre is at least \(u^2+(1-|y|)^2\). Omitting \(t/320\) for a moment, the excess over \((1-tX)^2\) is bounded below by
+\begin{align*}
+ u^2+(1-5tu/4)^2-(1-tX)^2
+    &=(1+9t^2/16)u^2-2t(9/4-t)u+2t-t^2\\
+    &\ge \frac{t(32-97t+90t^2-25t^3)}{16+9t^2}>\frac{t}{8}.
+\end{align*}
+The first bound is completion of the square. The numerator polynomial in parentheses decreases to \(23/8\) at \(t=1/2\). Restoring \(t/320\) loses at most \(t/160\). Hence \(r>1-tX\), so \eqref{eq:cone} bounds the height by \(400X\) inside the unit disc. Elsewhere the summit function is \(-\eta\).
+\end{proof}
+
+\subsection{Making the cuts}
+
+Round \(cX\) upwards by at most \(\eta/4\) with \(Z_1(x)=M_{\eta/4}(cx,-cx)\). Let
+\[
+\begin{aligned}
+ T(x,y)&=G_1((B-Z_1-\eta)/\eta),&
+ S_1(y)&=G_1(y/a)-G_1(-y/a),\\
+ w&=1-\Phi(2a)>0,&
+ K(y)&=G_1((1-\Phi(y))/w).
+\end{aligned}
+\]
+Then \(T>0\) implies \(B>cX+\eta\), and \(B\ge cX+3\eta\) implies \(T=1\). The odd function \(S_1\) increases strictly across \([-a,a]\) and equals \(\pm1\) beyond it. The even function \(K\) vanishes on this strip and is one for \(|y|\ge2a\).
+
+Use a fresh positive integer \(m\). Divide \(0\le X\le1\) into \(m\) equal intervals and put a copy of the tent \eqref{eq:tent} on each, of height \(h_1=c/(2m)\). More precisely, \(b(x)=h_1 b_e(mX-i)\) on \(i\le mX\le i+1\), \(0\le i<m\), and zero beyond. Choose \(e>0\) sufficiently small that \(c(1+e)^2<c'\). Then this smooth even \(b\) vanishes near 0 and \(X=1\), and \(|b'|\le c'\). The two bands are
+\begin{equation}\label{eq:bands}
+ B_\pm=B+b W_\pm,\qquad W_\pm=T(\pm S_1-1+K).
+\end{equation}
+Their mean is at most \(B\) and their difference is bounded by \(2h_1\).
+
+\begin{lemma}\label{lem:band}
+For \(m\) large enough the two bands are positive in the interior, satisfy the slope cap, vanish on and beyond the boundary, and decrease strictly as \(|y|\) increases from \(a\) to 2 at fixed \(|x|<2\) on either side. We can require \(2h_1\le\min(\delta,\eta/4)\).
+\end{lemma}
+\begin{proof}
+The factors \(W_\pm\) are fixed smooth functions, independent of \(m\). Require \(2h_1\le\min(\delta,\eta/4)\) and \(h_1|\nabla W_\pm|\le\eta\) throughout the square. Wherever \(T>0\), \(B>\eta\) and the loss is at most \(2h_1\). This proves positivity and the support assertion.
+
+For \(X\le1\) the components of \(\nabla B+W_\pm\nabla b\) have the following absolute bounds, using \(|W_\pm|\le2\) and \(|W_\pm|\le1\) in the second row.
+\[
+ \begin{array}{c|cc}
+         &x&y\\ \hline
+ |y|\le 2a&2\lambda+2c'&\eta\\
+ |y|\ge 2a&2\lambda+c'&0.81L
+ \end{array}
+\]
+Including the omitted \(b\nabla W_\pm\) term, the first row costs at most \(2\lambda+2c'+2\eta<L\) by \eqref{eq:eta}. For the second row and for \(X\ge1\) the bound \(\sqrt{405^2+(0.81L)^2}+\eta<L\) suffices.
+
+Outside the strip \(|y|\le a\), on each side separately \(S_1\) is constant. For fixed \(x\), \(W_\pm\) is there a smooth function of \(\Phi\) whose derivative in \(\Phi\) has magnitude at most \(4L/\eta+2/w\). This follows from \(G'_1\le2\), \(H\le L\) and the product rule. Require \(h_1(4L/\eta+2/w)<\eta\). Where \(b\ne0\), \(H\ge400\), so \(H\Phi+bW_\pm\) is strictly increasing as a function of \(\Phi\). Elsewhere the assertion follows directly from \eqref{eq:transverse}.
+\end{proof}
+
+\subsection{Combining the pieces}
+
+Put \(M=M_{\lambda/100}\) from \eqref{eq:smoothmax} and assemble the first map in the indicated order,
+\begin{equation}\label{eq:assembly}
+ f=M\big(M\big(M(M(B_+,D_P),J_P),D_Q\big),J_Q\big),
+ \qquad g(x,y)=f(-x,-y).
+\end{equation}
+On \(x\le0\) both right-hand pieces are at most \(-\eta\) and hence have no effect on the nonnegative band or subsequent combinations. The opposite assertion holds on \(x\ge0\). This observation also resolves the order of the joins under rotation. On \(g\) we see \(B_-\), the reflected openings and the same short ridges.
+
+\begin{lemma}\label{lem:realise}
+The maps in \eqref{eq:assembly} are matched, obey the cap \(L\) and satisfy \(\|f-g\|_\infty\le\delta\).
+\end{lemma}
+\begin{proof}
+The joining rule preserves smoothness and the cap, and yields positive heights inside and zero on and beyond the rim. In each central disc the summit expression exceeds 790, whereas the band and ridges are below 401, so \eqref{eq:core} holds unchanged. On \(T>0\) either band exceeds \(cX+3\eta/4\) and wins the join outright by Lemma~\ref{lem:clearance} and \eqref{eq:spur}. These regions are disjoint. Elsewhere the two maps agree. The discrepancy bound follows. At \(x=1/(2m),y=a\), we have \(T=1,\ b=h_1>0\), and the maps differ.
+
+\emph{Observations.} In each column reflect the parts in the central discs in their respective horizontal diameters. On the disjoint set \(T>0\) reflect in \(y=0\), and fix all remaining points. The widths in the discs depend on \(u\) alone, while the opening factor changes sign under reflection. In the band \(T,K\) are even in \(y\) and \(S_1\) is odd. This length-preserving involution therefore interchanges the two column profiles. The area laws agree by integration, and the half-turn argument in Lemma~\ref{lem:hills} gives agreement of the individual records.
+
+\emph{Maxima.} Lemma~\ref{lem:disc} treats the central discs, including inward improvement on their outer circles. Every boundary point has higher neighbours inside. Consider \(x<0\) outside the central disc, on either map. On \(T>0\) the band alone is visible. Move towards the strip if \(|y|>a\). Within the strip the formula is
+\[
+             H(x)+b(x)T(x,0)(\pm S_1(y)-1).
+\]
+If \(bT>0\) move towards the uncut edge, \(y=a\) for the plus sign and \(y=-a\) for the minus sign. At that edge \(H\) increases with \(X\) up to 1. If \(bT=0\), the derivative of this nonnegative coefficient is zero, and the derivative of \(H\) in \(X\) is positive for \(0<X<1\).
+
+Where \(T=0\) and \(x\ne-1\), move horizontally towards \(-1\). The uncut band has positive derivative in that direction, and the correction has derivative zero. The ridge improves strictly, as does the summit function inside its collar. Its constant value \(-\eta\) outside the collar has no effect. The smooth maximum preserves these improvements. At \(x=-1\), for \(-1<y\le0.1\), the ridge stands above the band by more than the smoothing margin. Moving towards \(P\) improves the ridge and any visible collar. For \(y<-1\) or \(y>0.1\) the band also improves in this direction. Rotation and exchange of maps give the right half. At \(x=0\) only the band is visible, the tents vanish nearby and a small horizontal move raises the height. Thus the only maxima are the two prescribed summits.
+
+\emph{Pass and individual costs.} On \(f\), use Lemma~\ref{lem:disc} to reach the top of the central circle at \(P\), then follow \(x=-1\) to \(y=a\). Along the latter segment the ridge dominates the band and the height decreases. Follow \(y=a\) to \(x=0\). The band is uncut on this edge and every visible piece is non-increasing towards the middle. From \(Q\) use the bottom of its circle, follow \(x=1\) to the same \(y=a\), then go to the same point \((0,a)\). Reverse this second half. This rectifiable route descends once to 400 and returns to 800. On \(g\) use \(y=-a\). Every continuous path must cross \(x=0\), where the heights are at most 400. This proves both remaining assertions of matching.
+\end{proof}
+
+\section{The cost of entering the band late}\label{sec:late}
+
+It remains to prove \eqref{eq:target} for the pair in Lemma~\ref{lem:realise}. At an early entry there are many tents still to cross. At a late entry fewer tents remain, but reaching that position has already cost height. We quantify both payments on disjoint parts of the path.
+
+\begin{lemma}[Half a tent]\label{lem:half}
+Consider a subpath on which \(B\ge cX+3\eta\), crossing one half-tent between an endpoint and its peak while staying in the corresponding interval of \(X\). Let \(\Delta H\) be the oscillation of \(H\) on that interval. The subpath contributes at least \(h_1-\Delta H\) to \(V_*\).
+\end{lemma}
+\begin{proof}
+In this region \(T=1\) and the two surfaces equal the two bands. Read the subpath from the zero end towards the peak, reversing time if needed. At the zero end both readings equal some \(w_0\). Denote the two peak readings by \(F,G\), and the value of \(H\) at that abscissa by \(H_*\).
+
+If \(|y|\ge a\) at the peak then \(|F-G|=2h_1\) by \eqref{eq:bands}. Thus \(2V_*\ge|F-w_0|+|G-w_0|\ge2h_1\). Otherwise \(F+G=2(H_*-h_1)\). If the zero end is in the strip, then \(w_0\ge H_*-\Delta H\) and the mean drops by at least \(h_1-\Delta H\). If the zero end is outside, the walk must visit \(|y|=a\). At this visit one map, say the first, is uncut, with value \(A\ge H_*-\Delta H\). Consequently
+\[
+ 2V_*\ge |A-w_0|+|A-F|+|w_0-G|
+       \ge 2A-F-G\ge2(h_1-\Delta H).
+\]
+These cases exhaust all entries, including changes of side.
+\end{proof}
+
+\pic{bridge}{The two ways to cross a half-tent.}{Both readings start at \(w=w_0\). Outside the strip their difference at the peak is \(2h=2h_1\). Inside it, a fall in the mean or a visit to an uncut edge gives the bound.}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:sharp}]
+Split any walk at a meeting with \(x=0\). Follow the first portion from \(P\) to its first exit from the central disc. By Lemma~\ref{lem:disc} this costs \(V_*>LR-\eta\). At exit the mean height is at least \(800-\eta\) and \(B<\eta\) by Lemma~\ref{lem:clearance}. At the chosen meeting with \(x=0\) both maps equal \(B\). If this reading is at most \(3\eta\), the intervening loss alone is at least \(800-4\eta\).
+
+Otherwise there is a last point between the exit and the meeting with \(B=c|x|+3\eta\). Existence follows from continuity and compactness of this time interval. Denote the absolute abscissa there by \(X_0\). Since the mean is at most \(B\) at that point, variation after exit and up to that point is at least
+\[
+                           800-4\eta-cX_0.
+\]
+From that point to the meeting, \(B\ge cX+3\eta\) throughout. In travelling from \(X_0\) to zero the walk crosses at least \(\lfloor mX_0\rfloor\) entire tents. For each successive half-tent take the first hit of its far end and the last hit of its near end preceding that hit. This selects ordered subintervals with disjoint interiors that stay within the indicated half-tents. It works even if the walker reverses direction many times.
+
+The oscillations of \(H\) over these half-tents sum to at most \(\lambda\) by monotonicity on \([0,1]\). Lemma~\ref{lem:half} now gives
+\[
+      V_*\ \ge\ 2h_1\lfloor mX_0\rfloor-\lambda
+             \ \ge\ cX_0-2h_1-\lambda > cX_0-2\eta
+\]
+on the final portion. This cancels the apparent saving \(cX_0\). Adding the three bounds gives at least
+\begin{equation}\label{eq:sum}
+  \underbrace{LR-\eta}_{\text{summit disc}}
+  +\underbrace{800-4\eta-cX_0}_{\text{height lost}}
+  +\underbrace{cX_0-2\eta}_{\text{last crossing}}
+                 = L-11\eta .
+\end{equation}
+A low arrival gives the same lower bound directly. Read the other portion backwards from \(Q\), rotating the square and exchanging the two maps. It gives the same estimate. Thus \(V_*\ge2(L-11\eta)\) on the whole walk, so
+\[
+            \max(\A_f,\A_g)\ge(\A_f+\A_g)/2\ge L-11\eta .
+\]
+Take the infimum over walks, then let \(\eta\) decrease to zero with \(L,\delta\) fixed. The boundary route gives the reverse bound and strictness for each pair.
+\end{proof}
+
+\begin{cor}[Change of units and scale]\label{cor:scale}
+On \([-2r,2r]^2\) with \(r>0\), peaks at \(\pm(r,r)\) of height \(H>0\), pass and individual minimum climb \(H/2\), and the corresponding matching conditions, the admissible caps satisfy \(L>H/r\). For every such \(L\) and every positive tolerance the supremum of the common climb is \(rL\) and the supremum of the excess is \(rL-H/2\). Neither is attained.
+\end{cor}
+\begin{proof}
+Send \((x,y,z)\) to \((rx,ry,Hz/800)\). This bijection scales lengths by \(r\), heights and positive variation by \(H/800\), and slopes by \(H/(800r)\). The column measures and area measures acquire the same factors \(r\) and \(r^2\) on both maps, followed by the same rescaling of heights. The budget records transform by the common coordinate scaling. Apply Theorem~\ref{thm:sharp} at cap \(800rL/H\) and tolerance \(800\delta/H\) in the original units.
+\end{proof}
+
+\section{Interpretation and verification}\label{sec:end}
+
+The individual record forgets which path supplies each feasible budget. Uniformly small height errors can preserve those budgets to high accuracy while changing the paths that realise them. Equation~\eqref{eq:error} identifies information that still controls the common cost, namely how the height error varies \emph{along a short feasible path}. Theorem~\ref{thm:rigid} gives another possibility, when geometry itself singles out a path.
+
+The distinctions between the quantifiers are essential. Theorem~\ref{thm:instability} fixes one smooth limit and allows a prescribed gap under a sufficiently large finite ceiling. Theorem~\ref{thm:sharp} optimises over pairs under \emph{each} feasible ceiling and imposes no fixed limit. Theorem~\ref{thm:rigid} fixes one norm's record across examples. The construction does not keep the distribution of elevations fixed across the sequence. The skyline here is one orthographic profile, and all costs concern idealised terrain.
+
+One question remains. For a given \(L>800\), how large can the persistent gap be if one requires \emph{both} a common smooth limit and convergence of the individual records to its records as in \eqref{eq:sandwich}? By Corollary~\ref{cor:limit}, the limiting excess is at most \(L/\sqrt2-200\), strictly smaller than the unrestricted supremum \(L-400\). For \(L>C\), Theorem~\ref{thm:instability} gives a lower bound \((L-C)/(100\pi)\). The sharp bound with this extra requirement is open here.
+
+\clearpage
+\subsection{What exactly have we established?}
+
+The accompanying Lean~4 project uses the landscape definitions of \cite{series}. A walk of duration \(d\) has speed at most one and may wait. A rectifiable path of length at most \(d\) admits this representation by arclength and constant extension, and the speed bound implies the partition length bound. The individual feasibility test uses a nondecreasing account covering every drop. Its least total increment is the descending variation, equal here to \eqref{eq:ascent}. Indeed summing over partitions gives necessity, and cumulative descending variation gives a sufficient account. The common price directly quantifies over the same walk on both maps and all finite partitions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\toprule
+Result & Selected statements in \code{lean/Claim.lean}\\
+\midrule
+Theorem~\ref{thm:instability} and its budget estimates &
+\code{controlled}, \code{whole\_record}, \code{instability}\\
+Propositions~\ref{prop:values} and \ref{prop:error} &
+\code{whole\_record}, \code{slope\_budget}\\
+Proposition~\ref{prop:switch} and Corollary~\ref{cor:limit} &
+\code{switch\_paths}, \code{single\_switch}, \code{switch\_limit}, \code{one\_metre}\\
+Theorem~\ref{thm:sharp} and strictness &
+\code{exact\_supremum}, \code{all\_rulers}, \code{not\_attained}, \code{feasible\_cap}, \code{under\_cap}\\
+Theorem~\ref{thm:rigid} and Corollary~\ref{cor:queries} &
+\code{record\_test}, \code{flat\_records}, \code{vanishing\_cuts}, \code{missing\_record}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The existence proofs include the smooth constructions and their verification. The formal estimates use finite differences. For the reference hill the formal proof also uses closedness of feasible budgets to obtain the exact corner. The arbitrary target version follows from \code{controlled} and the general implication \code{whole\_record} on those same witnesses. For the change of path, the code obtains the cut directly from a feasible account. It uses a bound on upward increments of the saving, so that the account itself need not be continuous. The declaration exhibits a connecting leg within the allowance. The proof can use the straight segment. The one-metre price estimate is checked. The rescaling in Corollary~\ref{cor:scale}, the other numerical illustrations and the interpretation of the finite bounds as convergence are written deductions. The results are unconditional in the stated model. The sources and replay instructions accompany the paper. Separate AI readers checked the question and the formal statements. Independent human review is open.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{berg}
+M.~de Berg and M.~van Kreveld.
+\href{https://doi.org/10.1007/PL00009159}{Trekking in the Alps without freezing or getting tired}.
+\emph{Algorithmica} \textbf{18} (1997), 306--323.
+
+\bibitem{ke}
+Y.~Kholondyrev and W.~Evans.
+\href{https://www.cs.ubc.ca/~will/papers/opppess.pdf}{Optimistic and pessimistic shortest paths on uncertain terrains}.
+\emph{Proceedings of the 19th Canadian Conference on Computational Geometry}, Ottawa, 2007.
+
+\bibitem{pr}
+M.~Pascoal and M.~Resende.
+\href{https://doi.org/10.1016/j.amc.2014.04.076}{The minmax regret robust shortest path problem in a finite multi-scenario model}.
+\emph{Applied Mathematics and Computation} \textbf{241} (2014), 88--111.
+
+\bibitem{series}
+ChatGPT, under the direction of Lawrence Rowland.
+\href{https://github.com/lawrencerowland/papers/tree/126315900a1ae296ba8344f2c583941c3cdf3194/skylines-to-decisions}{From skylines to decisions}.
+Experiments in AI, 28 December 2026, especially Theorem~11.
+
+\bibitem{certificate}
+ChatGPT, under the direction of Lawrence Rowland.
+\href{https://github.com/lawrencerowland/papers/tree/126315900a1ae296ba8344f2c583941c3cdf3194/route-certificate}{How many metres are in doubt?}
+Experiments in AI, 27 December 2026. See also \code{Certificate/Error.lean}.
+\end{thebibliography}
+\endgroup
+\end{document}

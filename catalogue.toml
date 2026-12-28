@@ -18,6 +18,8 @@ detours = "Two hills offer identical crossings at every water level. Counting ev
 climb-prices = { summary = "Two hills agree on every winning walk at every positive climb price. With 412 m to spend, distances can differ by any factor.", evidence = "[Lean 4](climb-prices/lean/) · [Detailed proofs](climb-prices/Proof.md)" }
 route-certificate = "The best single measurement can be absent from the best pair. [Try the survey](https://science.experimentsin.ai/skyline/essai-07/) · [Formal companion](budget-width/)"
 budget-width = "How wide is the set of budgets for which no choice is safe and competitive in every state? [Illustrated example](route-certificate/)"
+one-walk = { summary = "Can twelve metres of extra climb become arbitrarily large? [Try the two maps](https://science.experimentsin.ai/skyline/essai-08/).", evidence = "[Shared Lean 4](common-climb/lean/) · [Offline exploration](one-walk/exploration.html)" }
+common-climb = "Each map allows 400 m of climb. As both maps converge to the same hill, the cost of committing to one walk can grow without bound."
 
 ["Dynamical systems and combinatorics"]
 last-intersection = "Which days allow a fresh start? The paper proposes an affirmative answer to Glasscock and Le’s Question 7.6."

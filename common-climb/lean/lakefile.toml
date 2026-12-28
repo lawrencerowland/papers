@@ -1,0 +1,15 @@
+name = "common_climb"
+version = "1.0.0"
+defaultTargets = ["Grooves"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[require]]
+name = "landscape_synthesis"
+path = "../../skylines-to-decisions/lean"
+
+[[lean_lib]]
+name = "Grooves"

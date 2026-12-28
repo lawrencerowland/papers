@@ -15,6 +15,8 @@ A distance office can tell you the shortest walk at every climb limit. Can it te
 - **Pages 21–29** prove the common-walk criterion, finite witnesses, an indistinguishable pair and families requiring arbitrarily many maps to show failure.
 - **Pages 30–38** connect those results to the width of uncertain budgets and the value of one more measurement. The [illustrated paper](../route-certificate/) and [formal companion](../budget-width/) give the details.
 
+**After Theorem 11.** Could the extra twelve metres be arbitrarily large? Follow [One walk for two maps](../one-walk/) for the illustrated answer and [its formal companion](../common-climb/) for the general theorems.
+
 ## Replay the new proofs
 
 Clone this repository with the neighbouring projects intact. Use Python 3, Git and Lean 4.24.0 via elan. The Lake manifest pins mathlib and the project builds on [the route project](../route-certificate/lean/).

@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>One walk for two maps · Reading landscapes</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#172f3d;--faint:#50636b;--line:#c1ceca;--green:#00695d;--copper:#aa4220;--wash:#e8f2ed;--pale:#f3f5ef;--strong:#123e3a;--white:#fff;--gold:#e68939}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1100px;margin:auto;padding:1.1rem clamp(1rem,4vw,3.5rem) 2rem}
+h1,h2,h3{font:400 clamp(2rem,5vw,3.4rem)/1.06 Georgia,serif;letter-spacing:-.032em;margin:1rem 0 .45rem}h2{font-size:clamp(1.5rem,3vw,2.08rem);margin:.1rem 0 .6rem}h3{font-size:1.45rem;margin-top:.65rem}p{margin:.48rem 0 .9rem}header p{max-width:48rem;font-size:1.08rem}
+.strap,footer,.row,.legend,nav,.actions,.between{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.strap,footer,.between{justify-content:space-between}.strap,footer{font-size:.8rem;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:.8rem}.strap,.eyebrow,.stat small{color:var(--green);font:700 .73rem/1.35 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+footer{margin-top:2rem;border:0;border-top:1px solid var(--line);padding:1rem 0}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}button,input[type=number],select{padding:.5rem .78rem;min-height:2.65rem;border:1px solid var(--line);background:var(--paper);border-radius:5px}button{cursor:pointer;font-weight:590}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button:hover,button:focus-visible{background:var(--wash);border-color:var(--green)}button[aria-pressed=true],.primary{background:var(--strong);color:var(--white);border-color:var(--strong)}button.primary:hover{background:var(--green);color:var(--paper)}
+input[type=range]{width:100%;cursor:pointer;display:block;margin:.35rem 0;min-height:2.25rem}input[type=number]{width:9rem;max-width:100%}nav{gap:.3rem;margin:1.2rem 0 1.5rem;border-bottom:1px solid var(--line);padding-bottom:1rem}nav button{border-color:transparent;background:transparent}nav .reset{margin-left:auto;font-weight:500;color:var(--faint)}
+a{color:var(--green);text-underline-offset:3px}.sub,.note,figcaption,.hint{color:var(--faint);font-size:.91rem}.sub{max-width:49rem}.note{font-size:.84rem}.hint{font-size:.82rem;display:flex;justify-content:space-between;gap:.5rem}
+figure{margin:0;min-width:0}figcaption{margin:.7rem 0 .6rem}.terrain,.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}.grid{grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:2rem}.terrain{gap:.8rem;align-items:stretch}.terrain figure{overflow:hidden;border-radius:7px;background:var(--pale);padding:.9rem 1rem .65rem}.terrain figcaption{margin:0;font-weight:650;font-size:1rem}.terrain figure:last-child figcaption,.warm{color:var(--copper)}.terrain figure:first-child figcaption,.cool{color:var(--green)}
+canvas,.panel svg{display:block;width:100%;height:auto}canvas{touch-action:pan-y;cursor:crosshair}canvas.drag{touch-action:none}
+.graph{overflow:hidden;background:var(--pale);padding:.5rem;border-radius:7px}#profile{aspect-ratio:560/208}#bill{aspect-ratio:535/248}#plan{max-width:480px;margin:.5rem auto}
+.legend{font-size:.84rem;margin-top:.45rem;gap:1rem}.legend i{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle;margin:0 .27rem 3px 0}.legend i.dash{border-top-style:dashed}.legend i.dot{border-top-style:dotted}
+.scrub{overflow:hidden}.scrub,.stat,.explain{padding:1rem 1.1rem;background:var(--wash);border-radius:6px}.scrub{margin:1rem 0}.scrub p,.explain p,.stat p{margin-bottom:0}.scrub>label,.item label,.between label{font-weight:650}
+.actions{margin:.55rem 0 0;gap:.47rem}.actions button{min-height:2.5rem;font-size:.9rem}.angle{font-size:1.15em;font-weight:650}.scrub .hint.directions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:0;text-align:center;margin-inline:-12.5%}.scrub .hint.directions span{position:relative}.scrub .hint.directions span:first-child{left:1.05em}.scrub .hint.directions span:last-child{right:1.05em}
+.stats{grid-template-columns:1fr 1fr;margin:1.25rem 0 .85rem;gap:.7rem;align-items:stretch}.stat{background:var(--pale);min-width:0;border-radius:0;border-top:2px solid var(--green)}
+.stat small{letter-spacing:.06em;font-size:.72rem;display:block}.stat output{display:block;font:400 clamp(1.5rem,3.9vw,2.4rem)/1.1 Georgia,serif;overflow-wrap:anywhere;margin-top:.4rem;color:var(--ink)}.stat.accent{background:var(--wash)}
+.item{margin:.65rem 0 1.2rem}.item:first-child{margin-top:0}.item p,.hint{margin:.25rem 0 .4rem}.spaced{margin:1.4rem 0}
+.explain{border-left:3px solid var(--green);background:var(--wash)}.explain strong{color:var(--green)}.formula{font:400 clamp(1.3rem,3vw,1.65rem)/1.25 Georgia,serif;color:var(--green);margin:.8rem 0}.support{padding-top:.4rem;margin-top:.75rem;border-top:1px solid var(--line)}details{border-top:1px solid var(--line);margin:1.2rem 0;padding:.65rem .1rem}summary{cursor:pointer;color:var(--green);font-weight:650;padding:.3rem 0}details p{max-width:48rem}details[open]{border-bottom:1px solid var(--line)}
+.next{margin-top:1.45rem}.panel{min-width:0}.panel>p{max-width:51rem}.price{border-bottom:1px solid var(--line);padding-bottom:.35rem}.price strong{font-variant-numeric:tabular-nums}.tick{color:var(--green);font-weight:700}
+[hidden]{display:none!important}noscript{display:block;padding:1rem;background:var(--wash)}
+@media(prefers-color-scheme:dark){:root{--paper:#102129;--ink:#f5f4e9;--line:#45606b;--green:#7ce1c6;--copper:#ffac80;--wash:#1b3a3a;--pale:#192e37;--faint:#b2c6c9;--strong:#75d6bf;--white:#0a2b28;--gold:#ffba7d}}
+@media(max-width:770px){main{padding-top:.9rem}.grid{grid-template-columns:1fr;gap:1rem}.terrain{gap:.38rem}.terrain.plan canvas{width:149%;margin-left:-24.5%}.terrain figure{padding:.65rem .5rem}.terrain figcaption{font-size:.88rem}.terrain figcaption output{width:100%;display:block}.strap{font-size:.66rem}nav{margin-top:.8rem;display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:stretch;gap:.2rem}nav button{padding:.45rem .35rem;font-size:.87rem}nav span{display:none}.stat{padding:.8rem}.actions button{font-size:.85rem;padding:.44rem .52rem}.stats{grid-template-columns:1fr 1fr;gap:.5rem}.stats .accent{grid-column:1/-1}.stats .accent output{font-size:2rem}.scrub{padding:.85rem}.scrub .between{gap:.35rem}.scrub .between label{font-size:.94rem}.graph{padding:.25rem}#step2 .stats,#step3 .stats,#step4 .stats{grid-template-columns:1fr}.stat output{font-size:1.8rem}.row{gap:.38rem}.row button{font-size:.85rem}.hint{font-size:.77rem}}
+@media(max-width:400px){.stats{gap:.35rem}nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:.81rem}nav .reset{grid-column:3;min-height:2rem}.explain{padding:.87rem}.terrain figcaption{font-size:.8rem}.strap{letter-spacing:.065em}header p{font-size:1rem}input[type=number]{width:8rem}}
+#grooves4{font-size:clamp(1.42rem,3.2vw,2.25rem)}
+ #step4 .scrub{margin-top:0}
+ @media(max-width:770px){nav{grid-template-columns:repeat(4,1fr) auto}}
+ @media(max-width:510px){nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:.16rem}nav button{padding:.3rem .15rem;font-size:.8rem;line-height:1.16}nav .reset{grid-column:4;font-size:.76rem;min-height:1.9rem}nav{margin-bottom:1rem;padding-bottom:.42rem}}
+ @media(max-width:900px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}nav .reset{margin:0;grid-column:auto;font-size:.9rem}nav button{font-size:.9rem;min-height:2.7rem;padding:.36rem .15rem;line-height:1.1}}
+ @media print{nav,button,input[type=range],.hint,.next{display:none!important}.panel[hidden]{display:block!important}.panel{break-before:page}#step1{break-before:auto}.grid{grid-template-columns:1fr 1fr!important}.stat,.explain,figure{break-inside:avoid}body{font-size:11pt}*{print-color-adjust:exact}}
+</style>
+<main>
+<header>
+<div class="strap"><span>Reading landscapes</span><span>The skyline · Exploration 08</span></div>
+<h1>One walk for two maps</h1>
+<p>The summits are 800 metres high. The pass is at 400. Either map lets you cross with 400 metres of climb. <strong>How much do you need if you must draw your route first?</strong></p>
+</header>
+<noscript>This exploration needs JavaScript. The paper contains the full argument. The excess can be arbitrarily large at any positive height tolerance. With a common slope limit L above 800 m/km, the worst excess approaches L − 400 metres.</noscript>
+<nav aria-label="Explore in five steps">
+<button data-go="1" aria-pressed="true"><span>1 · </span>The gaps</button>
+<button data-go="2" aria-pressed="false"><span>2 · </span>The climb</button>
+<button data-go="3" aria-pressed="false"><span>3 · </span>The limit</button>
+<button data-go="4" aria-pressed="false"><span>4 · </span>The record</button>
+<button data-go="5" aria-pressed="false"><span>5 · </span>The link</button>
+<button class="reset" id="reset">Reset</button>
+</nav>
+<section class="panel" id="step1" aria-labelledby="title1">
+<div class="between"><h2 id="title1" tabindex="-1">Find the way out</h2><div class="row"><button id="top" aria-pressed="true">Plan</button><button id="relief" aria-pressed="false">Relief</button></div></div>
+<p>Here’s one summit. Tap a diagram or move the slider to try one line on both maps. The darker the groove, the deeper the cut.</p>
+<div class="terrain">
+<figure><figcaption class="between">Map A <output id="aname"></output></figcaption>
+<canvas width="900" height="544" id="diskA" role="img" aria-label="Grooves around the first summit on map A. Its opening is at the top."></canvas></figure>
+<figure><figcaption class="between">Map B <output id="bname"></output></figcaption>
+<canvas width="900" height="544" id="diskB" role="img" aria-label="Grooves around the same summit on map B. Its opening is at the bottom."></canvas></figure>
+</div>
+<div class="scrub">
+<div class="between"><label for="angle">Direction in the ring diagram</label><output id="ang" for="angle" class="angle"></output></div>
+<input type="range" id="angle" min="0" max="360" step="1" value="90">
+<div class="hint directions"><span>Right</span><span>Up</span><span>Left</span><span>Down</span><span>Right</span></div>
+<div class="actions">
+<button data-angle="90">A’s opening</button><button data-angle="270">B’s opening</button><button data-angle="0">Split the difference</button>
+</div>
+</div>
+<div class="grid">
+<figure><div class="graph"><svg id="profile" viewBox="0 0 560 208" role="img" aria-label="The two elevation profiles and their mean through four grooves"></svg></div>
+<div class="legend"><span class="cool"><i></i>Map A</span><span class="warm"><i class="dash"></i>Map B</span><span><i class="dot"></i>Mean</span></div>
+<figcaption>Four full grooves on the way out. The vertical scale is enlarged. The dotted line gives the mean height. It stays put as the other lines move.</figcaption></figure>
+<div><h3>Can you avoid every dip?</h3><p id="reason" aria-live="polite"></p>
+<p>Even a winding route has to cross each ring. The mean height is constant all the way round each ring. Changing direction cannot remove these rises from the mean.</p>
+</div>
+</div>
+<details><summary>What the pictures show</summary>
+<p>These idealised hills agree on the whole side-on skyline, the height distribution in each map column and every combination of distance and ascent that a walker can manage on each map separately.</p>
+<p>These are the two height fields in equation (2) around the first summit. The diagrams use circular coordinates <em>u = x² − 1</em> and <em>v = y + 1</em>. They enlarge vertical changes and show the radius √(u² + v²) up to 0.18. Tap a diagram to choose a direction, measured anticlockwise from the right in these coordinates.</p>
+<p>In the central range 0.01 ≤ <em>q</em> = u² + v² ≤ 0.02 the groove depth is <em>b = 1.5 [1 − cos(8π(100q − 1))]</em> metres. The depths shown above are the largest cuts below the smooth hill along the marked direction. The chart plots heights against <em>q</em> in that range. The shaded relief also includes the taper on either side.</p>
+<p>Map A reads 800 − q − b(1 − sin θ). On map B, change the minus sign before sin θ to a plus. The mean is 800 − q − b. At the second summit there is another set of rings. The openings on each map connect to its own route across the pass.</p>
+</details>
+<div class="between next"><span class="note">One example · Theorem 1</span><button class="primary" data-go="2">Count the climbs</button></div>
+</section><section class="panel" id="step2" aria-labelledby="title2" hidden>
+<h2 id="title2" tabindex="-1">How much can little dips add up to?</h2>
+<p>Make the maps agree more closely, then add more grooves around each summit. Both summits and the pass stay exactly where they were. There is no slope limit in this experiment.</p>
+<div class="actions spaced"><button data-sample="small">Four grooves</button><button data-sample="hundred">100 grooves</button><button data-sample="tiny">The 1 cm test</button><button data-sample="millimetre">The 1 mm test</button></div>
+<div class="grid">
+<div>
+<div class="item"><div class="between"><label for="epsilon">Maps differ by at most</label><output class="tick" id="tolLabel" for="epsilon"></output></div>
+<input type="range" min="0" max="9" value="1" step="1" id="epsilon" aria-describedby="tolInfo">
+<div class="hint"><span>1 mm</span><span>12 m</span></div>
+<p class="note" id="tolInfo">Maximum difference at any point, across the whole square.</p></div>
+<div class="item"><div class="between"><label for="rings">Full grooves counted per summit</label><input id="rings" aria-describedby="ringHint" type="number" min="1" max="10000000" step="1" value="100002" inputmode="numeric"></div>
+<input aria-label="Grooves per summit on a logarithmic scale" type="range" min="0" max="700" step="1" id="nslide">
+<div class="hint" id="ringHint"><span>1</span><span>Logarithmic scale</span><span>10 million</span></div></div>
+<button class="primary" id="beat">Force over 1,000 m extra</button>
+</div>
+<div>
+<figure><div class="graph"><svg id="bill" viewBox="0 0 535 248" role="img" aria-label="A magnified cross section with the rise from one trough to the next rim"></svg></div>
+<figcaption id="billCaption"></figcaption></figure>
+</div>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Map known in advance</small><output>400 m</output><p class="note">A route chosen separately for either map.</p></div>
+<div class="stat accent"><small>One route for both · at least</small><output id="total"></output><p id="excess" class="note"></p></div>
+</div>
+<div class="explain"><strong>How the sums work</strong><p id="calc"></p>
+<div class="formula" id="formula"></div><p class="note">This is a lower bound for every marked route. The best common walk might cost more. We count full grooves in the marked band, reading from each middle to the next rim. The outer taper is left out of the sum.</p></div>
+<details><summary>Why the bound applies to every walk</summary>
+<p>At the middle of the square, every route must be down to 400 metres or less. That alone forces at least 400 metres of climbing to get back up to the second summit. Read the approach to each summit outwards. Each of the <em>n</em> full grooves adds a rise of at least <em>δ/2 − 1/(200n)</em> metres to the mean profile, where <em>δ</em> is the maximum allowed height difference in metres. A negative reading contributes zero.</p>
+<p>The two hills have equal heights at both ends. Run the second outward reading in reverse and add the two halves. Even a walk that turns back many times contains the required crossings in order. Whenever the mean rises, the average of the two climbs over that stretch is at least as large as the rise. One of the two whole walks must therefore climb at least as much as the mean.</p>
+<p>A small difference in the heights tells us nothing about how rough the maps are allowed to become. The factor 0.01 comes from the small underlying slope, summed over both hills. The slider stops at ten million grooves. The mathematical construction has no such limit. Counting every uphill step is essential.</p>
+</details>
+<div class="between next"><button data-go="1">The gaps</button><button class="primary" data-go="3">Limit the slope</button></div>
+</section>
+<section class="panel" id="step3" aria-labelledby="title3" hidden>
+<h2 id="title3" tabindex="-1">What if the hill can only be so steep?</h2>
+<p>Keep the same four-kilometre square, the same two summits and the same 400 m pass. Now look across <strong>all</strong> matching pairs within <span id="limitTolerance"></span> of each other, subject to a common slope limit. This is a fresh construction.</p>
+<div class="grid">
+<figure>
+<div class="graph"><svg id="plan" role="img" aria-label="Two summits in a four-kilometre square. A shared walk goes out to the flat rim, along it, then back to the second summit." viewBox="0 0 450 411"></svg></div>
+<div class="legend"><span class="cool"><i></i>Shared walk</span><span class="warm"><i class="dash"></i>Central ridge</span></div>
+<figcaption>A plan view. The shaded discs and ridge illustrate the limiting construction. The green route works on every eligible hill.</figcaption>
+</figure>
+<div>
+<div class="scrub"><div class="between"><label for="slope">Slope limit</label><output class="tick" id="slabel" for="slope"></output></div>
+<input type="range" min="800" max="2400" step="1" value="900" id="slope"><div class="hint"><span>800 m/km</span><span>2,400 m/km</span></div>
+<div class="actions"><button data-slope="800">800</button><button data-slope="801">801</button><button data-slope="900">900</button><button data-slope="1000">1,000</button><button data-slope="1600">1,600</button></div>
+<p id="degrees" class="note"></p></div>
+<div aria-live="polite">
+<div id="infeasible" hidden class="explain"><strong>No smooth map can meet that cap.</strong>
+<p>The nearest edge is one kilometre from a summit. It must lose all 800 m in that kilometre, yet starts with zero gradient. The slope must exceed 800 m/km somewhere.</p></div>
+<div id="limitResult">
+<div class="stats">
+<div class="stat"><small>Shared budget approaches</small><output id="roof"></output></div>
+<div class="stat accent"><small>Extra ascent approaches</small><output id="diff"></output></div>
+</div>
+<p id="quant"></p>
+</div></div>
+</div>
+</div>
+<div class="explain" id="walk">
+<strong>One marked walk that meets the cap</strong>
+<p>Go one kilometre out to the boundary. Walk six kilometres along it at height zero. Walk the last kilometre up to the other top. Even if both approaches are full of ups and downs, the limit on slope controls their total variation.</p>
+<p class="formula" id="split"></p>
+<p id="detail"></p>
+</div>
+<div id="extraLimit">
+<h3 class="spaced">Can you avoid the ridge?</h3>
+<p>Try joining it later. Crossing fewer grooves along the ridge looks attractive. How far down the hill do you have to go to manage that?</p>
+<div class="grid">
+<figure>
+<div class="graph"><svg id="trade" viewBox="0 0 446 245" role="img" aria-label="The distance left on the ridge and the cost of reaching it change in opposite directions."></svg></div>
+<figcaption id="tradeCaption"></figcaption>
+</figure>
+<div>
+<div class="scrub"><div class="between"><label for="joinRidge">Join the ridge</label><output id="entry" class="tick" for="joinRidge"></output></div>
+<input type="range" min="0" max="100" step="1" value="40" id="joinRidge">
+<div class="hint"><span>By the summit</span><span>By the pass</span></div>
+<div class="actions"><button data-entry="0">Early</button><button data-entry="50">Halfway</button><button data-entry="100">Late</button></div></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="between price"><span>Summit grooves</span><strong id="discCost"></strong></div>
+<div class="between price"><span>Height lost</span><strong id="approach"></strong></div>
+<div class="between price"><span>Ridge grooves</span><strong id="cutsCost"></strong></div>
+<div class="between price"><strong>Sum</strong><output id="sumCost" class="tick"></output></div>
+</div>
+</div>
+</div>
+<p>The cost here counts <strong>all ups and downs</strong> from one summit to the middle, averaged over the two maps. The other half gives the same bound. Over the whole journey exactly half the total vertical movement is ascent. That’s why the sum above is also the limiting lower bound on the worse map’s climb.</p>
+<p class="note">These are the limiting terms on page 17. For a particular pair there is a small error allowance, which can be made arbitrarily small. The slider varies the point of entry in the argument. It doesn’t assert that every entry point can be reached at exactly the displayed cost.</p>
+<details id="gateInfo">
+<summary>How do the openings move without breaking the slope limit?</summary>
+<div class="grid">
+<figure>
+<div class="graph"><svg id="openings" role="img" viewBox="0 0 410 382" aria-label="A group of widening grooves with opposite openings. The path uses a level edge to reach each new opening."></svg></div>
+<div class="legend"><span class="cool"><i></i>Map A opening</span><span class="warm"><i></i>Map B opening</span></div>
+<figcaption>One group of grooves in plan, enlarged. The outline of each edge follows the formula on page 9.</figcaption>
+</figure>
+<div>
+<p>A deep cut needs more width if the sides can only be so steep. Each group shares <strong>one extra groove’s width</strong>. It goes to a different place on each successive ring.</p>
+<div class="scrub">
+<div class="between"><label for="slot">Highlight a groove</label><output class="tick" id="slotLabel" for="slot"></output></div>
+<input type="range" id="slot" min="1" max="5" step="1" value="3">
+<div class="between"><label for="groupSize">Grooves in group</label><select id="groupSize"><option>3</option><option selected>5</option><option>9</option><option>15</option></select></div>
+<p class="note" id="share"></p>
+</div>
+<div class="actions" aria-label="Route shown"><button data-branch="1" aria-pressed="true">Walk A</button><button data-branch="-1" aria-pressed="false">Walk B</button><button data-branch="0" aria-pressed="false">Just the edges</button></div>
+<p id="branchText" aria-live="polite"></p>
+</div>
+</div>
+</details>
+<details><summary>Why a centimetre and a millimetre give the same ceiling</summary>
+<p>Change the allowed map difference under <button data-go="2">The climb</button> and return here. The limit stays put. We can fit many more, much shallower grooves without any one of them becoming too steep. The shaded discs in the plan have limiting radius <em>1 − 800/L</em> km. Actual radii in the proof are a little smaller.</p>
+<p>If the two maps were identical you could use the single-map route for 400 m. The jump comes from allowing arbitrarily many tiny variations. A restriction on how fast the gradient can change would pose a different problem.</p>
+</details>
+</div>
+<div class="support"><p class="note"><strong>What has been checked?</strong> Lean 4 verifies the unbounded extra climb, the safe boundary route and its strict saving. It also verifies the exact limiting value at every feasible slope cap, including the construction of the maps and their individual walks. These pictures illustrate the argument. Independent human review is open.</p></div>
+<div class="between next"><button data-go="2">The climb</button><button data-go="4" class="primary">The last millimetre</button></div>
+</section>
+<section class="panel" id="step4" aria-labelledby="title4" hidden>
+<h2 id="title4" tabindex="-1">How much does the last millimetre tell you?</h2>
+<p>Start with a smooth hill where the straight walk between the summits costs 400 m of climb. Cut very shallow grooves to make two versions. The openings now lean towards the pass. Each version has its own gently bent route. There’s no slope limit in this experiment.</p>
+<div class="grid">
+<div>
+<div class="scrub">
+<div class="between"><label for="shave">Cut depth at most</label><output id="shaveDepth" class="tick" for="shave"></output></div>
+<input type="range" id="shave" min="0" max="7" step="1" value="3">
+<div class="hint"><span>1 m</span><span>Shallower cuts</span><span>Uncut</span></div>
+<div class="actions"><button data-cut="0">1 m</button><button data-cut="2">1 cm</button><button data-cut="3">1 mm</button><button data-cut="6">1 µm</button><button data-cut="7">No cuts</button></div>
+</div>
+<figure>
+<div class="graph"><svg id="bend" viewBox="0 0 445 247" role="img" aria-labelledby="bendCaption"></svg></div>
+<div class="legend" id="bentLegend"><span class="cool"><i></i>Route A</span><span class="warm"><i class="dash"></i>Route B</span><span><i class="dot"></i>Direct line</span></div>
+<div class="actions"><button data-offset="0" aria-pressed="false">Plan to scale</button><button data-offset="1" aria-pressed="true">Magnify the bends</button></div>
+<figcaption id="bendCaption"></figcaption>
+</figure>
+</div>
+<div>
+<h3>Can I do it with 400 m of climb?</h3>
+<p>Choose how to measure distance on the ground. Test each map separately.</p>
+<div class="actions" role="group" aria-label="Distance measure"><button data-ruler="direct" aria-pressed="true">Straight-line</button><button data-ruler="grid" aria-pressed="false">Grid</button></div>
+<p class="note" id="howFar"></p>
+<div class="actions" role="group" aria-label="Extra length permitted"><button data-spare="0" aria-pressed="true">Exactly shortest</button><button data-spare="1" aria-pressed="false" id="allowMore">Allow 1 m more</button></div>
+<div aria-live="polite" aria-atomic="true">
+<p class="formula" id="answer4"></p>
+<p id="why4"></p>
+</div>
+</div>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Full grooves counted per summit</small><output id="grooves4"></output><p class="note">Counted in the marked band on both maps. The diagram shows the routes.</p></div>
+<div class="stat accent"><small>One route drawn in advance</small><output id="shared4"></output><p class="note">Even with unlimited distance and whichever ruler you choose.</p></div>
+</div>
+<div class="explain"><strong>Try to make the maps identical</strong>
+<p id="vanish4"></p>
+<p>Switch between <button data-cut="6">1 µm</button> and <button data-cut="7">No cuts</button>. Going from a millionth of a metre to zero removes all the grooves at once.</p></div>
+<details id="book4"><summary>What if every answer in the record must stay fixed?</summary>
+<p>Imagine listing every distance and climb budget that works. The two maps in each pair agree on the entire list for both measures of distance.</p>
+<p><strong>Grid distance.</strong> All the pairs in this experiment have the same list. Every distance of at least 4 km works with any climb budget of at least 400 m. A bent walk can be shortest because it keeps moving east and north.</p>
+<p><strong>Straight-line distance.</strong> The shortest route is unique. Take any climb budget the record allows at exactly that distance. The very same line works on both maps at that budget. Fixing this record as the hills change therefore puts a ceiling on the common climb.</p>
+<p>For any fixed positive extra distance, eventually both maps allow 400 m. At the exact minimum, every fixed climb budget eventually fails. No smooth hill gives that entire limiting set of answers. The direct line on a smooth hill always has finite climb.</p>
+</details>
+<details><summary>How the numbers and lines are calculated</summary>
+<p id="recipe4"></p>
+<p>For each cut pair and −1 ≤ x ≤ 1, the routes have y = x ± β min(1 − x², 3x²). The vertical offset in the diagram is a <em>map coordinate</em>. It measures a change of position on the ground, in kilometres. It is separate from the cut depth in metres of elevation.</p>
+<p>This is one sequence from Theorem 5. The rapid growth relies on exceptionally fine detail. These are mathematical examples, with no estimate for a real hillside.</p></details>
+<div class="support"><p class="note">Lean 4 checks the record criterion and the existence of a single sequence with vanishing cuts and diverging shared climb. The diagrams illustrate the proof on pages 18–23.</p></div>
+<div class="between next"><button data-go="3">The limit</button><button data-go="5" class="primary">Link the walks</button></div>
+</section>
+<section class="panel" id="step5" aria-labelledby="title5" hidden>
+<h2 id="title5" tabindex="-1">What if both walks are nearly straight?</h2>
+<p>Both maps let you cross for 400 m of climbing. Now each of those walks has to stay close to the shortest possible <em>ground distance</em>. Can you use part of one walk and part of the other?</p>
+<div class="grid">
+<div>
+<div class="scrub">
+<label for="linkExtra">Extra distance allowed on each walk</label>
+<div class="between"><output id="linkExtraShow" class="angle" for="linkExtra"></output><span class="note">Beyond 2√2 km</span></div>
+<input type="range" id="linkExtra" min="0" max="100" value="10" step="1">
+<div class="actions"><button data-extra="0">Exactly straight</button><button data-extra="10">1 m</button><button data-extra="100">10 m</button></div>
+</div>
+<div class="scrub">
+<label for="linkL">Maximum slope on both maps</label>
+<output id="linkLShow" for="linkL" class="angle"></output>
+<input type="range" id="linkL" min="810" max="2000" value="1000" step="10">
+<div class="actions"><button data-linkcap="810">810 m/km</button><button data-linkcap="1000">45°</button><button data-linkcap="1500">1,500 m/km</button></div>
+</div>
+</div>
+<figure><div class="graph">
+<svg viewBox="0 0 420 236" id="linkPicture" role="img" aria-labelledby="linkTitle linkDesc">
+<title id="linkTitle">A route made from two walks</title>
+<desc id="linkDesc">Choose an order before learning the map. Follow one walk, cross the short link, then finish on the other walk.</desc>
+<g style="font:600 15px system-ui,sans-serif">
+<text x="210" y="24" text-anchor="middle" fill="var(--green)" id="linkUpper">Walk A</text>
+<text x="210" y="224" text-anchor="middle" fill="var(--copper)" id="linkLower">Walk B</text>
+<path d="M35 119 H385" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path id="linkAL" stroke="var(--green)"/><path id="linkAR" stroke="var(--green)"/>
+<path id="linkBL" stroke="var(--copper)"/><path id="linkBR" stroke="var(--copper)"/>
+<path id="linkBridge" stroke="var(--ink)" stroke-width="2.5"/>
+</g>
+<g fill="var(--ink)"><circle cx="35" cy="119" r="5"/><circle cx="385" cy="119" r="5"/>
+<text x="13" y="124">P</text><text x="394" y="124">Q</text>
+<text x="220" y="112" id="linkMax" style="paint-order:stroke;stroke:var(--pale);stroke-width:6"></text>
+<path id="linkArrow"/></g></g>
+</svg></div>
+<figcaption id="linkCaption"></figcaption>
+<div id="linkOrder"><p class="note">When does walk B save more variation against its slope ceiling?</p><div class="actions">
+<button data-linklate="1">In its second half</button><button data-linklate="0">In its first half</button>
+</div></div></figure>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><small>Shared length at most</small><output id="linkLength"></output></div>
+<div class="stat accent"><small>Shared climb at most</small><output id="linkClimb"></output></div>
+</div>
+<div class="explain"><strong id="linkLead"></strong><p id="linkMeaning"></p></div>
+<details><summary>Why one change of path works</summary>
+<p>Run both walks at speed at most one for the same time, allowing rests. On each walk compare the largest vertical movement the slope limit permits with the movement actually used, counting both rises and falls. The difference is its saving. It can only increase.</p>
+<p>Pick the moment when A has earned half the required saving. Either half of A can now be used. For B use whichever part has saved enough. Join those two parts by the straight line between the walkers at that moment. The drawing shows the special case where A earns half the required saving halfway through. The proof allows the change anywhere.</p>
+<p>Let <em>d</em> be the individual distance allowance in km. The walkers are never more than <em>r</em> = √(d² − 8) km apart. With a slope cap of <em>L</em> m/km the joined walk has length at most <em>d + r</em> km and climb at most</p>
+<p class="formula">200 + Ld/4 + Lr/2 metres.</p>
+<p>At the exact minimum there is just one straight route. Its cost is 400 m. For positive extra distances the expression is a guarantee. Whether examples can approach the limiting bound is open. See <a href="https://science.experimentsin.ai/papers/common-climb/#p11">the formal paper, pages 11–12</a>.</p>
+</details>
+<div class="between next"><button data-go="4">The record</button><button data-go="1" class="primary">Back to the summit</button></div>
+</section>
+<footer><span>28 December 2026 · <a href="https://science.experimentsin.ai/papers/one-walk/">Illustrated paper</a> · <a href="https://science.experimentsin.ai/papers/common-climb/">Formal paper</a></span>
+<a href="https://science.experimentsin.ai/mathematics/#reading-landscapes">Reading landscapes</a></footer>
+</main>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const pi=Math.PI,sin=Math.sin,cos=Math.cos,hypot=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min;
+const f=(v,k=3)=> Number(v).toLocaleString('en-GB',{maximumFractionDigits:k});
+const val=(id,s)=>$(id).textContent=s, pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
+const clamp=(x,lo,hi)=>min(hi,max(lo,x));
+const tints=()=>getComputedStyle(document.documentElement), colour=n=>tints().getPropertyValue('--'+n).trim();
+const step=t=> t<=0?0:t>=1?1:1/(1+Math.exp(1/t-1/(1-t)));
+const taper=q=>step(200*q-1)*step(100*(1/32-q));
+const groove=(q)=>1.5*taper(q)*(1-cos((100*q-1)*8*pi));
+const level=(q,ang,j)=>800-q-groove(q)*(1-j*sin(ang));
+const svgText=(x,y,s,fill='ink',align='start',size=16,wt=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-size="'+size+'" font-family="system-ui, sans-serif" font-weight="'+wt+'" fill="'+colour(fill)+'">'+s+'</text>';
+const line=(x,y,z,w,c='line',weight=1,dash='')=>'<path d="M'+x+' '+y+' L'+z+' '+w+'" fill="none" stroke="'+colour(c)+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>';
+const dot=(x,y,r,c='ink')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+colour(c)+'"/>';
+const stroke=(pts,c,weight=3,dash='')=>'<polyline points="'+pts.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ')+'" fill="none" stroke="'+colour(c)+'" stroke-width="'+weight+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+const tol=[1,10,50,100,250,500,1000,2000,6000,12000],tolerance=()=>tol[+$('epsilon').value];
+const formatTol=v=>v<10?v+' mm':v<1000?f(v/10)+' cm':f(v/1000)+' m';
+let which=1,tilted=false,number=100002,sceneDirty=true;
+// The terrain patch is a graph over u = x² − 1, v = y + 1 at P.
+// Scan each projected u-column from back to front, keeping its visible faces.
+const shape=()=>tilted?{cx:450,cy:248,rx:396,ry:211,z:3.7}:{cx:450,cy:272,rx:255,ry:255,z:0};
+let cached={};
+function surface(sign){
+ const {cx,cy,rx,ry,z}=shape(), w=900,h=544,dark=matchMedia('(prefers-color-scheme: dark)').matches;
+ const buff=document.createElement('canvas');buff.width=w;buff.height=h;
+ const ctx=buff.getContext('2d'), data=ctx.createImageData(w,h),out=data.data;
+ const radius=.18, low=sign===1?[0,86,82]:[153,48,12], high=dark?[190,207,201]:[246,248,226];
+ const grad=sign===1?[23,112,101]:[177,69,26];
+ for(let xx=cx-rx;xx<=cx+rx;xx++){
+   let u=(xx-cx)*radius/rx,v0=Math.sqrt(max(0,radius*radius-u*u));
+   let n=Math.ceil(7000*v0)+1, prevY=0,prevDrop=0,prevQ=0;
+   for(let k=0;k<=n;k++){
+     let v=v0*(1-2*k/n),q=u*u+v*v,r=Math.sqrt(q),d=q+(r>0?groove(q)*(1-sign*v/r):0),sy=cy-v*ry/radius+z*d;
+     if(k>0&&sy>prevY){
+       let normal=(d-prevDrop)*z/(sy-prevY), shadow=clamp(1-.21*normal,.64,1.22);
+       for(let yy=Math.round(prevY);yy<Math.round(sy);yy++){
+          if(yy<0||yy>=h)continue;
+          let near=clamp((yy+.5-prevY)/(sy-prevY),0,1),depth=d*near+prevDrop*(1-near);
+          let t=min(1,.015+depth/5.25+.075*r/radius);
+          let offset=4*(yy*w+xx),shade=shadow*(q>.01&&q<.02?1:.95);
+          for(let ch=0;ch<3;ch++)out[offset+ch]=shade*((1-t)*high[ch]+t*(low[ch]*.58+grad[ch]*.42));
+          out[offset+3]=255;
+       }
+     }
+     prevY=sy;prevDrop=d;prevQ=q;
+   }
+ }
+ ctx.putImageData(data,0,0);
+ ctx.lineWidth=2.6;ctx.strokeStyle=sign===1?'#216f65':'#aa512e';
+ ctx.beginPath();ctx.ellipse(cx,cy+z*radius*radius,rx,ry,0,0,pi*2);ctx.stroke();
+ ctx.setLineDash([5,6]);ctx.strokeStyle='rgba(23,47,61,.65)';ctx.lineWidth=1.6;
+ for(let q of [.01,.02]){
+   let t=Math.sqrt(q)/radius;
+   ctx.beginPath();ctx.ellipse(cx,cy+z*q,rx*t,ry*t,0,0,pi*2);ctx.stroke()
+ }
+ return buff;
+}
+function renderMaps(theta){
+ document.querySelector(".terrain").classList.toggle("plan",!tilted);
+ const {cx,cy,rx,ry}=shape();
+ if(sceneDirty){cached={1:surface(1),'-1':surface(-1)};sceneDirty=false}
+ for(const [name,j] of [['diskA',1],['diskB',-1]]){
+   const ctx=$(name).getContext('2d');ctx.clearRect(0,0,900,544);ctx.drawImage(cached[j],0,0);
+   const dx=rx*cos(theta),dy=-ry*sin(theta);
+   const ex=cx+.99*dx,ey=cy+.99*dy,alpha=Math.atan2(dy,dx);
+   ctx.lineCap='round';ctx.lineJoin='round';
+   for(const [c,width] of [['#fdf7df',12],['#142d3a',6]]){
+     ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();
+     ctx.moveTo(cx,cy);ctx.lineTo(ex,ey);
+     for(let a of [alpha-.53,alpha+.53]){ctx.moveTo(ex,ey);ctx.lineTo(ex-23*cos(a),ey-23*sin(a))}
+     ctx.stroke()
+   }
+   ctx.fillStyle='#132e3e';ctx.strokeStyle='#f9f4e0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,10,0,2*pi);ctx.fill();ctx.stroke();
+ }
+}
+function chart1(a){
+ const py=height=>21+(800-height)*25;
+ let runs=[],t='';
+ for(let v=800;v>=794;v-=2)t+=line(72,py(v),540,py(v),'line',1,'3 5')+svgText(62,py(v)+6,v+' m','faint','end',16);
+ for(let j of [1,-1,0]){
+   let pts=[];
+   for(let i=0;i<=600;i++){let q=.01+i/60000;pts.push([72+i*468/600,py(level(q,a,j))])}
+   runs.push(stroke(pts,j===1?'green':j===-1?'copper':'ink',j===0?3.1:3.8,j===0?'1 8':j===1?'':'11 7'));
+ }
+ $('profile').innerHTML=t+runs.join('')+svgText(72,201,'Inner rim','faint')+svgText(540,201,'Outer rim','faint','end');
+}
+function direction(){
+ let deg=+$('angle').value,theta=deg*pi/180,s=sin(theta);
+ val('ang',deg+'°');val('aname',f(3*(1-s),3)+' m cut');val('bname',f(3*(1+s),3)+' m cut');
+ val('reason',abs(s)>.999999?'Map '+(s>0?'A':'B')+' has no cut on this line. The other has six-metre cuts. The mean has three-metre cuts.':abs(s)<.000001?'Both maps now give exactly the same height along this line. Both have three-metre cuts.':'You have traded a deeper cut on one map for a shallower cut on the other. The mean still has a three-metre cut at the middle of each groove.');
+ pressed($('relief'),tilted);pressed($('top'),!tilted);
+ all('[data-angle]').forEach(el=>pressed(el,+el.dataset.angle===deg%360));
+ renderMaps(theta);chart1(theta)
+}
+for(const el of [$('diskA'),$('diskB')]){
+ const place=e=>{
+  let b=el.getBoundingClientRect(),{cx,cy,rx,ry}=shape();
+  let u=((e.clientX-b.left)*900/b.width-cx)/rx,v=(cy-(e.clientY-b.top)*544/b.height)/ry;
+  if(hypot(u,v)<.03)return;
+  $('angle').value=(Math.round(180*Math.atan2(v,u)/pi)+360)%360;direction()
+ };
+ el.addEventListener('pointerdown',e=>{if(e.button!==0)return;el.setPointerCapture(e.pointerId);place(e)});
+ el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId))place(e)});
+}
+$('angle').oninput=direction;
+all('[data-angle]').forEach(el=>el.onclick=()=>{$('angle').value=el.dataset.angle;direction()});
+for(let id of ['relief','top'])$(id).onclick=()=>{tilted=id==='relief';sceneDirty=true;direction()};
+// All totals are computed in whole millimetres before display.
+const samples={small:[8,4],hundred:[9,100],tiny:[1,100002],millimetre:[0,1000011]};
+function detailGraph(n,d){
+ const dip=d/2,loss=5/n,m=max(dip+loss,2*loss),px=t=>52+425*t,py=v=>38+143*v/m;
+ let pts=[];
+ for(let i=0;i<=300;i++){
+   const t=i/300,dep=2*t*loss+dip*(1-cos(t*2*pi))/2;
+   pts.push([px(t),py(dep)])
+ }
+ const p=pts[150],q=pts[300],rise=dip-loss,mid=(q[1]+p[1])/2;
+ let s=stroke(pts,'green',4)+dot(px(0),py(0),5,'green')+dot(...p,5,'copper')+dot(...q,5,'green');
+ s+=line(p[0]+5,p[1],q[0],p[1],'copper',1.6,'3 5')+line(q[0],p[1],q[0],q[1],'copper',2.5);
+ if(rise>0&&abs(q[1]-p[1])>32){
+  let dy=rise>0?1:-1;
+  s+=stroke([[q[0]-6,q[1]+12*dy],[q[0],q[1]+4*dy],[q[0]+6,q[1]+12*dy]],'copper',2.8)
+ }
+ s+=svgText(px(0),23,'Rim','ink','middle',18)+svgText(q[0],max(23,q[1]-15),'Next rim','ink','middle',18);
+ s+=svgText(p[0],p[1]+29,'Middle','faint','middle',18);
+ let amount=rise>0?f(rise,5)+' mm rise':'No net rise';
+ s+=svgText(265,24,amount,'copper','middle',20,650);
+ s+=svgText(265,239,'One groove · mean height','faint','middle',16);
+ $('bill').innerHTML=s;
+ val('billCaption','Magnified view of two readings. The smooth hill falls by '+f(loss,7)+' mm between the middle and the next rim.');
+}
+function count(sync=true){
+ const d=tolerance(),n=number,extra=max(0,n*d-10),rise=max(0,d/2-5/n);
+ if(sync){$('rings').value=n;$('nslide').value=Math.round(100*Math.log10(n))}
+ $('nslide').setAttribute('aria-valuetext',f(n)+' grooves');
+ $('epsilon').setAttribute('aria-valuetext',formatTol(d));
+ val('tolLabel',formatTol(d));
+ val('total',f((400000+extra)/1000)+' m');
+ val('excess',f(extra/1000)+' m of extra ascent above the individual 400 m.');
+ val('calc',rise>0?'The mean gains about '+f(rise,6)+' mm from each middle to the next rim. Count '+f(n)+' of these rises leaving the first summit, and another '+f(n)+' in the calculation from the second summit. Add the unavoidable 400 metres.':'At this scale the natural fall between the two readings absorbs the cut. The estimate guarantees the unavoidable 400 m. More grooves will reveal an extra cost.');
+ val('formula',extra>0?'400 + '+f(n)+' × '+f(d/1000)+' − 0.01 = '+f((400000+extra)/1000)+' m':'400 + 0 = 400 m');
+ all('[data-sample]').forEach(el=>{let [i,k]=samples[el.dataset.sample];pressed(el,d===tol[i]&&n===k)});
+ detailGraph(n,d);
+}
+function choose(s){let [e,n]=samples[s];number=n;$('epsilon').value=e;count()}
+all('[data-sample]').forEach(el=>el.onclick=()=>choose(el.dataset.sample));
+$('epsilon').oninput=()=>count();
+$('nslide').oninput=()=>{number=Math.round(10**(+$('nslide').value/100));$('rings').value=number;count(false)};
+$('rings').oninput=()=>{const v=$('rings').valueAsNumber;if(Number.isInteger(v)&&v>=1&&v<=10000000){number=v;$('nslide').value=Math.round(Math.log10(v)*100);count(false)}};
+$('rings').onchange=()=>{let v=$('rings').valueAsNumber;if(Number.isFinite(v))number=clamp(Math.round(v),1,10000000);count()};
+$('beat').onclick=()=>{number=Math.floor(1000010/tolerance())+1;count()};
+function plan(L){
+ const x=v=>215+86*v,y=v=>207-86*v;
+ const radius=86*(1-800/L);
+ let s='<rect x="43" y="35" width="344" height="344" fill="'+colour('paper')+'" stroke="'+colour('faint')+'" stroke-width="1.5"/>';
+ for(let i=-1;i<=1;i++)s+=line(x(i),35,x(i),379,'line',1,'3 4')+line(43,y(i),387,y(i),'line',1,'3 4');
+ if(L>800){
+  for(let j of [-1,1]){
+   s+='<circle cx="'+x(j)+'" cy="'+y(j)+'" r="86" fill="'+colour('wash')+'" stroke="'+colour('line')+'" stroke-width="1.1"/>';
+   s+='<circle cx="'+x(j)+'" cy="'+y(j)+'" r="'+radius+'" fill="'+colour('green')+'" opacity=".14"/>';
+   if(radius>=5)for(let t=1;t<=Math.min(6,Math.floor(radius/4));t++){
+    s+='<circle cx="'+x(j)+'" cy="'+y(j)+'" r="'+radius*t/Math.min(6,Math.floor(radius/4))+'" fill="none" stroke="'+colour('green')+'" stroke-width="1.3"/>';
+   }
+  }
+  s+=stroke([[-1,-1],[-1,0],[1,0],[1,1]].map(([u,v])=>[x(u),y(v)]),'copper',3.3,'8 5');
+  for(let i=-9;i<10;i++)s+=line(x(i/10),y(0)-6,x(i/10),y(0)+6,'copper',1.6)
+  s+=svgText(216,234,'400 m pass','copper','middle',16,650);
+ }
+ s+=stroke([[-1,-1],[-2,-1],[-2,2],[1,2],[1,1]].map(([u,v])=>[x(u),y(v)]),'green',5);
+ s+=stroke([[33,171],[43,155],[53,171]],'green',4)+stroke([[207,25],[223,35],[207,45]],'green',4);
+ s+=svgText(149,21,'3 km','green','middle',17,640)+svgText(19,195,'3','green','middle',16,640)+svgText(19,214,'km','green','middle',14,640)+svgText(81,318,'1 km','green','middle',16,640)+svgText(314,81,'1 km','green','start',16,640);
+ for(let j of [-1,1]){
+  s+=dot(x(j),y(j),8,'paper')+dot(x(j),y(j),5,'ink');
+  let xx=x(j)-j*26,yy=y(j)-j*26;
+  s+=dot(xx,yy,14,'paper')+svgText(xx,yy+6,j===1?'Q':'P','ink','middle',17,740)
+ }
+ s+=svgText(215,404,'4 km','faint','middle',16);
+ $('plan').innerHTML=s.replaceAll('<text ','<text paint-order="stroke" stroke="'+colour('paper')+'" stroke-width="4" stroke-linejoin="round" ');
+}
+let branch=1;
+// Limiting charges in the two half-walk estimates of the proof.
+function trade(){
+ const L=+$('slope').value,a=+$('joinRidge').value,X=(100-a)/100;
+ const disc=L-800,loss=800-4*(100-a),cuts=4*(100-a),w=386;
+ const metre=v=>f(v)+' m';
+ all('[data-entry]').forEach(el=>pressed(el,+el.dataset.entry===a));
+ val('entry',a+'% along');
+ $('joinRidge').setAttribute('aria-valuetext',a+' per cent along the ridge');
+ val('discCost',metre(disc));val('approach',metre(loss));val('cutsCost',metre(cuts));val('sumCost',metre(disc+loss+cuts));
+ val('tradeCaption',X===0?'Arrive at the middle. The ridge costs nothing, but getting there has already cost the whole drop.':X===1?'Start at the far end. There is the full kilometre of grooves to cross.':'There are '+metre(Math.round(1000*X))+' of ridge left. Every 100 m avoided saves 40 m on the ridge and adds 40 m of height lost.');
+ const left=30,end=416,pos=left+w*(1-X);
+ let out=svgText(left,24,'ENTRY TO THE RIDGE','faint','start',14,700);
+ out+=line(left,58,end,58,'line',5);
+ for(let k=0;k<=20;k++)out+=line(left+k*w/20,47,left+k*w/20,69,k*5>=a?'copper':'line',2);
+ out+=line(pos,58,end,58,'copper',3.7)+dot(pos,58,11,'paper')+dot(pos,58,7,'ink');
+ out+=svgText(left,95,'Summit side','ink','start',16,600)+svgText(end,95,'Pass','ink','end',16,600);
+ out+=svgText(left,135,'VERTICAL MOVEMENT','faint','start',14,700)+svgText(end,135,metre(L),'ink','end',20,750);
+ let px=left;
+ for(const [amt,c] of [[disc,'green'],[loss,'ink'],[cuts,'copper']]){
+   const ww=w*amt/L;
+   out+='<rect x="'+px+'" y="153" width="'+ww+'" height="28" fill="'+colour(c)+'"/>';
+   px+=ww;
+ }
+ for(const [x,col,txt] of [[37,'green','Summit'],[157,'ink','Height lost'],[310,'copper','Ridge']])out+=dot(x,212,5,col)+svgText(x+12,217,txt,'ink','start',16,550);
+ $('trade').innerHTML=out;
+ $('trade').setAttribute('aria-label','At '+a+'% along the ridge, the summit grooves cost '+disc+' m, height lost is '+loss+' m and the ridge costs '+cuts+' m. They add to '+L+' m.');
+}
+$('joinRidge').oninput=trade;
+all('[data-entry]').forEach(el=>el.onclick=()=>{$('joinRidge').value=el.dataset.entry;trade()});
+const steps=4096,primitives=new Float64Array(steps+1);
+for(let i=1;i<=steps;i++)primitives[i]=primitives[i-1]+(step((i-1)/steps)+step(i/steps))/(2*steps);
+function primitive(z){
+ if(z<=0)return 0;
+ if(z>=1)return z-.5;
+ const j=Math.floor(z*steps),b=z*steps-j;
+ return primitives[j]*(1-b)+primitives[j+1]*b
+}
+const rise1=t=>t<=0?0:t>=1?1:primitive(2*t)-primitive(2*t-1);
+function gates(){
+ const n=+$('groupSize').value;
+ $('slot').max=n;
+ const j=+$('slot').value-1;
+ const shift=(k,t)=>k===0?0:k===n?1:rise1(.5+2*k-n*(1+cos(t)));
+ const d=144/(n+1),r=(k,t)=>31+d*(k+shift(k,t)),pt=(R,t)=>[205+R*cos(t),191-R*sin(t)];
+ const at=(k,t)=>pt(r(k,t),t);
+ const edge=k=>Array.from({length:361},(_,i)=>at(k,2*pi*i/360));
+ const c=k=>(2*k+1-n)/n,angle=k=>Math.acos(c(k));
+ const between=(k,t)=>pt((r(k,t)+r(k+1,t))/2,t);
+ val('slotLabel',f(j+1)+' of '+n);
+ $('slot').setAttribute('aria-valuetext','Groove '+(j+1)+' of '+n);
+ val('share','Of '+(n+1)+' widths along a radius, '+n+' are standard. The share spent on widening is '+f(100/(n+1),1)+'%.');
+ let out=dot(205,191,175,'paper');
+ out+='<polygon fill="'+colour('green')+'" fill-opacity=".16" points="'+edge(j).concat(edge(j+1).reverse()).map(p=>p.map(a=>a.toFixed(2)).join(',')).join(' ')+'"/>';
+ for(let k=0;k<=n;k++)out+=stroke(edge(k),k===j||k===j+1?'faint':'line',k===j||k===j+1?1.7:1);
+ for(let k=0;k<n;k++)for(let sign of [1,-1]){
+   const t=sign*angle(k),col=sign===1?'green':'copper';
+   out+=stroke([at(k,t),at(k+1,t)],col,k===j?4:2);
+ }
+ if(branch){
+   let path=[[205,191],at(0,branch*angle(0))];
+   for(let k=0;k<n;k++){
+     const here=branch*angle(k);
+     path.push(at(k+1,here));
+     if(k+1<n){
+       const next=branch*angle(k+1);
+       for(let v=1;v<=80;v++)path.push(at(k+1,here+(next-here)*v/80));
+     }
+   }
+   out+=stroke(path,'paper',5)+stroke(path,branch>0?'green':'copper',3.2);
+   out+=dot(...path.at(-1),4,branch>0?'green':'copper')
+ }
+ out+=dot(205,191,5,'ink');
+ for(let sign of [1,-1]){
+   const pos=between(j,sign*angle(j));
+   out+=dot(...pos,7.1,'paper')+dot(...pos,5.1,sign===1?'green':'copper')
+ }
+ $('openings').innerHTML=out;
+ val('branchText',branch?'On map '+(branch===1?'A':'B')+' you can leave the summit through each opening, then follow a level edge to the next. The other map closes off every one of those openings.':'The two dots mark the openings of the selected groove. Walk A and Walk B show how a walker with the right map can get through.');
+ $('openings').setAttribute('aria-label',n+' grooves. The highlighted openings of groove '+(j+1)+' are at '+f(angle(j)*180/pi,1)+' degrees either side of the horizontal ray to the right. '+$('branchText').textContent);
+ all('[data-branch]').forEach(el=>pressed(el,+el.dataset.branch===branch))
+}
+$('groupSize').onchange=()=>{$('slot').max=$('groupSize').value;$('slot').value=(+$('groupSize').value+1)/2;gates()};
+$('slot').oninput=gates;
+all('[data-branch]').forEach(el=>el.onclick=()=>{branch=+el.dataset.branch;gates()});
+$('gateInfo').ontoggle=()=>{if($('gateInfo').open)gates()};
+function cap(){
+ const L=+$('slope').value,ang=Math.atan(L/1000)*180/pi;
+ val('limitTolerance',formatTol(tolerance()));val('slabel',f(L)+' m/km');
+ $('slope').setAttribute('aria-valuetext',f(L)+' metres per kilometre');
+ val('degrees','The steepest permitted slope is '+f(ang,1)+'° above the horizontal.');
+ $('infeasible').hidden=L>800;$('limitResult').hidden=L<=800;$('walk').hidden=L<=800;
+ all('[data-slope]').forEach(el=>pressed(el,+el.dataset.slope===L));
+ val('roof',f(L)+' m');val('diff',f(L-400)+' m');
+ val('quant','Every fixed smooth pair costs strictly less than '+f(L)+' m. Even within '+formatTol(tolerance())+', a matched pair can force over '+f(L-1)+' m. You can replace that last metre by any positive margin.');
+ val('split',f((L-800)/2)+' m + 0 m + '+f((L+800)/2)+' m = '+f(L)+' m');
+ val('detail','On the way out, total rise plus fall is at most '+f(L)+' m, and fall exceeds rise by 800 m. That leaves at most '+f((L-800)/2)+' m of ascent. On the way in, the two roles reverse. The boundary contributes nothing.');
+ $('extraLimit').hidden=L<=800;
+ if(L>800){trade();if($('gateInfo').open)gates()}
+ plan(L)
+}
+let offsetView=true,gridMeasure=false,spare=false;
+function recordView(){
+ const stage=+$('shave').value, clean=stage===7, r=10**min(stage,6), n=r-1;
+ const m=24*r+1, beta=2*m/(m*m-1), w=.75*beta*1000;
+ const depth=['1 m','10 cm','1 cm','1 mm','0.1 mm','0.01 mm','1 µm','0 m'][stage];
+ const extra=['1 km','100 m','10 m','1 m','10 cm','1 cm','1 mm','1 mm'][stage];
+ const shift=w>=1 ? f(w,2)+' m' : w>=.001 ? f(w*1000,2)+' mm' : f(w*1e6,2)+' µm';
+ val('shaveDepth',depth);
+ $('shave').setAttribute('aria-valuetext','Cut depth at most '+depth);
+ val('allowMore','Allow '+extra+' more');
+ all('[data-offset]').forEach(el=>pressed(el,+el.dataset.offset===+offsetView));
+ all('[data-cut]').forEach(el=>pressed(el,+el.dataset.cut===stage));
+ all('[data-ruler]').forEach(el=>pressed(el,(el.dataset.ruler==='grid')===gridMeasure));
+ all('[data-spare]').forEach(el=>pressed(el,+el.dataset.spare===+spare));
+ const points=Array.from({length:401},(_,i)=>i/200-1);
+ const pathPoint=(x,side)=> offsetView ? [222.5+181*x,123-97*side*min(1-x*x,3*x*x)/.75] :
+       [222.5+100*x,123-100*(x+side*beta*min(1-x*x,3*x*x))];
+ let h='';
+ if(offsetView){
+   for(let i=-2;i<=2;i++)h+=line(222.5+i*90.5,21,222.5+i*90.5,224,'line',1);
+   h+=svgText(222.5,19,'NORTH OF LINE','faint','middle',14,660)+svgText(222.5,239,'SOUTH OF LINE','faint','middle',14,660);
+   h+=line(41.5,123,403.5,123,'faint',1.6,'2 4');
+   h+=svgText(27,129,'P','ink','middle',18,720)+svgText(418,129,'Q','ink','middle',18,720);
+   h+=svgText(222.5,154,'Pass','ink','middle',17,650);
+ }else{
+   for(let i=-2;i<=2;i++)h+=line(122.5+50*(i+2),23,122.5+50*(i+2),223,'line',1)+line(122.5,123+50*i,322.5,123+50*i,'line',1);
+   h+=line(122.5,223,322.5,23,'faint',1.5,'2 4');
+   h+=svgText(105,231,'P','ink','middle',18,720)+svgText(338,26,'Q','ink','middle',18,720)+svgText(189,119,'Pass','ink','middle',17,650);
+   h+=svgText(32,37,'N','faint','middle',16,720)+line(32,50,32,90,'faint',2)+line(26,59,32,50,'faint',2)+line(38,59,32,50,'faint',2);
+   h+=line(345,214,395,214,'ink',2.5)+svgText(370,204,'500 m','faint','middle',15,600);
+ }
+ $('bentLegend').hidden=clean;
+ if(clean)h+=stroke(points.map(x=>pathPoint(x,0)),'ink',3.5);
+ else for(let side of [1,-1])h+=stroke(points.map(x=>pathPoint(x,side)),side>0?'green':'copper',offsetView?3.6:2.6,side<0?'7 5':'');
+ for(let x of [-1,0,1])h+=dot(...pathPoint(x,0),5,'ink');
+ $('bend').innerHTML=h;
+ val('bendCaption',offsetView? 'The diagonal is laid flat. The largest north or south displacement from it is about '+shift+' on the ground. The vertical scale changes with the cuts.' :
+   'Two kilometres east and two kilometres north. Each bend reaches about '+shift+' from the direct line, measured north or south. The two routes may appear to coincide at this scale.');
+ val('howFar',gridMeasure ? 'Count the east and north distances separately and add them. The shortest length is 4 km. The path need not follow a street grid.' :
+    'Use ordinary Euclidean distance. The shortest length is 2√2 km, about 2,828.43 m.');
+ if(clean){
+   val('answer4','Yes, on the same line.');
+   val('why4','There is just one hill again. The straight line descends from 800 m to the pass at 400 m, then climbs once to 800 m.');
+   val('grooves4','0');val('shared4','400 m');
+   val('bendCaption','Both walks coincide with the direct line. There is no displacement to enlarge.');
+   val('vanish4','The two maps are identical. Removing the last cuts has brought the shared climb all the way back to 400 m. This is the limiting hill, outside the sequence of distinct pairs.');
+   val('recipe4','The cuts have been removed altogether. Both routes are now y = x, so the displacement is zero.');
+   return
+ }
+ val('answer4',gridMeasure || spare ? 'Yes, on each map.' : 'Neither map allows it.');
+ val('why4',gridMeasure?'Both bent routes go east and north all the way. Both are exactly 4 km. Each costs 400 m on its own map.'+(spare?' The extra distance is spare.':'') :
+    spare?'The extra '+extra+' is enough to bend the route through the openings. Each hill offers a 400 m climb, on a different line.' :
+    'The straight line is the only shortest route. The two maps give it the same cost. That cost is above '+f(400+n)+' m. Try allowing '+extra+' more.');
+ val('grooves4',f(r*r+1));val('shared4','Over '+f(400+n)+' m');
+ val('vanish4','Here the two maps are everywhere within '+depth+' of each other and of the original hill. Each separately offers a 400 m climb within '+extra+' of the shortest length. These figures apply even if you select a different distance measure.');
+ val('recipe4','At this setting, n = '+f(n)+'. Write r = n + 1. The cuts have depth at most 1/r metres. We count r² + 1 full grooves at each top. The mean-height calculation on the second tab then gives more than 400 + n metres. For the bends, set m = 24r + 1, J = (m² + 1)/2 and β = 2m/(m² − 1). The proof gives at most 12β ≤ 1/r extra kilometres.');
+}
+$('shave').oninput=recordView;
+all('[data-cut]').forEach(el=>el.onclick=()=>{$('shave').value=el.dataset.cut;recordView()});
+all('[data-offset]').forEach(el=>el.onclick=()=>{offsetView=!!(+el.dataset.offset);recordView()});
+all('[data-ruler]').forEach(el=>el.onclick=()=>{gridMeasure=el.dataset.ruler==='grid';recordView()});
+all('[data-spare]').forEach(el=>el.onclick=()=>{spare=!!(+el.dataset.spare);recordView()});
+
+let lateSaving=true;
+function linkBudget(extraMetres,L){
+ const t=extraMetres/1000,d=2*Math.SQRT2+t,r=Math.sqrt(t*(4*Math.SQRT2+t));
+ return {d,r,distance:d+r,ascent:t===0?400:200+L*d/4+L*r/2,limit:200+L/Math.SQRT2}
+}
+function linkView(){
+ const extra=+$('linkExtra').value/10,L=+$('linkL').value;
+ const {d,r,distance,ascent,limit}=linkBudget(extra,L);
+ const ceil=(n,s)=>f(Math.ceil(n*s)/s,Math.round(Math.log10(s)));
+ const rise=extra===0?0:26+52*Math.sqrt(extra/10);
+ const t=119-rise,b=119+rise;
+ val('linkExtraShow',f(extra,1)+' m');
+ val('linkLShow',f(L)+' m/km');
+ $('linkExtra').setAttribute('aria-valuetext',f(extra,1)+' metres');
+ $('linkL').setAttribute('aria-valuetext',f(L)+' metres per kilometre');
+ all('[data-extra]').forEach(el=>pressed(el,+el.dataset.extra===10*extra));
+ all('[data-linkcap]').forEach(el=>pressed(el,+el.dataset.linkcap===L));
+ all('[data-linklate]').forEach(el=>pressed(el,+el.dataset.linklate===+lateSaving));
+ $('linkOrder').hidden=!extra;
+ for(const [id,path,solid] of [
+  ['linkAL','M35 119 L210 '+t,lateSaving],['linkAR','M210 '+t+' L385 119',!lateSaving],
+  ['linkBL','M35 119 L210 '+b,!lateSaving],['linkBR','M210 '+b+' L385 119',lateSaving]]){
+   const e=$(id);e.setAttribute('d',path);e.setAttribute('stroke-width',solid?5:2);
+   e.setAttribute('stroke-dasharray',solid?'none':'6 6');
+   e.setAttribute('opacity',!extra&&id.startsWith('linkB')?0:1);
+   if(!extra)e.setAttribute('stroke-dasharray','none')
+ }
+ $('linkBridge').setAttribute('d','M210 '+t+' V'+b);
+ $('linkArrow').setAttribute('d',!extra?'':lateSaving?'M204 116 L210 127 L216 116 Z':'M204 122 L210 111 L216 122 Z');
+ val('linkUpper',extra?'Walk A':'Both walks coincide');
+ val('linkLower',extra?'Walk B':'');
+ val('linkMax',extra?'≤ '+ceil(1000*r,10)+' m':'');
+ const order=lateSaving?'A first, then B':'B first, then A';
+ val('linkCaption',extra?order+'. Follow the solid sections. The gap is enlarged. The label bounds the separation when the walkers have had the same time.':'There is only one shortest line on the map.');
+ val('linkDesc',$('linkCaption').textContent);
+ val('linkLength',extra?ceil(distance,1000)+' km':'2√2 km');
+ val('linkClimb',ceil(ascent,100)+' m');
+ val('linkLead',!extra?'One line works on both maps.':ascent<L?'Changing paths improves on the boundary guarantee.':'The boundary walk gives the smaller upper bound on climb.');
+ const limitText=' As the individual allowance shrinks towards zero, the switching bound approaches '+f(limit,2)+' m.';
+ val('linkMeaning',extra===0?'At exactly 2√2 km, a path cannot bend. If each map allows 400 metres of climbing, the same straight walk works on both. Try a metre of slack.':
+ 'Both figures apply to the joined route. Its length can exceed either individual allowance. The alternative walk round the boundary costs at most '+f(L)+' m of climbing over 8 km.'+limitText);
+}
+$('linkExtra').oninput=linkView;$('linkL').oninput=linkView;
+all('[data-extra]').forEach(el=>el.onclick=()=>{$('linkExtra').value=el.dataset.extra;linkView()});
+all('[data-linkcap]').forEach(el=>el.onclick=()=>{$('linkL').value=el.dataset.linkcap;linkView()});
+all('[data-linklate]').forEach(el=>el.onclick=()=>{lateSaving=!!(+el.dataset.linklate);linkView()});
+linkView();
+function openStep(n,move=false){
+ which=+n;
+ for(let i=1;i<=5;i++)$('step'+i).hidden=i!==which;
+ all('nav [data-go]').forEach(el=>pressed(el,+el.dataset.go===which));
+ if(which===1)direction();if(which===2)count();if(which===3)cap();if(which===4)recordView();if(which===5)linkView();
+ if(move){$('title'+which).focus({preventScroll:true});document.querySelector('nav').scrollIntoView({block:'start'})}
+}
+$('slope').oninput=cap;all('[data-slope]').forEach(el=>el.onclick=()=>{$('slope').value=el.dataset.slope;cap()});
+all('[data-go]').forEach(el=>el.onclick=()=>openStep(el.dataset.go,!el.closest('nav')));
+$('reset').onclick=()=>{
+ lateSaving=true;$('linkL').value=1000;$('linkExtra').value=10;linkView();offsetView=true;gridMeasure=false;spare=false;$('shave').value=3;recordView();
+ branch=1;$('joinRidge').value=40;$('groupSize').value=5;$('slot').max=5;$('slot').value=3;
+ tilted=false;sceneDirty=true;$('angle').value=90;$('slope').value=900;choose('tiny');
+ all('details').forEach(el=>el.open=false);openStep(1)
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{sceneDirty=true;direction();cap();count();recordView()});
+window.addEventListener('beforeprint',()=>{direction();cap();count();recordView()});
+window.addEventListener('afterprint',()=>openStep(which));
+direction();cap();count();recordView()
+</script>
+</html>
