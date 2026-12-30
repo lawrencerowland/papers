@@ -1,6 +1,6 @@
 # Keep this shortlist independent of the order or age of the papers.
 [start]
-skylines-to-decisions = "Follow the landscape series from a photograph to a choice of route."
+perfect-data = "Can perfect data rule out the limit of the answers they allow? Start with [the missing pass](https://science.experimentsin.ai/papers/missing-pass/)."
 last-intersection = "Compare a four-page argument with the statement checked in Lean."
 banach-bases = "Trace three successive choices of basis through the Isabelle/ZF proof."
 river-highs = "Recount the bulletins, starting with [eight gauge sections in one bulletin](river-highs/verification.md#what-exactly-have-we-established)."
@@ -8,6 +8,7 @@ river-highs = "Recount the bulletins, starting with [eight gauge sections in one
 # Reading order within each programme. A folder and a sentence usually suffice.
 # Use an inline table for a reader-facing title or a particular proof, dataset or check.
 ["Geometry, inverse problems and optimisation"]
+perfect-data = "The same exact survey allows passes at 450 m, 425 m, 412.5 m and so on, yet rules out 400 m. [Try the survey and detector](https://science.experimentsin.ai/skyline/essai-09/)."
 skylines-to-decisions = "Two hills agree on the best distance at every climb limit. At 400 m of ascent, can one walk serve both maps?"
 skyline = { summary = "A hollow can deepen without changing the skyline or the grade along any parallel section.", evidence = "[Lean 4](skyline/lean/) · [Patterdale](skyline/patterdale.py)" }
 two-summits = "The same summits, outline and areas above every height can hide minimum descents of 90 m and 440 m."

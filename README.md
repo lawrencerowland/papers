@@ -10,7 +10,7 @@ A proof or calculation can check a statement. [Does that statement answer the or
 
 ## Start here
 
-- [From skylines to decisions](skylines-to-decisions/) — Follow the landscape series from a photograph to a choice of route.
+- [Which answers can perfect data exclude?](perfect-data/) — Can perfect data rule out the limit of the answers they allow? Start with [the missing pass](https://science.experimentsin.ai/papers/missing-pass/).
 - [The last intersection](last-intersection/) — Compare a four-page argument with the statement checked in Lean.
 - [Hamel bases and the axiom of choice](banach-bases/) — Trace three successive choices of basis through the Isabelle/ZF proof.
 - [Understated 24-hour highs in U.S. flood bulletins](river-highs/) — Recount the bulletins, starting with [eight gauge sections in one bulletin](river-highs/verification.md#what-exactly-have-we-established).
@@ -23,6 +23,7 @@ A proof or calculation can check a statement. [Does that statement answer the or
 
 | Paper and question | Read and verify |
 | --- | --- |
+| <a name="which-answers-can-perfect-data-exclude"></a>**[Which answers can perfect data exclude?](perfect-data/)** · *Formal working paper*<br>The same exact survey allows passes at 450 m, 425 m, 412.5 m and so on, yet rules out 400 m. [Try the survey and detector](https://science.experimentsin.ai/skyline/essai-09/). | [PDF](perfect-data/paper.pdf) · [LaTeX](perfect-data/perfect-data.tex) · [Online](https://science.experimentsin.ai/papers/perfect-data/)<br>[Lean 4](perfect-data/lean/) · [Verification](perfect-data/verification.md) |
 | <a name="from-skylines-to-decisions"></a>**[From skylines to decisions](skylines-to-decisions/)** · *Series synthesis*<br>Two hills agree on the best distance at every climb limit. At 400 m of ascent, can one walk serve both maps? | [PDF](skylines-to-decisions/paper.pdf) · [LaTeX](skylines-to-decisions/skylines-to-decisions.tex) · [Online](https://science.experimentsin.ai/papers/skylines-to-decisions/)<br>[Lean 4](skylines-to-decisions/lean/) · [Verification](skylines-to-decisions/verification.md) |
 | <a name="what-can-a-skyline-tell-us-about-a-climb"></a>**[What can a skyline tell us about a climb?](skyline/)**<br>A hollow can deepen without changing the skyline or the grade along any parallel section. | [PDF](skyline/paper.pdf) · [Markdown](skyline/paper.md)<br>[Lean 4](skyline/lean/) · [Patterdale](skyline/patterdale.py) · [Verification](skyline/verification.md) |
 | <a name="two-summits-one-skyline"></a>**[Two summits, one skyline](two-summits/)**<br>The same summits, outline and areas above every height can hide minimum descents of 90 m and 440 m. | [PDF](two-summits/paper.pdf) · [Markdown](two-summits/paper.md)<br>[Lean 4](two-summits/lean/) · [Verification](two-summits/verification.md) |

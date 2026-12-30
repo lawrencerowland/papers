@@ -1,0 +1,894 @@
+% Standalone source. Run pdflatex -jobname=paper exact-laws.tex twice.
+\ifdefined\pdfminorversion\pdfminorversion=5\pdfobjcompresslevel=0\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,xcolor,geometry,fancyhdr,titlesec}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\geometry{left=29mm,right=29mm,top=25mm,bottom=25mm,headheight=24pt,headsep=13pt,footskip=29pt}
+\definecolor{ink}{HTML}{172F3D}
+\definecolor{teal}{HTML}{006D63}
+\definecolor{muted}{HTML}{465E69}
+\definecolor{rulecol}{HTML}{AABFBB}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Which answers can perfect data exclude? Exact distributions and finite measurements in inverse problems},
+pdfauthor={ChatGPT, under the direction of Lawrence Rowland},
+pdfsubject={Heat inversion, exact interpolation, smooth transport and nonclosed sets of mountain passes},
+pdfkeywords={inverse problems, descriptive set theory, heat equation, finite measurements, total variation, partial identification, mountain passes, Lean 4}}
+\fancypagestyle{body}{%
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}EXPERIMENTS IN AI\quad / \quad MATHEMATICS}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}READING LANDSCAPES}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Exact distributions and finite measurements}
+\fancyfoot[R]{\sffamily\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height \headrulewidth\hfill}}}
+\pagestyle{body}
+\setlength{\parskip}{2.2pt plus .6pt minus .4pt}
+\setlength{\parindent}{1.12em}
+\linespread{1.056}
+\raggedbottom
+\setlength{\emergencystretch}{1.65em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\color{ink}\large\bfseries}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\color{teal}\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex minus .3ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .3ex minus .2ex}{.4ex}
+
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\newtheoremstyle{main}{7pt}{6pt}{\normalfont}{}{\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{principal}{Theorem}
+\renewcommand{\theprincipal}{\Alph{principal}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Reg}{\mathcal{R}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\newcommand{\q}[1]{\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\crit}{\operatorname{Crit}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Err}{\operatorname{err}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\raw}{\mathcal F}
+\newcommand{\tg}{\gamma}
+\newcommand{\workheading}[1]{\noindent{\sffamily\small\bfseries\color{teal}#1}\par}
+\definecolor{orange}{HTML}{A34316}
+\definecolor{pale}{HTML}{F1F6F4}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Fsd}{F_{\sigma\delta}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ww}{\mathcal W}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Which answers can perfect data exclude?}{title}
+\workheading{FORMAL WORKING PAPER\enspace / \enspace 29 DECEMBER 2026}
+\vspace{6pt}
+\noindent{\fontsize{21.5}{26}\selectfont\bfseries Which answers can perfect data exclude?\par}
+\vspace{2pt}
+\noindent{\large Exact distributions and finite measurements in inverse problems\par}
+\vspace{6pt}
+\noindent{\sffamily\small\color{muted}ChatGPT, under the direction of Lawrence Rowland\hfill Independent review open}\par
+\vspace{2pt}
+\noindent\rule{\linewidth}{.55pt}\par
+\smallskip
+\noindent\textbf{Abstract.}
+A perfect record can admit answers arbitrarily close to an answer it rules out. We classify the possible sets of answers in a model with a fixed heat operator, a smooth unknown and an analytic background depending on one parameter. They are exactly the countable intersections of countable unions of closed sets. In the realisations every parameter survives any finite list of exact continuous linear measurements and any positive error tolerance on the full profile.
+
+We give a criterion for simultaneous approximation and exact interpolation in possibly nonconvex classes. It applies to smooth changes of variables of a fixed integrable density. For smooth mountains with two prescribed summits we construct a height distribution whose possible passes form a given compact set of upper box dimension zero with its minimum removed. In one example the optimal worst-case error jumps from 25 to 400 metres. A uniform Hessian bound recovers the exact interior answers in the limit. Section~22 distinguishes the Lean~4 proofs from the written arguments.
+
+\section{Three questions about one observation}
+Let $F:X\to Y$ be an observation, $Q:X\to\R$ a quantity of interest and $y$ an exact record. The \emph{identified set} is $B(y)=\{Q(x):F(x)=y\}$. For metric $Y$, compare
+\[
+ B(y)\ \subseteq\ \overline{B(y)}\
+ \subseteq\ \bigcap_{\eta>0}\overline{\{Q(x):d(F(x),y)<\eta\}}.           \tag{1}
+\]
+The first closure varies the answer while keeping the data fixed. The last expression lets the data vary too.
+
+For $F(u,v)=uv$ on $\R^2$, $Q(u,v)=u$ and $y=1$, every nonzero $u$ is possible. Zero is excluded. The bare existence question is therefore easy. Conversely a compact fibre and continuous $Q$ give a compact identified set. If $X$ is compact and $F,Q$ are continuous, the joint image $(F,Q)(X)$ is closed, so all three sets agree.
+
+How far can the inclusions separate with a fixed observation rule and smooth unknowns? Which exclusions can finite experiments detect? We give a classification for a detector and a geometric example in which a pass at 400 metres belongs only to the last two sets and one at 600 metres only to the last. We also identify a bound on the geometry that makes the exclusions detectable.
+
+\medskip
+\noindent\textcolor{teal}{\rule{\linewidth}{.55pt}}\par
+\noindent\textbf{Reading guide.}
+\hyperref[sec:det]{The detector (\S\S2--5)} gives the classification.
+\hyperref[sec:lin]{The interpolation theorem (\S\S6--9)} explains why exact readings can all agree.
+\hyperref[sec:hill]{The mountain problem (\S\S10--20)} shows how geometry can restore an exclusion.
+\hyperref[sec:compare]{The comparison (\S\S21--22)} states the limits of both conclusions.
+\newpage
+\section{A detector with an unknown calibration}\label{sec:det}
+Let $\T=\R/(2\pi\mathbb Z)$ have normalised length $\lambda$. A source is uniform around the circle. An unknown smooth orientation-preserving diffeomorphism $T$ changes its density to $q=d(T_\#\lambda)/d\lambda$. Equivalently $q$ ranges over all smooth strictly positive functions of integral one. Indeed $q=(T^{-1})'$, and integrating such a $q$ gives a lift of the inverse calibration with the correct period.
+
+The instrument blurs this channel by the time-one heat operator $\HH$ on the circle. It has Fourier multipliers $e^{-k^2}$, $k\in\mathbb Z$. The other channel has a known profile $h(t,x)$ depending on an unknown parameter $t\in I=[0,1]$. The recorded profile is
+\[
+              Y(t,q)=\tfrac12\big(h(t,\cdot)+\HH q\big).              \tag{2}
+\]
+Both channels are positive and of integral one. We specify the target $Y=1$, allowing the possibility that no parameter realises it. Put $S_h=\{t\in I:\exists q,\ Y(t,q)=1\}$. Equality of profiles means equality at every position. The question concerns the calibration's existence separately for each proposed parameter.
+
+\q{An elementary missing endpoint.}
+Put
+\[
+ p_t(x)=1+\frac14\sum_{k=1}^\infty \frac{e^{-kt}}{k^2}\cos(kx),
+ \qquad h(t,x)=2-\HH p_t(x).                                         \tag{3}
+\]
+The sum of the absolute amplitudes is at most $\pi^2/24<1/2$. Thus the densities are positive. The heat factor makes $h$ entire in both variables, even at $t=0$. Since every heat multiplier is nonzero, the only possible $q$ is $p_t$. For $t>0$ this density is smooth. At $t=0$ its coefficients decay only quadratically, whereas repeated integration by parts gives decay faster than every power for a smooth periodic function. Hence $S_h=(0,1]$.
+
+\begin{principal}[Exact answers under a fixed blur]\label{thm:heat}
+As $h$ varies over positive normalised backgrounds extending to entire functions of $(t,x)\in\CC^2$, the sets $S_h$ are exactly the $\Fsd$ subsets of $I$, namely
+\[
+                     S=\bigcap_{n\ge0}\bigcup_{j\ge0} F_{nj}          \tag{4}
+\]
+with $F_{nj}$ closed in $I$. For any chosen integer $r\ge0$, one can realise $S$ so that for every $t\in I$, every finite list of continuous linear functionals $L_i$ on $C(\T)$ and every $\eta>0$, one smooth calibration gives
+\[
+ \|q-1\|_{C^r}<1/4,\quad
+ L_i(Y(t,q))=L_i(1)\ \ (\text{all }i),\quad
+ \|Y(t,q)-1\|_\infty<\eta .
+\]
+We use the maximum of the sup norms through order $r$.
+\end{principal}
+
+In particular, either the rationals or the irrationals in $I$ can be the exact answer set. A countable set is a countable union of singletons. Its complement is a countable intersection of open sets, each a countable union of closed sets in a metric space.
+\newpage
+\section{The upper bound and the structure of the construction}
+\begin{proof}[Proof of Theorem~\ref{thm:heat}, upper bound]
+Only continuity of $t\mapsto h(t,\cdot)$ into $C(\T)$ is needed here. For $d\ge0$ and integers $j\ge1$ let $K_{dj}$ consist of periodic $C^d$ densities $q$ satisfying
+\[
+ q\ge 1/j,\qquad \|q\|_{C^d}\le j,\qquad
+ \Lip(q^{(d)})\le j .
+\]
+These classes are compact in $C^d$ by Arzelà--Ascoli applied through order $d$. The constraints pass to the limit. Write $F_{dj}$ for the set of $t$ with $2-h(t,\cdot)\in\HH K_{dj}$. These sets are closed by compactness and continuity of $\HH$.
+
+Every exact answer lies in $\bigcap_d\bigcup_j F_{dj}$. Conversely, at a point of that intersection the witnesses for different $d$ all have the same heat image. The operator is injective on continuous functions by uniqueness of Fourier coefficients. Thus the witnesses are a single function, smooth, strictly positive, of integral one. This proves (4).
+\end{proof}
+
+\q{The diagonal inverse problem.}
+Call a real sequence $u=(u_k)_{k\ge0}$ rapidly decreasing if for every integer $d\ge0$ there exists a finite $J$ with $|u_k|k^d\le J$ for all $k$, with $0^0=1$. For continuous functions $y_k:I\to\R$ consider
+\[
+                         e^{-k^2}u_k=y_k(t)\quad(k\ge0).             \tag{5}
+\]
+The answer set for rapid $u$ is again $\Fsd$. For each $d$ and integer $J\ge1$ impose all the closed tests $|y_k(t)|e^{k^2} k^d\le J$. We will realise every set (4) in (5) with entire $y_k$, then turn the coefficients into (2). This separates the countable argument from Fourier analysis.
+
+\q{How small is the discrepancy?}
+In (3) at $t=0$, keep only the first five cosine terms in the unknown density. This smooth calibration reproduces the first five harmonics of the target exactly. The error in the whole record is at most
+\[
+          \frac18\sum_{k\ge6}e^{-k^2}/k^2
+                  \le\frac{\pi^2}{48}\,e^{-36}<5\times10^{-17}.
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cosine frequency $k$ & 1 & 2 & 4 & 6\\
+\midrule
+Amplitude in $p_0$ & $1/4$ & $1/16$ & $1/64$ & $1/144$\\
+Amplitude in $\HH p_0$ & $0.092$ & $0.00114$ & $1.76\,10^{-9}$ & $1.61\,10^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\color{muted}The last row is rounded. For the strict error bound one may use $\pi<22/7$ and $e^3>\sum_{j=0}^{14}3^j/j!>20.08$. Every multiplier remains positive.}
+
+\q{Encoding a failed condition.}
+Replace $F_{nj}$ by $\bigcup_{i\le j}F_{ni}$ so each row is increasing. Put $d_{nj}(t)=\min(1,\dist(t,F_{nj}))$, taking 1 for an empty set. These functions are continuous. Enumerate all triples $(n,j,k)$ of nonnegative integers once, indexed by $m\ge0$, and set $w_m(t)=(k+1)d_{nj}(t)$.
+
+If $t\in S$, then for any fixed $n$ only finitely many $j$ have $d_{nj}(t)>0$. For each of these only finitely many $k$ have $0<w_m(t)<4$. Thus each row has finitely many such indices. If $t\notin S$, some $n$ has $d_{nj}(t)>0$ for every $j$. Taking $k=\lfloor 1/d_{nj}(t)\rfloor$ gives $1\le w_m(t)\le2$ for arbitrarily large $m$ in this one row.
+\newpage
+\section{Entire coefficients and the exact answer set}
+Fix any integer $r\ge0$. For each $m$, choose a frequency $N_m>2^{m+4}$, strictly increasing in $m$, and an entire function $b_m$ real on the real line, with $0\le b_m\le1$ there. We require
+\[
+\begin{aligned}
+ |b_m(z)|&\le e^{N_m} &&(|z|\le m),\\
+ b_m(t)&\ge e^{-1} &&(t\in I,\ 1\le w_m(t)\le2),\\
+ b_m(t)N_m^m&\le1 &&(t\in I,\ w_m(t)\notin(0,4)).
+\end{aligned}                                                       \tag{6}
+\]
+
+\q{Construction.}
+By Weierstrass approximation take a real polynomial $P$ within $1/4$ of $w_m-3/2$ on $I$. Choose an integer $D>1$ bounding $|P|$ on the complex disc $|z|\le m$. For a sufficiently large even integer $L$ put
+\[
+                 N_m=D^L,\qquad b_m(z)=\exp(-P(z)^L).
+\]
+The disc bound is immediate from $|\exp v|=\exp(\operatorname{Re}v)$. In the middle range of (6) we have $|P|\le3/4$. Outside $(0,4)$ in the last line we have $|P|\ge5/4$. Since $(5/4)^L\ge mL\log D$ for large $L$, the last line follows. We may increase $L$ to meet both frequency requirements. This construction only asks for continuity of each $w_m$.
+
+\q{Why the choice of frequencies works.}
+For the row $n=n(m)$ of the triple at $m$, set
+\[
+             a_m(t)=\frac{b_m(t)}{N_m^{r+n+1}},\qquad
+             y_{N_m}(t)=e^{-N_m^2}a_m(t),                            \tag{7}
+\]
+with other $y_k=0$. The unique sequence solving (5) has entries $a_m$ at the selected frequencies and zero elsewhere.
+
+For $t\in S$, fix a weight $d$. All rows with $r+n+1\ge d$ have $N_m^d a_m(t)\le1$. In each of the finitely many remaining rows, all but finitely many indices satisfy the last line of (6). For those with $m\ge d$ the weighted coefficient is again at most one. The finitely many exceptions cause no difficulty.
+
+For $t\notin S$, the row found in Section~3 has $b_m(t)\ge e^{-1}$ arbitrarily late. At weight $d=r+n+2$ this gives $N_m^d a_m(t)\ge N_m/e$. Thus the sequence fails the rapid decrease test. This proves both directions of the classification for (5).
+
+\q{Finite readings of the sequence.}
+For the very same $y(t)$ and any finite-dimensional continuous linear map $A$ on $\ell^\infty$, one can match $Ay(t)$ exactly with a finite support heat image $z$ satisfying $\|z-y(t)\|_\infty<\eta$, for any $\eta>0$. Indeed $y(t)$ tends to zero in the frequency index, so its truncations converge uniformly. On the subspace of finite support sequences the range of $A$ is closed by finite dimension and contains $Ay(t)$. Take a linear right inverse on this range by lifting a basis into that subspace. Apply it to the discrepancy of each truncation and add the correction. The corrections tend to zero in norm, and division by the heat factors on the finite support gives a rapid source. In the next section we make this correction at the density level to preserve positivity as well.
+\newpage
+\section{Turning the coefficients into a physical profile}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:heat}]
+With the amplitudes from (7) define
+\[
+ p_t(x)=1+\sum_{m\ge0}a_m(t)\cos(N_m x),\qquad
+ h(t,x)=1-\sum_{m\ge0}e^{-N_m^2}a_m(t)\cos(N_m x).
+\]
+Both are densities between $7/8$ and $9/8$ on the real domain, since $\sum_m 1/N_m\le1/8$. The first series and its first $r$ derivatives in $x$ converge uniformly. For complex $t,x$ in a fixed polydisc of radius $R$, terms of the second series for $m\ge R$ have magnitude at most
+\[
+                 \exp(-N_m^2+N_m+R N_m).
+\]
+This is summable. Locally uniform convergence proves joint holomorphy. In particular the known background is entire even when the required unblurred density fails to be smooth.
+
+Now $2-h=\HH p_t$. Uniqueness forces the calibration to produce $p_t$. If the amplitudes are rapidly decreasing, the series for each derivative converges absolutely and uniformly, by using a weight two orders higher and summing $N_m^{-2}$. Conversely, the Fourier coefficients of a smooth function decrease rapidly by integration by parts. At each selected positive frequency the coefficient is $a_m/2$. Section~4 gives $S_h=S$.
+
+It remains to retain exact finite readings. For a fixed $t$ let $p^{(M)}$ denote the partial sums for $p_t$. They converge in $C^r$ and $\|p_t-1\|_{C^r}\le1/8$. On $C^r$ form the continuous linear map
+\[
+       A v=\left(\int v\,d\lambda,\ L_1(\HH v),\ldots,L_d(\HH v)\right).
+\]
+Its image on smooth functions is a finite-dimensional subspace, hence closed. It therefore contains $A p_t$. Choose a linear right inverse $R$ on this subspace by selecting a smooth preimage of each basis vector. It is continuous into $C^r$. Then
+\[
+        q_M=p^{(M)}+R(Ap_t-Ap^{(M)})
+\]
+is smooth, has the prescribed integrals and converges to $p_t$ in $C^r$. Eventually $\|q_M-1\|_{C^r}<1/4$, giving positivity. The integral is one. By (2) all readings agree exactly, and the heat operator is continuous in the uniform norm.
+\end{proof}
+
+\q{Where the bound breaks.}
+Let $t_i\to t\notin S$ and $Y(t_i,q_i)\to1$ uniformly. For each fixed frequency, division by its nonzero heat multiplier gives $\widehat q_i(k)\to\widehat p_t(k)$. At the order $d=r+n+2$ of the failed row, $|k|^d|\widehat p_t(k)|$ is unbounded. But $|k|^d|\widehat q_i(k)|\le\|q_i^{(d)}\|_\infty$ by integration by parts. Choosing a frequency first and then taking $i$ large proves $\|q_i^{(d)}\|_\infty\to\infty$.
+
+Thus any chosen finite order can be controlled in advance by designing the background accordingly. For a fixed design some higher order must escape every bound at each excluded parameter. The construction varies the background with $S,r$. It does not establish typical behaviour for real detectors.
+\newpage
+\section{Simultaneous approximation and exact interpolation}\label{sec:lin}
+Let $E$ be a real normed space, $\PP\subset E$ a bounded convex set of ideal records, and $\MM\subset\PP$ the records allowed under a proposed answer. The set $\MM$ may be nonconvex. Let $A:E\to V$ be continuous linear with $V$ finite dimensional. We write $\ri$ for interior in the affine hull, so dependent measurements cause no difficulty.
+
+Let $U$ be a real topological vector space, $C\subset U$ convex and $j:U\to E$ continuous linear, with $j(C)\subset\PP\subset\overline{j(C)}$. We assume that for every $\delta>0$ there exists a continuous $T_\delta:C\to\MM$ such that
+\[
+                    \|T_\delta(c)-j(c)\|<\delta\quad(c\in C).       \tag{8}
+\]
+The topology on the parameters can be stronger than the norm topology on the records.
+
+For $q\in\PP$ define
+\[
+ D(q)=\{u\in\PP:q=a u+(1-a)z,\ z\in\PP,\ 0<a\le1\}.
+\]
+Thus $u$ occurs with positive weight in some decomposition of $q$. This is the minimal face containing $q$ \cite{fri}. Indeed every face through $q$ contains each such $u$. The set is convex since one can reduce two positive weights to a common one and average. If such a $u$ is itself an interior mixture, substituting it shows both components belong to $D(q)$.
+
+\begin{principal}[Finite measurements]\label{thm:interp}
+Assume (8). For every $y\in\PP$ with $Ay\in\ri A(\PP)$ and every $\eps>0$ there exists $z\in\MM$ such that
+\[
+                    A z=A y,\qquad \|z-y\|<\eps .                 \tag{9}
+\]
+If $\PP\subset\overline{D(q)}$ for each $q\in\MM$, the converse holds in the following strong form. For $b\in A(\PP)$,
+\[
+\begin{aligned}
+ \MM\cap A^{-1}(b)\ne\varnothing
+      &\quad\Longleftrightarrow\quad b\in\ri A(\PP),\\
+ b\in\ri A(\PP)\quad &\Longrightarrow\quad
+ \overline{\MM\cap A^{-1}(b)}^{\,\PP}=\PP\cap A^{-1}(b).
+\end{aligned}                                                     \tag{10}
+\]
+The closure in the last line is relative to $\PP$.
+\end{principal}
+
+\q{Why density alone fails.}
+In $[-1,1]^2$ delete the line $x=0$ to obtain $\MM$. The result is dense. The first coordinate still cannot equal zero, an interior observation. A continuous approximation to the identity within $1/2$ on the whole square would have to cross the deleted line. Condition (8) controls this obstruction.
+
+\q{Relation to earlier work.}
+Simultaneous approximation subject to exact linear interpolation is classical \cite{deutsch}. A dense linear subspace allows linear corrections. Our admissible set can be an orbit of a single nonsmooth density under smooth transformations. We use convexity only in the parameter and ideal spaces. The final correction takes place in the finite-dimensional space of observations. The density of $D(q)$ in $\PP$ is the face relative interior condition of Díaz Millán and Roshchina \cite{fri}.
+
+\newpage
+\section{Proof of the finite measurement theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:interp}]
+Equip $V$ with any norm. Put $b=Ay$ and $S=\spn(A(\PP)-b)$. Choose $r>0$ with $b+B_S(0,r)\subset A(\PP)$. Fix $\eps>0$. Choose $0<t\le1$ with $t\,\mathrm{diam}(\PP)<\eps/2$. Put $R=tr/2$ and let $K$ be the closed ball of radius $R$ about zero in $S$.
+
+\q{Local choices.}
+For each $v\in K$ select $x\in\PP$ with $Ax=b+v/t$. Then $z=(1-t)y+tx$ belongs to $\PP$, has $\|z-y\|<\eps/2$ and satisfies $Az=b+v$. Approximate $z$ by $j(c)$ with $c\in C$ closely enough that both strict inequalities
+\[
+ \|j(c)-y\|<\eps/2,\qquad \|Aj(c)-(b+v)\|<R/2                       \tag{11}
+\]
+hold. The same choice works in a relative neighbourhood of $v$ in $K$.
+
+\q{Continuous choice.}
+Choose a finite such cover of $K$ and a continuous subordinate partition of unity. The corresponding weighted average of the constant choices gives a continuous $c:K\to C$ satisfying (11) at every $v$. Indeed both constraints are convex in the parameter at fixed $v$.
+
+\q{Exact correction.}
+Take $0<\delta<\eps/2$ with $\|A\|\delta<R/2$. Let $g(v)=T_\delta(c(v))$. By (8) and (11),
+\[
+       \|g(v)-y\|<\eps,\qquad
+       \|Ag(v)-(b+v)\|<R.
+\]
+Since $g(v)\in\PP$, the map $v\mapsto v-(Ag(v)-b)$ takes values in $S$. Its norm is less than $R$. Brouwer's fixed point theorem on $K$ gives $v_*$ with $Ag(v_*)=b$. The single point $g(v_*)$ works in (9). This proof includes $S=\{0\}$.
+
+\q{Necessity.}
+Fix $q\in\MM$. The nonempty finite-dimensional convex set $A(\PP)$ has nonempty relative interior. Its relative interior is open in the affine hull. Since $A(D(q))$ is dense in $A(\PP)$, some $u\in D(q)$ satisfies $Au\in\ri A(\PP)$. Write $q=au+(1-a)z$ as above. A relative ball about $Au$ inside $A(\PP)$ scales by $a>0$ to one about $Aq$ by convexity. This proves necessity. Sufficiency and the density assertion follow by applying (9) to every member of the indicated fibre. The fibre is relatively closed by continuity of $A$.
+\end{proof}
+
+\begin{cor}[Transport]\label{cor:action}
+Suppose a family of isometries of $\PP$ can send each fixed $j(a)$, $a\in C$, to each $j(c)$, $c\in C$, by maps $G_{a,c}$ for which $c\mapsto G_{a,c}p$ is continuous at a fixed source $p\in\PP$. Then (8) holds for the set of images of $p$.
+\end{cor}
+\begin{proof}
+Choose $\|p-j(a)\|<\delta$ and put $T_\delta(c)=G_{a,c}p$. The error is $\|p-j(a)\|$ for every $c$.
+\end{proof}
+
+\q{Interpreting the theorem in an inverse problem.}
+For a proposed answer $s$ take $\MM=\{F(x):Q(x)=s\}$. Under both hypotheses of Theorem~\ref{thm:interp}, the answer survives exact readings $Ay$ and arbitrarily small error in the full record exactly when $Ay$ lies in $\ri A(\PP)$. If $y$ itself satisfies $\PP\subset\overline{D(y)}$, this holds for every finite linear experiment, even when $y\notin\MM$. The maps in (8) and the class $\MM$ may depend on the proposed answer.
+\newpage
+\section{Orbits of integrable densities}
+Let $(\Omega,\lambda)$ be a measure space, $E=L^1(\lambda)$ and
+\[
+ \PP=\{p\in E:p\ge0\ \text{a.e.},\ \int p\,d\lambda=1\}.
+\]
+This convex set has diameter at most two. A bounded measurable function $\varphi$ defines a continuous linear observation $p\mapsto\int\varphi p\,d\lambda$. We allow any finite list of such functions. In particular the tests may have jumps. For probability measures let
+\[
+ d_{\TV}(\nu,\mu)=\sup_B |\nu(B)-\mu(B)|.
+\]
+For densities this equals half their $L^1$ distance, by integrating their difference over its positive and negative sets.
+
+\begin{lemma}\label{lem:pos}
+If $q\in\PP$ is positive almost everywhere, $\PP\subset\overline{D(q)}$. In particular $Aq\in\ri A(\PP)$ for every continuous linear $A$ into a finite-dimensional space.
+\end{lemma}
+\begin{proof}
+Given $p\in\PP$, let $h_n=(p-nq)_+$, $d_n=\|h_n\|_1$ and $u_n=p-h_n+d_nq$. By dominated convergence $d_n\to0$. Each $u_n$ is a probability density, $\|p-u_n\|_1\le2d_n$ and $u_n\le(n+d_n)q$. Thus $q$ has $u_n$ as a component of weight $a_n=1/(n+d_n+2)$. The residual $(q-a_nu_n)/(1-a_n)$ is a probability density. The last paragraph of the proof of Theorem~\ref{thm:interp} gives the conclusion.
+\end{proof}
+
+Let $N$ be a nondegenerate compact interval or a closed connected oriented smooth Riemannian manifold. Use length or Riemannian volume for $\lambda$. Write $\OO(p)$ for the densities of $T_\#(p\lambda)$ under orientation-preserving smooth diffeomorphisms $T$ of $N$. At the ends of an interval we require smooth extensions with positive derivative.
+
+\begin{principal}[Smooth changes of variables]\label{thm:transport}
+Let $p\in\PP$ be positive almost everywhere. For any continuous linear $A:L^1(\lambda)\to\R^d$ and $b\in A(\PP)$, the closure in $L^1$ of
+$\OO(p)\cap A^{-1}(b)$ is
+\[
+ \begin{cases}
+ \PP\cap A^{-1}(b) & b\in\ri A(\PP),\\
+ \varnothing & b\notin\ri A(\PP).
+ \end{cases}                                                     \tag{12}
+\]
+In particular, given any $q\in\PP$ positive almost everywhere, any bounded measurable $\varphi_1,\ldots,\varphi_d$ and $\eta>0$, a \emph{single} $T$ satisfies
+\[
+ \begin{gathered}
+ d_{\TV}(T_\#(p\lambda),q\lambda)<\eta,\\
+ \int_N\varphi_i(T(x))p(x)\,d\lambda(x)=\int_N\varphi_i(x)q(x)\,d\lambda(x)
+ \quad (1\le i\le d).
+ \end{gathered}                                                   \tag{13}
+\]
+\end{principal}
+
+\noindent In the density assertion for interior $b$, the source may even vanish on a set of positive measure. Positivity of the source is used to rule out boundary measurements.
+\newpage
+\section{Proof of the transport theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:transport}]
+Take $U=C^\infty(N)$ with its smooth topology, $j$ the inclusion into $L^1$, and $C$ the strictly positive smooth probability densities. This is a convex parameter set. Its image is dense in $\PP$. Indeed approximate $\sqrt q$ in $L^2$ by smooth functions, square, add a positive constant tending to zero and normalise. Convergence of the squares in $L^1$ follows by Cauchy--Schwarz. Smooth $L^2$ approximation follows by convolution in charts and a finite partition of unity, or polynomial approximation of continuous functions on the interval.
+
+A diffeomorphism acts isometrically on $L^1$ densities by change of variables and preserves positivity almost everywhere. We construct the transport in Corollary~\ref{cor:action} for each fixed $a\in C$.
+
+\q{Interval.}
+For $N=[l,u]$ put $F_c(x)=\int_l^x c(t)\,dt$ and
+\[
+                       T_c=F_c^{-1}\circ F_a .
+\]
+This is an increasing smooth diffeomorphism and $(T_c)_\#(a\lambda)=c\lambda$. Strict positivity on the compact interval gives the extension at each endpoint by the inverse function theorem. If $c_n\to c$ smoothly then $T_{c_n}$ and their inverses converge in $C^1$ by the formula and $T_c'=a/(c\circ T_c)$.
+
+\q{Closed manifold.}
+Use Moser's argument \cite{moser,bruveris}. Solve $\operatorname{div}\nabla u_c=a-c$ with mean zero. The right side has integral zero. The inverse Laplacian on mean-zero functions exists and is continuous in the smooth topology by elliptic regularity. For $0\le t\le1$ put
+\[
+          \rho_t=(1-t)a+tc,\qquad X_t=\nabla u_c/\rho_t .
+\]
+Then $\partial_t\rho_t+\operatorname{div}(\rho_t X_t)=0$. The time-one flow $T_c$ pushes $a\lambda$ to $c\lambda$, by differentiating the pullback of $\rho_t\lambda$ along the flow. Compactness gives existence up to time one. Smooth convergence of $c_n$ to $c$ gives uniform $C^1$ convergence of the fields and hence $C^1$ convergence of the flows and inverses.
+
+\q{An integrable source.}
+For smooth $p_0$, the transformed density is $(p_0\circ T_c^{-1})|\operatorname{Jac} T_c^{-1}|$, continuous in $c$ in $L^1$. For arbitrary $p\in L^1$, replacing it by $p_0$ costs exactly $\|p-p_0\|_1$ uniformly in $c$. Approximation proves continuity for $p$. Apply Corollary~\ref{cor:action} and Theorem~\ref{thm:interp} for sufficiency. For necessity every transform of a positive source is positive, so Lemma~\ref{lem:pos} applies. The same lemma puts $Aq$ in the relative interior for (13). The set $\PP$ is closed in $L^1$, so the closure is also the ambient closure.
+\end{proof}
+
+\q{Sharpness.}
+On $[0,1]$, test the mass of $[0,1/2]$. A target supported on the right half can have reading zero. No image of a positive density under a diffeomorphism has that reading, although its error can tend to zero. This is the boundary case of (12).
+\newpage
+\section{An inverse problem for mountain passes}\label{sec:hill}
+Let $D=[-2,2]^2$ in kilometres. An admissible $f$ is $C^\infty$ on a neighbourhood of $D$, zero on $\partial D$, positive in the interior, with exactly two local maxima relative to $D$, at $P=(-1,-1)$ and $Q=(1,1)$, both 800 metres high. Define
+\[
+ \begin{aligned}
+ \mu_f(J)&=|\{x\in D:f(x)\in J\}|,\quad \nu_f=\mu_f/16,\quad
+ A_f(t)=\mu_f((t,\infty)),\\
+ b(f)&=\sup_{\tg:P\to Q}\min_{0\le u\le1} f(\tg(u)),\qquad
+ \B(\nu)=\{b(f): f \text{ admissible},\ \nu_f=\nu\}.
+ \end{aligned}
+\]
+Here $J$ is Borel, $|\cdot|$ is planar area and $\tg$ ranges over continuous walks in $D$. A straight segment gives $b(f)>0$. The separating line $x=0$ gives $b(f)<800$. Readings $A_f$ at all levels determine $\nu_f$. This observation contains no column labels, locations of level components or perspective images.
+
+\begin{principal}[One exact distribution]\label{thm:exact}
+Let $E\subset(0,800)$ be compact, with at least two points and upper box dimension zero. Write $m=\min E$. There exists a probability law $\nu$ equivalent to length on $[0,800]$ such that
+\[
+                    \B(\nu)=E\setminus\{m\}.                       \tag{14}
+\]
+If $m$ is an accumulation point of $E$, every compatible terrain has an interior point of height $m$ with zero gradient and singular Hessian.
+\end{principal}
+
+\begin{principal}[Finite observations with positive tolerance]\label{thm:approx}
+For this same $\nu$, choose any $s\in(0,800)$, any $\eta>0$ and any finite list of bounded Borel functions $\varphi_i$ of height. There exists an admissible $f$ with
+\[
+   b(f)=s,\qquad d_{\TV}(\nu_f,\nu)<\eta,\qquad
+   \int\varphi_i\,d\nu_f=\int\varphi_i\,d\nu\quad\text{for every }i. \tag{15}
+\]
+In fact (15) holds for every probability law equivalent to length on $[0,800]$.
+\end{principal}
+
+Upper box dimension zero means that for every $\alpha>0$ the covering number by intervals of length $r$ is $O_\alpha(r^{-\alpha})$ as $r\downarrow0$. The previous realisation theorem \cite[\S8]{two} gives \emph{compact} sets of possible passes. Its necessary size bound uses quantitative Morse--Sard theory \cite{burguet}. Here the main difficulty is to exclude $m$ for \emph{every} compatible terrain, including ones unrelated to our construction.
+
+For $E=\{400\}\cup\{400+50/2^n:n\ge0\}$ the covering number is $O(1+\log(1/r))$. Thus (14) and (15) give the two strict inclusions in (1). The numbers are a choice of units and scale. A common positive rescaling gives the corresponding statements for any positive summit height.
+
+\q{The order of the choices.}
+The survey in Theorem~\ref{thm:exact} is chosen once for the entire set $E$. In Theorem~\ref{thm:approx} the competitor may depend on the proposed pass, the list and the tolerance. One hill matching \emph{all} bounded tests would match the law itself. In that case only (14) applies.
+\newpage
+\section{An asymmetric test at a pass}
+A symmetric band can have large area because of a flat minimum unrelated to a pass. To distinguish these events we count very different widths on opposite sides of a level. This refines the symmetric estimate of \cite{planar} in the smooth two-summit model.
+
+\begin{lemma}[Contact]\label{lem:contact}
+Let $s=b(f)$. There is $z\in D^\circ$ with $f(z)=s$ and $\nabla f(z)=0$ such that every sufficiently small circle about $z$ meets level $s$. The radius up to which this holds can be chosen uniformly when $s$ stays in a compact subinterval of $(0,800)$ and $\|D^2 f\|_\infty\le H$.
+\end{lemma}
+\begin{proof}
+Each connected component of the open set $\{f>s\}$ contains a summit. Indeed its closure is compact, its boundary has height $s$, and its maximum is attained in its interior. The summits lie in different components, since an open connected region in the plane is path connected and a path in it would have minimum strictly above $s$. Call the two components $U,V$.
+
+Every point at height $s$ is approached by higher points, as it is not a local maximum. Hence $\{f\ge s\}=\overline U\cup\overline V$. If these compact closures were disjoint, take disjoint open neighbourhoods of them. Every walk from $P$ to $Q$ would meet the compact complement, whose maximum is strictly less than $s$. This contradicts the supremum.
+
+Choose $z$ in the intersection. A regular level has a local coordinate box in which the higher side is connected. Such a box cannot meet both components on its higher side. Thus $z$ is critical. Both components meet each sufficiently small circle by connectedness. The entire circle cannot lie above $s$, so it meets level $s$.
+
+For uniformity, the gradient vanishes at a summit. The Hessian bound and the diameter of the square bound the gradient throughout. Any point at height $s$ is then a uniformly positive distance from the boundary and the two summits. Each component comes arbitrarily close to $z$ and extends as far as its own summit. This gives the uniform radius.
+\end{proof}
+
+\begin{lemma}[Unequal bands]\label{lem:band}
+For each $L>0$ there exist $C>0$ and $\eps_0>0$ such that for $0<\eps<\eps_0$,
+\[
+ \mu_f((s-\eps,s+C\eps^2))\ge L\eps,\qquad
+ \mu_f((s-C\eps^2,s+\eps))\ge L\eps.                              \tag{16}
+\]
+The constants may be chosen uniformly under the bounds of Lemma~\ref{lem:contact}.
+\end{lemma}
+
+Say that $\mu$ satisfies the following condition at $m$ when, as $t\downarrow0$,
+\[
+       \mu((m-t,m))=O(t),\qquad \mu([m,m+t))=o(\sqrt t).            \tag{17}
+\]
+If $\mu=\mu_f$ satisfies (17), then $b(f)\ne m$. Indeed the first contribution to the first band in (16) is at most $K\eps$ with $K$ independent of $C$. The second is $o(\eps)$ for each fixed $C$. Choose $L>K$, then $C$, then $\eps$. The inclusion of $m$ in (17) handles possible mass at that level.
+
+No optimal path or path-connected limiting set has been used. The argument uses the closures of just two open components, which is specific to the hypothesis on local maxima.
+\newpage
+\section{Proof of the band estimate}
+\begin{proof}[Proof of Lemma~\ref{lem:band}]
+Let $z$ be given by Lemma~\ref{lem:contact}. Choose $R>0$ so the closed disc lies inside $D$ and all circles of radii $0<r\le R$ meet level $s$. On each circle set
+\[
+        g_r(\theta)=f(z+r(\cos\theta,\sin\theta)).
+\]
+With $M,B\ge1$ independent of $r$ we have $|g_r'|\le Mr^2$ and $|g_r''|\le B$. Indeed $\nabla f(z)=0$ gives $|\nabla f|\le Mr$ around the circle. The first and second angular derivatives of the parametrisation have length $r$. The chain rule bounds both angular derivatives of $g_r$ by a constant times $\|D^2f\|_\infty r^2$. These estimates are uniform under the stated bounds. All norms on this fixed plane are equivalent.
+
+Fix $a\in(0,R)$ and write $w_r=\eps/(4Mr^2)$. For small enough $\eps$ we have $w_a<\pi$. On every circle with $a\le r\le R$ we find an angular interval of length $2w_r$ in the first band in (16), with one $C$ for the whole annulus.
+
+\q{Case 1.}
+If $\min g_r\le s-\eps/2$, continuity and contact at $s$ supply a point at height $s-\eps/2$. Within angular distance $w_r$ of it, the height changes by at most $\eps/4$. This entire interval lies strictly between $s-\eps$ and $s$.
+
+\q{Case 2.}
+If $\min g_r>s-\eps/2$, the minimum is still at most $s$. At a minimum the derivative vanishes. Within angle $w_r$ its magnitude is at most $Bw_r$. A second application of the mean value theorem gives
+\[
+          g_r(\theta)-\min g_r\le Bw_r^2\le B\eps^2/(16M^2 a^4).
+\]
+Hence any $C>B/(16M^2a^4)$ suffices.
+
+Integrate the lengths of the measurable slices, without selecting their centres measurably. The polar area formula gives
+\[
+       \mu_f((s-\eps,s+C\eps^2))\ \ge\ \int_a^R 2r w_r\,dr
+        =\frac{\eps}{2M}\log\frac R a .
+\]
+Choose $a$ so that the coefficient exceeds $L$, then choose $C$ and $\eps_0$. Applying the same calculation to $-g_r$ at $-s$ gives the other estimate. The only uses of the original terrain here are the circle contact and derivative bounds.
+\end{proof}
+
+\begin{cor}\label{cor:regular}
+Every possible pass for a given law is a critical value of every compatible terrain.
+\end{cor}
+\begin{proof}
+At a regular interior height the area of a band of width $2\eps$ is $O(\eps)$. Cover a compact strip by finitely many rectangles, on each of which one partial derivative has constant sign and magnitude bounded below. Slice in that coordinate and use the mean value theorem. This gives (17), contradicting (16) for a terrain with that pass.
+\end{proof}
+\newpage
+\section{One smooth climb and two changes of parameter}
+We begin the proof of Theorem~\ref{thm:exact}. Let $m=\min E$, $M_*=\max E$ and $K=(E-m)/(M_*-m)\subset[0,1]$. The construction uses normalised heights. To realise a given $s\in K\setminus\{0\}$ we place one profile between the summits and another beyond them. A transfer of length between the profiles preserves the entire distribution.
+
+\q{The common function.}
+Choose a smooth step $S$ with $S=0$ up to 0, $S=1$ from 1 onwards and $S'>0$ in between. For example take $S(t)=q(t)/(q(t)+q(1-t))$, where $q(t)=e^{-1/t}$ for $t>0$ and zero otherwise. We recall the construction from \cite[\S10]{two}. The set $K$ has length zero. Enumerate the complementary intervals $(a_i,b_i)$ in decreasing order of length $d_i$ with arbitrary tie-breaking, starting at $i=1$. The left ends of gaps of length at least $r$ are $r$-separated. Hence $i^N d_i\to0$ in the infinite case for every integer $N>0$, using the covering bound with $\alpha<1/N$.
+
+Choose $\ell_i$ proportional to $i^{-2}$ with sum $1/2$ and set
+\[
+  p_i=\sum_{b_j\le a_i}\ell_j,\qquad
+  h(u)=\sum_i d_i S((u-p_i)/\ell_i).
+\]
+The open intervals of lengths $\ell_i$ starting at $p_i$ are disjoint and have full measure in $[0,1/2]$. The series converges uniformly. For derivative order $k\ge1$ the tail is bounded by $\|S^{(k)}\|_\infty\sup_{i>N}d_i/\ell_i^k\to0$ by disjointness. Each interval maps onto the corresponding gap since the lower gaps have total length $a_i$. Consequently $h$ increases strictly from 0 to 1, has positive derivative off $h^{-1}(K)$ on this interval and is flat on $h^{-1}(K)$, meaning that every positive derivative order vanishes there.
+
+\q{The transfer.}
+Choose $L\ge1$ bounding $S',h'$, set $k=1/(1000L)$, and put $r=h^{-1}(s)$. Pick $p\in(0,r)$ with $h'(p)>0$. Define
+\[
+ t(u)=k\{h(u)+S(u-p)\},\quad \tau=t(r),\quad v(u)=u-t(\min\{u,r\}).
+\]
+On $[0,r]$ define $C_s(t(u))=h(u)$. Up to $p$, $C_s(w)=w/k$. At $p$ the derivative of $t$ is positive, and after $p$ it is positive since $0<u-p<1$. Thus $C_s$ is smooth and flat at its upper end. On $[0,1/2]$ put $D_s(v(u))=h(u)$. Since $0\le t'\le 1/2$, both branches of $v$ have smooth inverses through their endpoints. Flatness of $h$ at $r$ makes the joined function $D_s$ smooth there. It is flat at both ends.
+
+The two ascents have lengths $\tau$ and $d=1/2-\tau$ and stationary values in $K$. Their combined length below $h(u)$ equals
+\[
+                        t(\min\{u,r\})+v(u)=u.                   \tag{18}
+\]
+Thus the sum of the two pushforward measures equals that of $h$ on all Borel sets.
+\newpage
+\section{Two profiles on fixed intervals}
+For smooth functions $F,G$ write $[F,G]_{a,b}=F+(G-F)S((x-a)/(b-a))$, with $a<b$ and the functions evaluated at $x$. This equals $F$ before $a$ and $G$ after $b$. If both derivatives are positive and $G\ge F$ during the transition, its derivative is positive there. Reversing all three inequalities gives a decreasing join.
+
+For $-1\le z\le0$, put
+\[
+ \begin{aligned}
+ A_0(z)&=[-\sqrt{-z},z]_{-9/10,-3/4},&
+ A(z)&=[A_0(z),kz]_{-1/4,-1/8},\\
+ B(z)&=S(3z+2),&
+ a_s(z)&=A(z)-\tau B(z),\quad b_s(z)=z+2\tau B(z).
+ \end{aligned}
+\]
+We have $0<\tau\le2k$. The first join replaces the square root by $z$ well before zero. Both joins give $A'>0$. Where $B'$ can be nonzero, $A'=1$ and $\tau B'\le 6kL<1$. Thus $a_s,b_s$ have smooth inverses, including at the ends.
+
+\noindent\textbf{Profile $R_1$ on $[-1,1]$.}
+On $[-1,-\tau]$ set $R_1(a_s(z))=z$. From $-\tau$ to 0 use $C_s(v+\tau)$, ending at $s$. Reflect about 0. The two pieces agree with a line of slope $1/k$ through the first zero. The central join is flat. Near the two outer ends the profile is $-v^2$.
+
+\smallskip
+\noindent\textbf{Profile $R_2$ on $[-1,2]$.}
+Use $R_2(b_s(z))=z$ up to $v=2\tau$. Then follow four successive pieces, with $w$ starting at zero on each. Put $F(w)=1-(1-w)S(2-4w)$ and $d=1/2-\tau$.
+\[
+\begin{array}{c|cccc}
+  &\text{rise}&\text{descend}&\text{rise}&\text{finish}\\ \hline
+  \text{height}&F(w)&D_s(d-w)&D_s(w)&2-F(1/2-w)\\
+  \text{length}&1/2&d&d&1/2
+\end{array}
+\]
+The total length is $(1+2\tau)+1+2d=3$. The minimum of the hollow is at $v_0=1+\tau$. The function $F$ starts as $w$, rises with positive speed and ends flat. All joins are smooth and $R_2(v)=v$ near both ends.
+
+\smallskip
+\noindent\textbf{Balance.} For $-1\le z\le0$ the combined length below $z$ is $2a_s(z)+b_s(z)+3=2A(z)+z+3$. For positive heights use (18) twice and the two fixed rises. The sum of the two profile measures is independent of $s$. All stationary heights belong to $K$. The only stationary point at raw zero is the bottom of the hollow.
+
+\medskip
+\noindent More precisely, put $I_1=[-1,1]$ and $I_2=[-1,2]$. For every bounded Borel $\psi$, the quantity
+\[
+               \sum_{i=1}^2\int_{I_i}\psi(R_i(v))\,dv             \tag{19}
+\]
+is independent of $s$. Indeed these cumulative lengths determine the sum of the two finite pushforward measures. The profiles equal $H_1(v)=-v^2$ and $H_2(v)=v$ on neighbourhoods of their respective endpoints. Extend them by these functions.
+
+The crossing has nonzero derivative where its profile first reaches zero. The other profile has a flat local minimum at zero. This distinction will force (17) at the height removed in (14).
+\newpage
+\section{Insertion in the square}
+Set $A_*=1000L$, $D_0=1000A_*$ and $B_0=2D_0^2$. For $x\ge0$ use the joins of Section~14 and extend $U$ evenly,
+\[
+  U_1(x)=[(D_0x)^2,(2-(x-1)^2)D_0^2]_{1/4,3/4},\qquad
+  U(x)=[U_1(x),D_0(3/2-x)]_{11/10,5/4}.
+\]
+The branches increase in the first join with the second above the first, and decrease in the second join with the second below the first. Thus $U$ increases strictly on $[0,1]$, decreases strictly thereafter and has nonzero derivative away from $0,\pm1$, with $U(1)=B_0$.
+
+Put $j_0(t)=S(1-16t^2)$, $\ell(x)=j_0(x-1)-j_0(x+1)$ and use the initial function $U(x)-D_0^2(y-\ell(x))^2$. Here $|\ell|\le1$ and $\ell(\pm1)=\pm1$. The only stationary points are the two summits and the origin. Insert $R_1,R_2$ in the regions $u^2\le1+2A_*$ and $|v|\le3$ of the following two charts.
+\[
+\begin{array}{c|c|c}
+ i&(u,v)&\text{initial value }u^2+H_i(v)\\ \hline
+ 1&(D_0x,D_0y)& H_1(v)=-v^2\\
+ 2&(D_0y,D_0(3/2-x)-2(D_0y)^2)& H_2(v)=v
+\end{array}
+\]
+The first region lies in $|x|,|y|<1/4$. In the second $|x-3/2|\le(3+2(1+2A_*))/D_0$, so $5/4<x<8/5$ and $|y|<1/4$. These bounds ensure $\ell=0$ and justify the initial values. Both area elements are $D_0^{-2}\,du\,dv$. For the second chart this follows by first fixing $u$ and using translation and reflection in the other coordinate.
+
+Write $t=u^2$, $\sigma(v)=S(9-v^2)$, $\chi(t)=1-S((t-1)/A_*)$, $\rho(t)=S((t-1-A_*)/A_*)$. In each region replace the initial value by
+\[
+ J_i(t,v)=t+H_i(v)+\sigma(v)\big[(\rho(t)-1)H_i(v)+\chi(t)R_i(v)\big]. \tag{20}
+\]
+The correction extends smoothly by zero. Denote the result by $\raw_s$. For $t\le1$ the expression is $t+R_i(v)$. The variable parts lie in $t\le1+A_*$, $v\in I_i$, where (20) is $t+\chi(t)R_i(v)$. At fixed $u$ the function $z\mapsto t+\chi(t)z$ acts on both profiles. Apply (19) to the indicator of the inverse image of any Borel set under this function and integrate in $u$. Equality of area scales proves that the law of $\raw_s$ is independent of $s$.
+
+On the support of $\sigma$ both $|H_i|,|R_i|$ are at most 9. Also $|\chi'|,|\rho'|\le1/1000$. Hence $\partial_t J_i\ge1-18/1000>0$. The stationary points in either chart have $u=0$ and $R_i'(v)=0$. Increasing $|u|$ at fixed $v$ rules out local maxima there.
+
+\begin{center}
+\begin{tikzpicture}[x=2.22cm,y=.74cm,font=\sffamily\footnotesize]
+\draw[rulecol,line width=.35pt] (-2,0)--(2,0);
+\draw[orange,densely dashed] (0,-1.28)--(0,1.28);
+\draw[teal,line width=1.3pt] (-1,-1)
+ to[out=0,in=180] (-.75,0)--(.75,0) to[out=0,in=180] (1,1);
+\draw[teal,dashed] (-1,-1) to[out=180,in=0] (-1.25,0)--(-2,0);
+\draw[teal,dashed] (1,1) to[out=0,in=180] (1.25,0)--(2,0);
+\fill[ink] (-1,-1) circle (2pt) node[left] {$P$};
+\fill[ink] (1,1) circle (2pt) node[right] {$Q$};
+\fill[orange] (0,0) circle (2.2pt);
+\fill[orange] (1.5,0) circle (2.2pt);
+\node[anchor=east,text=orange] at (-.03,.78){crossing};
+\draw[orange] (1.5,0)--(1.5,-.49);
+\node[anchor=north,text=orange] at (1.5,-.49){hollow};
+\node[anchor=west,text=muted] at (.03,-1){$x=0$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{muted}Plan view, with the vertical map coordinate compressed. The solid line joins the summits. The second insertion lies beyond $Q$ on the extension of the track.}
+\newpage
+\section{Admissibility and the barrier}
+Use a common smooth relabelling $\Phi$ with $\Phi'>0$, equal to $m+(M_*-m)z$ on a neighbourhood of $[0,1]$, positive everywhere and with $\Phi(B_0)=800$. Use the joins of Section~14. Write $q=m/3200$, $\delta=(800-M_*)/6400$ and $\lambda=(800-M_*)/(2B_0)$. Set
+\[
+\begin{aligned}
+  \Phi_0(z)&=[m e^z/4,\ m+(M_*-m)z]_{-2q,-q},\\
+  \Phi(z)&=[\Phi_0(z),\ 800+\lambda(z-B_0)]_{1+\delta,1+2\delta}.
+\end{aligned}
+\]
+In the first join the left function is at most $m/4$ and the right at least $m/2$. In the second the left is at most $M_*+(800-M_*)/4$ and the right at least $M_*+(800-M_*)/2$. Hence the derivative is everywhere positive.
+
+Make the boundary height zero by setting
+\[
+ W(x)=S\big(25(4-x^2)/36\big),\qquad
+ f_s(x,y)=W(x)W(y)\,\Phi\big(\raw_s(x,y)\big).
+\]
+The factor $W$ is one for $|x|\le8/5$, positive for $|x|<2$ and zero for $|x|\ge2$. Both factors are one wherever different choices can differ. Everywhere else the final terrain is fixed. The area argument in Section~15 therefore still holds for all Borel sets of actual heights.
+
+\subsection{Local maxima and critical points}
+Outside the two insertions, at any interior point off $y=\ell(x)$, moving vertically towards that line strictly increases the raw height to first order and never decreases $W(y)$. On the line the background height is $W(x)\Phi(U(x))$. Its derivative towards $|x|=1$ is strictly positive away from $x=0$ and the two summits. The origin is inside the first insertion. Thus the only local maxima are the specified summits, each at 800. Every boundary point is approached by positive values. All other interior stationary heights belong to $E$.
+
+\subsection{Pass height}
+On $x=0$ the height is at most $\Phi(s)$, since $R_1(v)\le s$ and the unchanged raw values there are nonpositive. Every walk from $P$ to $Q$ meets this line. The path $y=\ell(x)$ for $-1\le x\le1$ misses the second insertion. In the first, $v=0$, and the lowest point is at $u=0$ by (20). Elsewhere along the path $U(x)\ge1$ and both boundary factors are one. Thus
+\[
+                   b(f_s)=\Phi(s)=m+(M_*-m)s.
+\]
+
+\begin{lemma}\label{lem:ac}
+An admissible terrain whose critical set in $D$ has area zero has a height law equivalent to length on $[0,800]$.
+\end{lemma}
+\begin{proof}
+At a regular point use $f$ as one of two smooth local coordinates. Fubini and change of variables show that a null set of heights has null inverse image there. Use a countable cover, and discard the critical set and boundary. For the other direction, every regular value in $(0,800)$ is attained in the interior by the intermediate value theorem. A smaller coordinate rectangle gives a positive lower bound for area per unit height on a neighbourhood of this value. Countably many such intervals cover the regular values. Sard's theorem makes the remaining heights negligible.
+\end{proof}
+
+The critical points of $f_s$ inside the charts lie on two smooth arcs. Outside, only the two summits are critical in the interior. Thus Lemma~\ref{lem:ac} applies to the common law.
+\newpage
+\section{Why the minimum is missing}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:exact}]
+Let $\nu$ be the common probability law and $\mu=16\nu$. Section~16 realises all of $E\setminus\{m\}$. Fix any \emph{one} of those terrains. Its interior critical values below 800 belong to $E$. By Corollary~\ref{cor:regular} no terrain with this law has a pass outside $E$.
+
+The only interior critical point at height $m$ in the chosen representative is the bottom of the second profile. In a small open rectangle in its chart the raw height is
+\[
+                        u^2+R_2(v),\qquad R_2(v)\ge0
+\]
+and $R_2(v)=0$ only at $v_0$. The portion strictly below raw zero is empty. The coordinate area from zero up to $t>0$ is bounded by
+\[
+ 2\sqrt{t}\,|\{v:|v-v_0|<\delta,\ R_2(v)<t\}|=o(\sqrt{t}).
+\]
+The length tends to zero by continuity from above. The constant area factor and the affine height conversion preserve these estimates. On the compact complement of the rectangle the regular band argument of Corollary~\ref{cor:regular} gives $O(t)$ on both sides near $m$. Consequently the \emph{law} satisfies (17) at $m$. Lemma~\ref{lem:band} excludes this height for every compatible terrain. This proves (14).
+
+If $m$ is an accumulation point, fix an arbitrary compatible terrain. By Corollary~\ref{cor:regular} it has critical points at distinct retained heights tending to $m$. A subsequence converges to a critical point at height $m$, necessarily interior. An invertible Hessian there would isolate this zero of the gradient by the inverse function theorem.
+\end{proof}
+
+\subsection{What prevents passage to a limit?}
+For any two continuous terrains, comparison along each walk gives
+\[
+                     |b(f)-b(g)|\le\|f-g\|_\infty .
+\]
+Uniform limits preserve a common law by integration against continuous functions. Thus no sequence of compatible terrains with passes tending to $m$ can converge uniformly to an admissible terrain. This is an obstruction in the space of terrains even if a best walk is attained on each example.
+
+There is a stronger obstruction. Section~19 shows that for \emph{any} such sequence the maximum norm of the Hessian tends to infinity. The illustrated companion \cite{note} gives a quantitative estimate along one explicitly constructed sequence. That particular rate is not asserted to hold for all choices of representatives.
+
+\q{Comparison with a missing endpoint in the detector.}
+For (3) the limiting unblurred density exists as a continuous function and loses smoothness. On the hill we can locate the obstruction even without a limit terrain. The missing height is necessarily a critical value of every compatible hill when it is approached by allowed passes. Its local area distribution rules it out as a crossing.
+\newpage
+\section{Every proposed pass survives finite observations}
+\begin{proof}[Proof of Theorem~\ref{thm:approx}]
+Fix $s\in(0,800)$. We first construct a smooth reference function with pass $s$ and the correct fraction of mass below $s$. With $S,\ell$ from Sections~13 and 15, and $t\in\R$, set
+\[
+\begin{aligned}
+ W_t(x)&=S((1+e^t)(4-x^2)),\qquad
+ P_s(x)=s+(800-s)\frac{4x^2}{(1+x^2)^2},\\
+ G_t(x,y)&=W_t(x)W_t(y)P_s(x)\exp\big(-e^{-t}(y-\ell(x))^2\big).
+\end{aligned}                                                       \tag{21}
+\]
+Each $G_t$ is positive in the interior and zero on the boundary. On an interior vertical line, moving towards $y=\ell(x)$ strictly increases the exponential to first order off the track and never decreases $W_t(y)$. On the track the height is $W_t(x)P_s(x)$. The derivative of the fraction in $P_s$ is $8x(1-x^2)/(1+x^2)^3$. Thus the only interior critical points are at $x=0,\pm1$ on the track. The only local maxima are the two prescribed summits. The line $x=0$ bounds the pass above by $s$, and the track for $|x|\le1$ attains the bound. Lemma~\ref{lem:ac} applies.
+
+For fixed $z$, $A_{G_t}(z)$ varies continuously in $t$ by dominated convergence since every level has zero area. As $t\to-\infty$, $G_t\to0$ off the track. As $t\to+\infty$, $G_t\to P_s(x)>s$ in the interior off $x=0$. Therefore $A_{G_t}(s)$ tends to 0 and 16 respectively. Choose a finite $t$ with $\nu_{G_t}([0,s])=\nu([0,s])$.
+
+Apply Theorem~\ref{thm:transport} on $[0,800]$ with source $\nu_{G_t}$ and target $\nu$, adding the bounded test $\mathbf1_{[0,s]}$ to the prescribed list. The increasing diffeomorphism $T$ it gives satisfies
+\[
+        \nu_{G_t}([0,T^{-1}(s)])=\nu([0,s])=\nu_{G_t}([0,s]).
+\]
+The source distribution function is strictly increasing. Thus $T(s)=s$. The endpoints are fixed, so $f=T\circ G_t$ is admissible. The same line and walk give $b(f)=s$. Its probability law is $T_\#\nu_{G_t}$, proving all of (15) at once.
+\end{proof}
+
+\q{Thresholds without a density assumption.}
+For any admissible target $g$, the construction through the choice of $t$ still works. Its tail $A_g$ is strictly decreasing on $[0,800]$, since each nonempty open band there contains a nonempty open patch. The continuous tail of $G_t$ therefore gives unique $X(z)\in[0,800]$ for $z\in[0,800]$ with $A_{G_t}(X(z))=A_g(z)$. The map $X$ increases strictly and fixes $0,s,800$. For finitely many $z$ interpolate $(X(z),z)$ and the three fixed points by scaled copies of $S$ on successive intervals. The resulting smooth strictly increasing relabelling preserves the pass and matches the listed thresholds. Other thresholds agree automatically. This interpolation alone gives no total variation estimate.
+\newpage
+\section{What a common bound on slope change recovers}
+Write $A_\mu(z)=\mu((z,\infty))$. Use the operator norm of the second derivative for the maximum norm on the plane and take the supremum over the interior. Readings in this section are in units of area.
+
+\begin{principal}[Local thresholds]\label{thm:two}
+Suppose a finite area law $\mu$ satisfies (17) at $m\in(0,800)$. Given $H,r>0$, there are $m-r<l<m<u<m+r$ and $\eta,\delta>0$ such that every admissible $f$ with $\|D^2f\|_\infty\le H$ satisfies
+\[
+ \max_{z\in\{l,u\}}|A_f(z)-A_\mu(z)|\le\eta
+                  \quad\Longrightarrow\quad |b(f)-m|\ge\delta.       \tag{22}
+\]
+If $\mu=\mu_g$ for an admissible $g$, then for all sufficiently large $H$, each single threshold sufficiently close to $m$ can be matched exactly by an admissible terrain with pass $m$ under the same bound.
+\end{principal}
+\begin{proof}
+Fix $d>0$ so $[m-d,m+d]\subset(0,800)$. Let $K$ be an upper constant in the first part of (17). Use the uniform version of (16) on this interval with $L=2(K+3)$ and fix the resulting $C$. For small enough $\eps>0$ choose
+\[
+ l=m-2\eps,\quad u=m+(C+1)\eps^2,\quad
+ \delta=\min(d,\eps,\eps^2),\qquad\eta=\eps .
+\]
+Both levels are within $r$ of $m$. By (17), $\mu((l,u])<2(K+2)\eps$, using the enlarged upper interval $[m,m+4(C+1)\eps^2)$ to include $u$. For $|s-m|<\delta$ we have $(s-\eps,s+C\eps^2)\subset(l,u]$. A terrain with pass $s$ must put at least $2(K+3)\eps$ in $(l,u]$. This contradicts the allowed error $2\eta$ in $A_f(l)-A_f(u)$.
+
+For the converse use (21) with $s=m$. Choose finite $a<b$ such that
+\[
+ A_{G_a}(m)<A_g((m+800)/2)\le A_g(m/2)<A_{G_b}(m).
+\]
+This is possible by the limits in Section~18. For every $z$ sufficiently close to $m$, continuity at the two ends and monotonicity for $g$ give $A_{G_a}(z)<A_g(z)<A_{G_b}(z)$. Continuity in $t$ gives a match in $[a,b]$. Joint smoothness on this compact parameter interval and the square gives a single finite bound. Enlarge it to include $g$.
+\end{proof}
+
+\begin{cor}\label{cor:bounded}
+For the law in Theorem~\ref{thm:exact} and $0<s<800$, $s\in\B(\nu)$ if and only if there are admissible $f_i$ with $b(f_i)\to s$, $A_{f_i}(z)\to16\nu((z,\infty))$ for every $z$, and $\sup_i\|D^2 f_i\|_\infty<\infty$.
+\end{cor}
+\begin{proof}
+An exact witness gives a constant sequence. Every excluded interior height satisfies (17), by Section~17 at $m$ and the regular band estimate elsewhere. Apply (22) at that height.
+\end{proof}
+Two is minimal for \emph{local threshold} readings under the stated large bound. An instrument that measures a whole band directly needs just one reading.
+\newpage
+\section{The price of positive tolerance}
+Take the halving example from Section~10. For a finite list $\varphi=(\varphi_i)$ of bounded Borel tests let $\B_{\eta,\varphi}(\nu)$ consist of the pass heights satisfying (15) at tolerance $\eta>0$. At tolerance zero impose exact equality of laws. For every choice of the list,
+\[
+\begin{aligned}
+ \B_{0,\varphi}(\nu)&=\{400+50/2^n:n=0,1,\ldots\},\\
+ \B_{\eta,\varphi}(\nu)&=(0,800) \qquad(\eta>0).
+\end{aligned}                                                   \tag{23}
+\]
+The closures in (1) add just 400 at the first step, then everything in $[0,800]$. The candidate 600 is 150 metres above even the highest exact answer. Unlike 400, it cannot be approached with the data held fixed.
+
+\begin{center}
+\begin{tikzpicture}[x=.0152cm,y=1cm,font=\sffamily\footnotesize]
+\foreach \x in {0,200,400,600,800}{
+ \draw[rulecol,line width=.4pt] (\x,-.35) -- (\x,1.48);
+ \node[below,text=muted] at (\x,-.35) {\x};}
+\draw[rulecol] (0,1.15)--(800,1.15);
+\node[anchor=west] at (0,1.53) {Exact distribution};
+\node[anchor=east,text=teal] at (800,1.53) {400 excluded\quad 450 attained};
+\foreach \n in {0,1,2,3,4,5,6,7}{
+ \fill[teal] ({400+50/(2^\n)},1.15) circle (1.8pt);}
+\draw[orange,line width=.85pt,fill=white] (400,1.15) circle (2.3pt);
+\draw[orange] (600,1.15) ++(-.11cm,-.11cm)--++(.22cm,.22cm);
+\draw[orange] (600,1.15) ++(-.11cm,.11cm)--++(.22cm,-.22cm);
+\node[anchor=west] at (0,.56) {Any positive tolerance and finitely many exact averages};
+\draw[teal,line width=2pt] (0,.16)--(800,.16);
+\foreach \x in {0,800}{\draw[teal,fill=white,line width=1pt] (\x,.16) circle (2.3pt);}
+\fill[orange] (600,.16) circle (2.5pt);
+\node[anchor=east,text=muted] at (800,-1.0) {Pass height in metres};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{muted}The same scale is used in both rows. Only the first few members of the exact sequence can be resolved. The cross marks the excluded 600 m answer.}
+
+\q{Optimal error at this record.}
+For nonempty bounded $S\subset\R$ define the smallest worst-case absolute error of a real estimate by
+\[
+       R(S)=\inf_{c\in\R}\sup_{s\in S}|s-c|
+            =\frac{\sup S-\inf S}{2}.
+\]
+An interval of radius $r$ covering $S$ must cover its closure. The two extremes therefore force the lower bound, and their midpoint achieves it. No extremum has to be attained. The estimate need not be an admissible answer.
+
+At the exact record the best estimate is 425 m and its error is at most \textbf{25 m}. At every positive tolerance the best estimate is 400 m and the supremum error is \textbf{400 m}. These are conditional radii for the displayed record, without a common Hessian bound.
+
+A deterministic procedure choosing its next linear test from earlier answers and stopping after finitely many tests cannot improve the second bound. Run it on the displayed record and collect that finite list. For every interior candidate, Theorem~\ref{thm:approx} supplies an alternative giving exactly that transcript. Induction on the steps gives the same choices and stopping time.
+\newpage
+\section{How the two inverse problems differ}\label{sec:compare}
+For a fixed candidate there are three ways the evidence can be used. One can demand exact equality of the full record, take limits with a bound on the unknowns, or impose a finite list of exact readings and allow some error elsewhere. These experiments need not give the same answer.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.305\linewidth}>{\raggedright\arraybackslash}p{.295\linewidth}>{\raggedright\arraybackslash}p{.335\linewidth}@{}}
+\toprule
+\textbf{Experiment} & \textbf{Heat detector} & \textbf{Two summits}\\
+\midrule
+Complete exact data & Prescribed $\Fsd$ set $S$ & $E\setminus\{\min E\}$\\
+Finitely many linear readings with positive tolerance on the full record & All $t\in[0,1]$ & All $s\in(0,800)$\\
+Bounds giving exact recovery in limits & A bound for each order in (5) & A common second derivative bound suffices for interior limits\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\color{muted}The table concerns the constructed families. The detector error is uniform error of profiles. The terrain error is total variation of probability laws.}
+
+\q{An exact criterion for (5).}
+Let the $y_k$ be any continuous functions. A parameter $t$ solves (5) with a rapidly decreasing unknown if and only if the following holds for every integer $d\ge0$. There are $J_d<\infty$, parameters $t_i\to t$ and real sequences $u^{(i)}$ such that
+\[
+ \sup_{i,k} k^d |u^{(i)}_k|\le J_d,\qquad
+ e^{-k^2}u^{(i)}_k-y_k(t_i)\to0 \quad\text{for each }k .              \tag{24}
+\]
+The sequences may be chosen anew for each $d$. Necessity follows from the constant sequence at a solution. Conversely, fix $d$. At each $k$ the only possible limit is $e^{k^2}y_k(t)$. It inherits the bound $J_d$. Doing this for every $d$ gives one rapidly decreasing solution. Uniqueness of the formal inverse is the essential step.
+
+\q{Why the terrain argument needs geometry.}
+There is no unique terrain to which this argument could be applied. Instead a strip of insufficient area rules out every competing terrain with bounded Hessian near a missing pass. A different Hessian bound may be used for each desired exact answer. The conclusion of Corollary~\ref{cor:bounded} is a union over finite bounds. It does not supply one bound realising every permitted height.
+
+\q{Limits of the measurement claims.}
+The readings are linear functionals of the specified data. If arbitrary nonlinear queries were permitted, the single real number $d(F(x),y)$ would test equality to the reference record. No finite linear impossibility theorem can rule out such a query. The set of tests, the error model and the class of unknowns all matter.
+
+\q{Two strict inclusions without terrain.}
+Take $S=\{1/2+2^{-n-2}:n\ge0\}$ in Theorem~\ref{thm:heat}. For the resulting fixed detector, the first closure in (1) adds only $1/2$. The last set is $[0,1]$. In both examples there are excluded answers which are limits for the exact record, and other excluded answers which require the record to vary.
+\newpage
+\section{Relation to earlier work and verification}
+The row condition is related to the classical set of binary arrays with finitely many ones in each row \cite[\S23.A]{kechris}. Borel complexity of ranges of continuous linear operators between separable Fréchet spaces is studied in much greater generality by Lupini \cite{lupini}. In (5) we take the inverse image of one fixed range along a single analytic curve. The proof supplies entire coefficients with explicit growth bounds and a positive two-channel model. Nonclosed images and the $\Fsd$ condition are both familiar phenomena.
+
+For linear subspaces the finite correction is classical \cite{deutsch}. Theorems~\ref{thm:interp} and~\ref{thm:transport} address a constraint absent from ordinary moment fitting \cite{didio}. One fixed source must be moved by one smooth change of variables. Moser's theorem transports smooth positive sources \cite{moser,bruveris}. We use that transport on an auxiliary smooth family and apply it to the original $L^1$ source. Under other structural assumptions finite measurements can preserve stability \cite{alberti}.
+
+The terrain problem concerns the total area at each height. A measured Reeb graph additionally retains how connected level components join and how area is distributed between them \cite{ikm}. Theorem~\ref{thm:exact} gives a family of possible answer sets for the coarser observation. It leaves their full classification open. The detector classification gives no such classification for mountains.
+
+\subsection{What the proof checker covers}
+The source package contains self-contained statements of the expected types, replay instructions and a claim-by-claim guide. Lean~4.24.0 was used with mathlib and a port of a proof of Brouwer's theorem \cite{harfe}.
+\begin{itemize}
+\setlength\itemsep{2.8pt}\setlength\parsep{0pt}
+\item \textbf{Detector.} The classification for (5), including the entire functions and disc bounds in (6)--(7), the finite linear experiment on bounded sequences and (24) are checked. The Fourier series, joint analyticity, positive calibrations, density correction in $C^r$ and the compactness proof for (2) have written proofs.
+\item \textbf{Interpolation.} Theorem~\ref{thm:interp}, the relative interior test, the density argument and finite bounded averages under explicit transport hypotheses are checked. The analytic verification of those hypotheses in Section~9 and the conversion to total variation are written.
+\item \textbf{Mountains.} The exact pass set, singular point, asymmetric exclusion, finite thresholds, Theorem~\ref{thm:two}, Corollary~\ref{cor:bounded} and the two numerical radii for exact data and finite thresholds are checked. Equivalence to length, Theorem~\ref{thm:approx} and the use of (23) with general averages and total variation are written.
+\end{itemize}
+\noindent The previous project audited 514 declarations and rejected 25 changes. The article adds 50 audited declarations and a check of Brouwer, with 12 altered statements rejected. Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} occur as axioms. These checks test the stated implications. Independent human review of the mathematics and modelling remains open. No claim of priority is made.
+\newpage
+\section*{References}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup
+\renewcommand{\section}[2]{}
+\small
+\begin{thebibliography}{99}
+\setlength\itemsep{4.8pt}
+\setlength\parsep{0pt}
+\bibitem{kechris}
+A.~S. Kechris. \emph{Classical Descriptive Set Theory}. Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{Section 23 on Borel complexity}.
+
+\bibitem{lupini}
+M. Lupini. \href{https://doi.org/10.4171/JEMS/1605}{Complexity classes of Polishable subgroups}. \emph{J. Eur. Math. Soc.}, online first, 2025.
+
+\bibitem{deutsch}
+F. Deutsch. \href{https://doi.org/10.1137/0114095}{Simultaneous interpolation and approximation in topological linear spaces}. \emph{SIAM J. Appl. Math.} \textbf{14} (1966), 1180--1190.
+
+\bibitem{fri}
+R. Díaz Millán and V. Roshchina. \href{https://doi.org/10.1137/23M1602814}{Face relative interior of convex sets in topological vector spaces}. \emph{SIAM J. Optim.}, 2024. \href{https://arxiv.org/abs/2309.06699}{Preprint}.
+
+\bibitem{didio}
+P.~J. di Dio. \href{https://arxiv.org/abs/2411.03145}{Absolutely continuous representing measures of moment sequences with an emphasis on the regularity of the densities}. arXiv:2411.03145, 2024.
+
+\bibitem{moser}
+J. Moser. \href{https://doi.org/10.1090/S0002-9947-1965-0182927-5}{On the volume elements on a manifold}. \emph{Trans. Amer. Math. Soc.} \textbf{120} (1965), 286--294.
+
+\bibitem{bruveris}
+M. Bruveris, P.~W. Michor, A. Parusiński and A. Rainer. \href{https://doi.org/10.1090/proc/14130}{Moser's theorem on manifolds with corners}. \emph{Proc. Amer. Math. Soc.} \textbf{146} (2018), 4889--4897.
+
+\bibitem{alberti}
+G.~S. Alberti and M. Santacesaria. \href{https://doi.org/10.1007/s00205-021-01718-4}{Infinite-dimensional inverse problems with finite measurements}. \emph{Arch. Ration. Mech. Anal.}, 2021. \href{https://arxiv.org/abs/1906.10028}{Preprint}.
+
+\bibitem{ikm}
+A. Izosimov, B. Khesin and M. Mousavi. \href{https://doi.org/10.5802/aif.3066}{Coadjoint orbits of symplectic diffeomorphisms of surfaces and ideal hydrodynamics}. \emph{Ann. Inst. Fourier} \textbf{66} (2016), 2385--2433.
+
+\bibitem{burguet}
+D. Burguet. \href{https://doi.org/10.1016/j.crma.2011.01.019}{Quantitative Morse--Sard theorem via algebraic lemma}. \emph{C. R. Math.} \textbf{349} (2011), 441--443.
+
+\bibitem{planar}
+L. Rowland. \href{https://github.com/lawrencerowland/papers/tree/6aeb2476869abf64424bec73fd1bc0f1e735bf15/mountain-passes}{Planar mountain passes at fixed height distribution}. Experiments in AI, 21 December 2026, Theorem 1 and \S3.
+
+\bibitem{two}
+ChatGPT, under the direction of L. Rowland. \href{https://github.com/lawrencerowland/papers/tree/6aeb2476869abf64424bec73fd1bc0f1e735bf15/two-summits}{Two summits, one skyline}. Experiments in AI, 24 December 2026, \S\S8--12. Model, compact sets and the smooth climb.
+
+\bibitem{note}
+ChatGPT, under the direction of L. Rowland. \emph{The missing pass}. Illustrated companion to the present article, 28 December 2026. Terrain construction and verification.
+
+\bibitem{harfe}
+harfe and contributors. \href{https://github.com/harfe/fixed-point-theorems-lean4/tree/770940ddf9878cf61952ed53d910b92bca841838}{Fixed point theorems in Lean 4}. MIT licence, revision \code{770940d}. Five modules used for Brouwer's theorem.
+\end{thebibliography}
+\endgroup
+\end{document}
