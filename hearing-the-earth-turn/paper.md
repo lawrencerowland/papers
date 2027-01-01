@@ -91,6 +91,8 @@ Without speed correction, even fitting an offset to the station curve gave 3.66 
 
 For a later check, we matched each of the 52 samples to a journal passage. Eleven passage times differ from the estimated sample time by over a minute. Moving the “commander” sample alone to the passage start gave 0.75 ms error. Substituting all passage starts moved one candidate from hour 5 to hour 6 and gave 0.73 ms. These are approximate labels for speech. Neither check changes the recorded delays or repeats selection. [1]
 
+Could the late rise come from switching between audio clips? We revisited all 16 passages from hours 5 and 6 on a single [NASA reel, 803-AAA](https://archive.org/details/Apollo17). The archived audio ran backwards, so we reversed the samples and matched the speech. Five of six passages in hour 5 and eight of ten in hour 6 passed the echo and hum tests. For the same 13 passages, the corrected median delay rose by 1.78 ms on the reel and 1.35 ms in the original clips. The two versions may share a source and timing errors. This was a later check, not an independent replication.
+
 Girlanda reports 2,526 ± 6 ms for “three” at 166:06:22. Our sample at 04:21.5 in the [Station 7 file](https://apollojournals.org/alsj/a17/A17A1660233.mp3#t=258) falls in the “three decimal three” passage. It gives 2,539.25 ms before speed correction and 2,563.36 ms after. The syllable and exact time marks used in the earlier measurement are uncertain. The discrepancy remains unresolved. Both studies use the same archive. [1, 5]
 
 Omitting one file at a time gave errors of 0.57–0.89 ms. Using hour midpoints gave 0.78 ms. Using Houston’s coordinates from Girlanda with a fitted offset gave 5.02 ms. [5]

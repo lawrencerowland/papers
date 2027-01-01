@@ -12,6 +12,8 @@
 
 **Review.** The comparison with the opening question was retrospective. One fresh AI reader saw the question and sources and identified the geocentric alternative. Another used the code and the 301 candidate rows without the manuscript and recovered the score and early minimum. The quadratic and passage-time checks were added later. Independent human review and replication remain open. A separately timed recording and a station routing log would test the crucial assumptions.
 
+**Later check.** ChatGPT [remeasured the final two hours on a single archive reel](#later-check-the-last-two-hours-on-one-archive-reel) using the original speech windows. The rise persists, but the two recordings may share an earlier source. Independent review of this comparison remains open.
+
 ## A single exchange
 
 Open [the Station 8 recording](https://apollojournals.org/alsj/a17/A17A1664946.mp3#t=767) at **12:47** and listen for “commander” twice. The one-second window beginning 768.5 seconds into the file gave a peak score of 10.19 at 2,538.375 ms. Multiplying by 60.44333 / 60 gives 2,557.13 ms. The [journal entry](https://apollojournals.org/alsj/a17/a17.sta8.html#1670711) is about 270 seconds later than the inferred file time.
@@ -66,3 +68,34 @@ python apollo_echo.py 15 --diagnostic
 The first two results give Goldstone offsets of 69.5 and 70.0 ms. Their mean, 69.75 ms, was fixed for the third walk. The inferred handovers at 04:26:24 and 06:06:28 UTC can be compared with the [Australian tracking history](https://www.honeysucklecreek.net/msfn_missions/Apollo_17_mission/hl_apollo_17.html) at 04:25 and 06:06. The table has minute precision. The second entry cannot verify a 32-second bracket.
 
 The original [Apollo 15](https://www.honeysucklecreek.net/msfn_missions/Apollo_15_mission/hl_Apollo15.html) test failed. It gave two matches before the switch and one after, with a midpoint of 15:14:44 UTC against 14:53. The detector revised on that walk gave 15:05:56. Apollo 15 was development data for the later method.
+
+## Later check: the last two hours on one archive reel
+
+Could the late rise come from switching between audio clips? We located the same speech on [NASA’s Apollo 17 reel 803-AAA](https://archive.org/details/Apollo17) ([catalogue, p. 25](https://www.apollojournals.org/alsj/NASA-Audio-Archive_Digital-Audio-File_Metadata.pdf#page=25)). The sampled portions of the WAV play backwards. We reversed the samples and aligned the direct speech, without using the return lag or station prediction for alignment. We retained the original hour assignments, not the approximate journal passage times.
+
+All 16 speech windows were found. On the WAV, 5 of 6 and 8 of 10 passed the original peak, hum and delay cutoffs. The change is the median in hour 6 minus the median in hour 5, not a median of paired differences.
+
+| Audio and selection | Hour 5 (ms) | Hour 6 (ms) | Change (ms) |
+| --- | ---: | ---: | ---: |
+| Journal MP3s, original 16 | 2559.655 | 2561.151 | +1.496 |
+| Journal MP3s, same 13 as WAV | 2559.804 | 2561.151 | +1.347 |
+| Reel WAV, 13 passing | 2559.706 | 2561.489 | +1.783 |
+| Reel WAV, same 13 before speed correction | 2544.875 | 2545.750 | +0.875 |
+
+The original +1.63 ms prediction applies to the original sample. This was a later check of the direction of the change, not a new blind test of that prediction. Differences were calculated before rounding, using the original Journal values in [echoes.csv](echoes.csv). We did not rescan the entire reel or verify continuous coverage. The two versions could carry errors from a shared recording.
+
+### Replay
+
+[All 16 measurements](803-AAA.csv) are in the order of the last 16 rows of [echoes.csv](echoes.csv). Target numbers start at 0. Targets 0–5 belong to hour 5. Targets 3, 8 and 14 failed the peak threshold; target 14 also peaked outside the delay band. Target 3 scored 5.447237, below 5.45 before rounding.
+
+For each offset T in wav_reverse_from_s, set S = round(T) − 9. Read 14 seconds from the [original WAV](https://archive.org/download/Apollo17/803-AAA.wav) at byte 1024 + S × 288000 (signed 24-bit little-endian stereo, 48000 Hz). Resample to 8000 Hz stereo using FFmpeg (float32), reverse the order of frames, then average the channels. These short extracts give a different filter context from whole clips. For this mono array x, use the functions in [apollo_rotation.py](apollo_rotation.py):
+
+```python
+k = round((S + 14 - T) * 8000)
+_, raw_ms, peak = peaky(narrow(x)[k:k + 40000])[0]
+hz, ratio = tone(x[k - 16000:k + 48000], 60, 6)
+delay = raw_ms * hz / 60
+keep = peak >= 5.45 and ratio > 8 and 2500 <= delay < 2620
+```
+
+The signed correlation of the direct speech is speech_r. Displayed precision locates the windows; it is not measurement accuracy. Testing each channel separately gave rises of 1.69 and 1.79 ms. Shifting the windows by ±10 or ±50 ms gave rises between 1.70 and 1.93 ms. Using quindar(x), the median discrepancy between candidate control tones and the hum, expressed as 2560 × (measured frequency / nominal frequency − local hum / 60), was +2.46 ms for 10 tones in hour 5 and +1.33 ms for 12 tones in hour 6. Those discrepancies matter at this scale. The tones do not establish an independent clock.
