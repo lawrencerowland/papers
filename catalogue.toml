@@ -23,6 +23,7 @@ one-walk = { summary = "Can twelve metres of extra climb become arbitrarily larg
 common-climb = "Each map allows 400 m of climb. As both maps converge to the same hill, the cost of committing to one walk can grow without bound."
 
 ["Dynamical systems and combinatorics"]
+eighteen = "Can two biased coins be made to match three times running in every window? With the next input fresh given both pasts, the shortest window is eighteen tosses."
 one-point = "When do visits to an open set include all the homecomings of some traveller? A proposed answer to Glasscock and Le’s Question 6.2."
 last-intersection = "Which days allow a fresh start? The paper proposes an affirmative answer to Glasscock and Le’s Question 7.6."
 thick-times = "For each proposed countable list of calendars, a return test defeats it. Proposed negative answer to Glasscock and Le’s Question 7.3. [Deadlines supplement](thick-times/lean/deadlines/)"

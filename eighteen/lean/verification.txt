@@ -1,0 +1,17 @@
+Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)
+Original integer checks (external to Lean)
+Histories 2517 live states 37 maximum change -16
+Every one-way causal bound is at least 18
+Verified 7 histories, 40 states and 781 upper sets for K = 18
+Recompute witnesses and emit Lean data modules
+K=17: 93129 inequalities, least slack 64 in quarter units, largest shifted potential 4039056
+Worked row: empty record, clock (12,0), margin 76
+K=18: 14 integral transports, 1340 positive edges, record weights [27, 9, 9, 4, 9, 3, 3]
+Opening example: TTHHHHHHHHHHHHHTTT against 18 tails. Only triple starts at 16. Positive path found.
+45 modules rebuilt, including Claim.lean.
+'Eighteen.Line.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+269 named theorems audited. Only propext, Classical.choice and Quot.sound allowed.
+kernel replay successful (45 modules, 12238 constants, 11582 unsafe or partial skipped, 406 theorem constants checked)
+8 altered statements rejected by type mismatch.
+All checks passed.
